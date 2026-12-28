@@ -54,3 +54,9 @@ Package test schemes are `AshBike-Package`, `Core-Package` and `GotMind`. A pack
 3. Add a `.testTarget` for any logic.
 
 No project-file changes are needed: app targets link only the root module.
+
+## License
+
+ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple.
+
+Personal and educational use is permitted. Commercial use and redistribution require prior written consent. See [LICENSE.md](LICENSE.md) for the full terms.
