@@ -59,42 +59,6 @@ private struct RideRow: View {
     }
 }
 
-/// Ride analytics. Map and elevation charts come later.
-public struct RideDetailScreen: View {
-    let ride: BikeRide
-    @AppStorage(AppSettingsKeys.units) private var units: UnitSystem = .metric
-
-    public init(ride: BikeRide) {
-        self.ride = ride
-    }
-
-    public var body: some View {
-        ScrollView {
-            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                GridRow {
-                    StatTile("Distance", value: Formatters.distance(meters: ride.totalDistance, units: units),
-                             systemImage: "point.topleft.down.to.point.bottomright.curvepath")
-                    StatTile("Duration", value: Formatters.duration(ride.duration), systemImage: "timer")
-                }
-                GridRow {
-                    StatTile("Avg Speed", value: Formatters.speed(metersPerSecond: ride.averageSpeed, units: units),
-                             systemImage: "speedometer")
-                    StatTile("Max Speed", value: Formatters.speed(metersPerSecond: ride.maxSpeed, units: units),
-                             systemImage: "gauge.with.dots.needle.100percent")
-                }
-                GridRow {
-                    StatTile("Climb", value: Formatters.elevation(meters: ride.elevationGain, units: units),
-                             systemImage: "mountain.2")
-                    StatTile("Calories", value: ride.caloriesBurned.formatted(), systemImage: "flame")
-                }
-            }
-            .padding()
-        }
-        .navigationTitle(ride.startTime.formatted(date: .abbreviated, time: .omitted))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 #Preview {
     NavigationStack { RidesScreen() }
         .environment(RideRepository.preview())

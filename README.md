@@ -4,7 +4,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 
 | App | Bundle ID | Status |
 |---|---|---|
-| AshBike | `com.zoewave.probase.ashbike` | Ride dashboard, ride history and settings |
+| AshBike | `com.zoewave.probase.ashbike` | GPS ride tracking with Apple Health workouts and a Live Activity, live map and speed gauge, ride history with route map and charts, settings |
 | GotMind | `com.zoewave.probase.gotmind` | Front page, games and leaderboard, Learn, Zen and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
@@ -17,7 +17,7 @@ AshBike/              AshBike app target: @main entry point and assets
 GotMind/              GotMind app target: @main entry point and assets
 Packages/
 ├── Core/             CoreUtil (formatting, units), CoreUI (shared SwiftUI components)
-├── AshBike/          AshBikeModel → AshBikeData → Home / Rides / Settings → AshBikeMobile
+├── AshBike/          AshBikeModel → AshBikeData, AshBikeTracking, AshBikeUI → Home / Rides / Settings → AshBikeMobile
 └── GotMind/          GotMindModel → GotMindData → Games / Learn / Calm / Settings → GotMindMobile
 ```
 

@@ -4,6 +4,7 @@
 //   AshBikeModel    domain types, no frameworks
 //   AshBikeData     SwiftData persistence and RideRepository
 //   AshBikeLiveActivity  Live Activity attributes and widget UI (shared with the widget extension)
+//   AshBikeUI       shared AshBike components: speed gauge, route map
 //   AshBikeTracking GPS ride recording, Apple Health workout, Live Activity updates
 //   AshBikeHome     ride dashboard
 //   AshBikeRides    ride history and detail
@@ -31,17 +32,22 @@ let package = Package(
             dependencies: [.product(name: "CoreUtil", package: "Core")]
         ),
         .target(
+            name: "AshBikeUI",
+            dependencies: ["AshBikeModel", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
+            swiftSettings: uiSettings
+        ),
+        .target(
             name: "AshBikeTracking",
             dependencies: ["AshBikeModel", "AshBikeData", "AshBikeLiveActivity", .product(name: "CoreUtil", package: "Core")]
         ),
         .target(
             name: "AshBikeHome",
-            dependencies: ["AshBikeModel", "AshBikeTracking", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
+            dependencies: ["AshBikeModel", "AshBikeTracking", "AshBikeUI", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
             swiftSettings: uiSettings
         ),
         .target(
             name: "AshBikeRides",
-            dependencies: ["AshBikeModel", "AshBikeData", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
+            dependencies: ["AshBikeModel", "AshBikeData", "AshBikeUI", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
             swiftSettings: uiSettings
         ),
         .target(

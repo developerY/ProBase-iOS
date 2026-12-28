@@ -1,78 +1,100 @@
+import MapKit
 import SwiftUI
 import AshBikeModel
 import AshBikeTracking
-import CoreUI
+import AshBikeUI
 import CoreUtil
 
-/// Ride dashboard: live GPS speed, distance, climb and time, with start and stop.
+/// Ride dashboard. The live route map fills the screen. The speed gauge, stats and controls
+/// float above it on Liquid Glass.
 public struct HomeScreen: View {
     @Environment(RideTracker.self) private var tracker
     @AppStorage(AppSettingsKeys.units) private var units: UnitSystem = .metric
     @State private var confirmingStop = false
+    @Namespace private var mapScope
 
     public init() {}
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                speedometer
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    statsGrid(now: context.date)
-                }
-                if let issue = tracker.issue {
-                    IssueBanner(issue: issue) { tracker.clearIssue() }
-                }
-                startStopButton
+        ZStack {
+            RideMapView(points: tracker.stats.points, mode: .live, scope: mapScope)
+                .ignoresSafeArea()
+
+            VStack {
+                gauge
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .topTrailing) { mapButtons }
+                Spacer()
+                controls
             }
-            .padding()
+            .padding(.horizontal)
+            .padding(.bottom, 8)
         }
-        .navigationTitle("AshBike")
+        .mapScope(mapScope)
+        .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog("End this ride?", isPresented: $confirmingStop, titleVisibility: .visible) {
             Button("Save Ride") { Task { await tracker.stop() } }
             Button("Discard Ride", role: .destructive) { Task { await tracker.discard() } }
         }
     }
 
-    private var speedometer: some View {
-        VStack(spacing: 4) {
-            Text(tracker.isRecording ? speedNumber : "—")
-                .font(.system(size: 88, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(.default, value: speedNumber)
-            Text(units == .metric ? "km/h" : "mph")
-                .font(.title3)
-                .foregroundStyle(.secondary)
+    private var gauge: some View {
+        SpeedGauge(
+            speed: tracker.isRecording ? tracker.stats.currentSpeed : nil,
+            heading: tracker.stats.points.last?.course,
+            units: units
+        )
+        .padding(14)
+        .glassEffect(.regular, in: .circle)
+        .frame(maxWidth: 240)
+        .padding(.top, 8)
+    }
+
+    /// Map controls, placed inside the safe area beside the gauge.
+    private var mapButtons: some View {
+        VStack(spacing: 10) {
+            MapUserLocationButton(scope: mapScope)
+            MapCompass(scope: mapScope)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .background(.fill.quaternary, in: .rect(cornerRadius: 24))
-        .accessibilityElement(children: .combine)
+        .buttonBorderShape(.circle)
+        .padding(.top, 8)
     }
 
-    /// Current speed as a bare number in the chosen units, e.g. "24".
-    private var speedNumber: String {
-        let measurement = Measurement(value: tracker.stats.currentSpeed, unit: UnitSpeed.metersPerSecond)
-            .converted(to: units == .metric ? .kilometersPerHour : .milesPerHour)
-        return measurement.value.formatted(.number.precision(.fractionLength(0)))
+    /// Glass panels that blend together: issue banner, live stats, and the start/stop button.
+    private var controls: some View {
+        GlassEffectContainer(spacing: 12) {
+            VStack(spacing: 12) {
+                if let issue = tracker.issue {
+                    IssueBanner(issue: issue) { tracker.clearIssue() }
+                        .padding()
+                        .glassEffect(.regular.tint(.orange.opacity(0.25)), in: .rect(cornerRadius: 24))
+                        .transition(.opacity)
+                }
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    statsRow(now: context.date)
+                }
+                .padding(.vertical, 14)
+                .padding(.horizontal, 8)
+                .glassEffect(.regular, in: .rect(cornerRadius: 28))
+
+                startStopButton
+            }
+        }
+        .animation(.smooth, value: tracker.issue)
     }
 
-    private func statsGrid(now: Date) -> some View {
+    private func statsRow(now: Date) -> some View {
         let stats = tracker.stats
         let elapsed = tracker.elapsed(at: now)
         let average = stats.averageSpeed(over: Double(elapsed.components.seconds))
-        return Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-            GridRow {
-                StatTile("Duration", value: Formatters.duration(elapsed), systemImage: "timer")
-                StatTile("Distance", value: Formatters.distance(meters: stats.distance, units: units),
-                         systemImage: "point.topleft.down.to.point.bottomright.curvepath")
-            }
-            GridRow {
-                StatTile("Avg Speed", value: Formatters.speed(metersPerSecond: average, units: units),
-                         systemImage: "speedometer")
-                StatTile("Climb", value: Formatters.elevation(meters: stats.elevationGain, units: units),
-                         systemImage: "mountain.2")
-            }
+        return HStack(spacing: 0) {
+            LiveStat("Time", value: Formatters.duration(elapsed))
+            Divider().frame(height: 32)
+            LiveStat("Distance", value: Formatters.distance(meters: stats.distance, units: units))
+            Divider().frame(height: 32)
+            LiveStat("Avg", value: Formatters.speed(metersPerSecond: average, units: units))
+            Divider().frame(height: 32)
+            LiveStat("Climb", value: Formatters.elevation(meters: stats.elevationGain, units: units))
         }
     }
 
@@ -91,11 +113,39 @@ public struct HomeScreen: View {
                   systemImage: recording ? "stop.fill" : "play.fill")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
         }
         .buttonStyle(.glassProminent)
         .controlSize(.large)
         .tint(recording ? .red : .green)
         .disabled(busy)
+    }
+}
+
+/// One compact value in the live stats panel.
+private struct LiveStat: View {
+    let title: LocalizedStringKey
+    let value: String
+
+    init(_ title: LocalizedStringKey, value: String) {
+        self.title = title
+        self.value = value
+    }
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(.headline)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .contentTransition(.numericText())
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -124,8 +174,6 @@ private struct IssueBanner: View {
                 .labelStyle(.iconOnly)
                 .foregroundStyle(.secondary)
         }
-        .padding()
-        .background(.fill.tertiary, in: .rect(cornerRadius: 16))
     }
 
     private var message: LocalizedStringKey {
