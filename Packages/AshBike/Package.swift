@@ -52,7 +52,7 @@ let package = Package(
         ),
         .target(
             name: "AshBikeSettings",
-            dependencies: ["AshBikeModel", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
+            dependencies: ["AshBikeModel", "AshBikeData", .product(name: "CoreUI", package: "Core"), .product(name: "CoreUtil", package: "Core")],
             swiftSettings: uiSettings
         ),
         .target(

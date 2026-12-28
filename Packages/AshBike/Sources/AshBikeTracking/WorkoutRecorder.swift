@@ -53,8 +53,11 @@ final class WorkoutRecorder {
     }
 
     /// Ends the session and saves the workout and route.
-    /// - Returns: Active energy in kilocalories, if HealthKit estimated any.
-    func finish(at date: Date, start: Date, distance: Double, routePointCount: Int) async throws -> Double? {
+    /// - Parameter estimatedCalories: AshBike's own estimate. It's saved only if HealthKit measured
+    ///   no active energy (for example no Apple Watch), so the ride still counts toward the Move ring.
+    /// - Returns: The workout's active energy in kilocalories, measured or estimated.
+    func finish(at date: Date, start: Date, distance: Double, routePointCount: Int,
+                estimatedCalories: Double) async throws -> Double? {
         guard let session, let builder else { return nil }
         defer { reset() }
 
@@ -65,6 +68,18 @@ final class WorkoutRecorder {
             let sample = HKQuantitySample(
                 type: HKQuantityType(.distanceCycling),
                 quantity: HKQuantity(unit: .meter(), doubleValue: distance),
+                start: start,
+                end: date
+            )
+            try await builder.addSamples([sample])
+        }
+
+        let energy = HKQuantityType(.activeEnergyBurned)
+        let measured = builder.statistics(for: energy)?.sumQuantity()?.doubleValue(for: .kilocalorie()) ?? 0
+        if measured <= 0, estimatedCalories > 0 {
+            let sample = HKQuantitySample(
+                type: energy,
+                quantity: HKQuantity(unit: .kilocalorie(), doubleValue: estimatedCalories),
                 start: start,
                 end: date
             )
