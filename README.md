@@ -41,11 +41,11 @@ xcodebuild -project ProBase.xcodeproj -scheme AshBike \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 
 # Run a package's tests (Swift Testing)
-cd Packages/AshBike && xcodebuild test -scheme AshBike \
+cd Packages/AshBike && xcodebuild test -scheme AshBike-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-The Core package's test scheme is `Core-Package`.
+Package test schemes are `AshBike-Package`, `Core-Package` and `GotMind`. A package with more than one library product gets a `-Package` scheme.
 
 ## Adding a feature module
 

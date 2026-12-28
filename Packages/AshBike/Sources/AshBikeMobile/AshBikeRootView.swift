@@ -1,5 +1,6 @@
 import SwiftUI
 import AshBikeData
+import AshBikeTracking
 import AshBikeHome
 import AshBikeRides
 import AshBikeSettings
@@ -8,9 +9,11 @@ import AshBikeSettings
 /// Each tab owns its own NavigationStack so tabs keep independent back stacks.
 public struct AshBikeRootView: View {
     @State private var repository: RideRepository
+    @State private var tracker: RideTracker
 
     public init(repository: RideRepository = RideRepository()) {
         _repository = State(initialValue: repository)
+        _tracker = State(initialValue: RideTracker(repository: repository))
     }
 
     public var body: some View {
@@ -26,6 +29,7 @@ public struct AshBikeRootView: View {
             }
         }
         .environment(repository)
+        .environment(tracker)
     }
 }
 

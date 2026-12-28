@@ -20,6 +20,16 @@ public enum Formatters {
         )
     }
 
+    /// Formats an elevation or climb given in meters, e.g. "180 m" or "591 ft".
+    public static func elevation(meters: Double, units: UnitSystem, locale: Locale = .current) -> String {
+        let measurement = Measurement(value: meters, unit: UnitLength.meters)
+            .converted(to: units == .metric ? .meters : .feet)
+        return measurement.formatted(
+            .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))
+                .locale(locale)
+        )
+    }
+
     /// Formats a speed given in meters per second, e.g. "24 km/h" or "15 mph".
     public static func speed(metersPerSecond: Double, units: UnitSystem, locale: Locale = .current) -> String {
         let measurement = Measurement(value: metersPerSecond, unit: UnitSpeed.metersPerSecond)

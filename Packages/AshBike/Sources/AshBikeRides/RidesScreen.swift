@@ -83,7 +83,7 @@ public struct RideDetailScreen: View {
                              systemImage: "gauge.with.dots.needle.100percent")
                 }
                 GridRow {
-                    StatTile("Climb", value: Formatters.distance(meters: ride.elevationGain, units: units),
+                    StatTile("Climb", value: Formatters.elevation(meters: ride.elevationGain, units: units),
                              systemImage: "mountain.2")
                     StatTile("Calories", value: ride.caloriesBurned.formatted(), systemImage: "flame")
                 }
