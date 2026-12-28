@@ -35,6 +35,7 @@ public struct HomeScreen: View {
         .confirmationDialog("End this ride?", isPresented: $confirmingStop, titleVisibility: .visible) {
             Button("Save Ride") { Task { await tracker.stop() } }
             Button("Discard Ride", role: .destructive) { Task { await tracker.discard() } }
+            Button("Keep Riding", role: .cancel) { tracker.cancelStopping() }
         }
     }
 
@@ -104,6 +105,7 @@ public struct HomeScreen: View {
         let busy = tracker.phase == .starting || tracker.phase == .stopping
         Button {
             if recording {
+                tracker.beginStopping()
                 confirmingStop = true
             } else {
                 Task { await tracker.start(units: units) }

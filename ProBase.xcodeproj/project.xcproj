@@ -105,7 +105,7 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "AshBike/Info.plist",
-        "INFOPLIST_KEY_NSHealthShareUsageDescription": "AshBike reads energy burned and heart rate to show them with your rides.",
+        "INFOPLIST_KEY_NSHealthShareUsageDescription": "AshBike reads your weight and height to estimate calories, and energy burned and heart rate to show them with your rides.",
         "INFOPLIST_KEY_NSHealthUpdateUsageDescription": "AshBike saves your rides to Apple Health as cycling workouts, with distance, route and energy burned.",
         "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "AshBike uses your location during a ride to measure speed, distance and climb, and to record your route.",
         "INFOPLIST_KEY_NSSupportsLiveActivities": "YES",

@@ -34,6 +34,9 @@ public final class RideTracker {
     public private(set) var issue: Issue?
     /// The most recently saved ride, so the UI can offer a summary.
     public private(set) var lastSavedRide: BikeRide?
+    /// Set while the rider is confirming the end of a ride. The ride ends at this moment, not
+    /// when they finish answering, and samples after it are ignored.
+    public private(set) var pendingEndDate: Date?
 
     public var isRecording: Bool { phase == .recording }
 
@@ -58,7 +61,19 @@ public final class RideTracker {
     /// Elapsed ride time at `now`.
     public func elapsed(at now: Date = .now) -> Duration {
         guard let startDate else { return .zero }
-        return .seconds(max(0, now.timeIntervalSince(startDate)))
+        let end = min(now, pendingEndDate ?? now)
+        return .seconds(max(0, end.timeIntervalSince(startDate)))
+    }
+
+    /// Freezes the ride at this moment while the rider confirms Save or Discard.
+    public func beginStopping() {
+        guard phase == .recording else { return }
+        pendingEndDate = .now
+    }
+
+    /// The rider chose to keep riding: recording continues.
+    public func cancelStopping() {
+        pendingEndDate = nil
     }
 
     public func start(units: UnitSystem) async {
@@ -89,7 +104,7 @@ public final class RideTracker {
     public func stop() async {
         guard phase == .recording else { return }
         phase = .stopping
-        let end = Date.now
+        let end = pendingEndDate ?? .now
 
         updatesTask?.cancel()
         updatesTask = nil
@@ -101,11 +116,23 @@ public final class RideTracker {
         let start = startDate ?? end
         await flushRoute()
 
+        let duration = end.timeIntervalSince(start)
+        let estimate = CalorieEstimator.kilocalories(
+            averageSpeed: stats.averageSpeed(over: duration),
+            duration: duration,
+            weightKg: UserDefaults.standard.double(forKey: AppSettingsKeys.riderWeightKg)
+        )
+
         var calories: Double?
         do {
-            calories = try await workout.finish(at: end, start: start, distance: stats.distance, routePointCount: routePointCount)
+            calories = try await workout.finish(at: end, start: start, distance: stats.distance,
+                                                routePointCount: routePointCount, estimatedCalories: estimate)
         } catch {
             issue = .healthUnavailable(error.localizedDescription)
+        }
+        // Use Health's figure when there is one, otherwise AshBike's estimate.
+        if (calories ?? 0) <= 0 {
+            calories = estimate
         }
 
         let ride = stats.ride(startTime: start, endTime: end, caloriesBurned: Int((calories ?? 0).rounded()))
@@ -118,6 +145,7 @@ public final class RideTracker {
         await liveActivity.end(liveState)
         stats = RideStats()
         startDate = nil
+        pendingEndDate = nil
         phase = .idle
     }
 
@@ -134,6 +162,7 @@ public final class RideTracker {
         await liveActivity.end(liveState)
         stats = RideStats()
         startDate = nil
+        pendingEndDate = nil
         phase = .idle
     }
 
@@ -168,7 +197,7 @@ public final class RideTracker {
     }
 
     private func handle(_ location: CLLocation) async {
-        guard phase == .recording else { return }
+        guard phase == .recording, pendingEndDate == nil else { return }
         // Core Location can deliver a cached fix from before the ride; it isn't part of this ride.
         if let startDate, location.timestamp < startDate.addingTimeInterval(-5) { return }
         let point = LocationPoint(
