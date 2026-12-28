@@ -1,0 +1,56 @@
+# ProBase iOS
+
+Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each app is designed for Apple platforms first; there is no shared code with other platforms.
+
+| App | Bundle ID | Status |
+|---|---|---|
+| AshBike | `com.zoewave.probase.ashbike` | Ride dashboard, ride history and settings |
+| GotMind | `com.zoewave.probase.gotmind` | Front page, games and leaderboard, Learn, Zen and settings |
+
+Requirements: Xcode 27, iOS 26 or later.
+
+## Layout
+
+```
+ProBase.xcodeproj     Xcode project (app targets only)
+AshBike/              AshBike app target: @main entry point and assets
+GotMind/              GotMind app target: @main entry point and assets
+Packages/
+├── Core/             CoreUtil (formatting, units), CoreUI (shared SwiftUI components)
+├── AshBike/          AshBikeModel → AshBikeData → Home / Rides / Settings → AshBikeMobile
+└── GotMind/          GotMindModel → GotMindData → Games / Learn / Calm / Settings → GotMindMobile
+```
+
+### Rules
+
+- **App targets stay thin.** They hold only the `@main` app, assets and entitlements, and import one root module (`AshBikeMobile`, `GotMindMobile`).
+- **Dependencies point downward:** Model → Data → Feature → root module. Feature modules never import each other; the root module composes them.
+- **Model modules have no framework dependencies** beyond Foundation, so they stay fast to test.
+- **UI modules default to `@MainActor` isolation** (`.defaultIsolation(MainActor.self)`).
+- **Features depend on repositories (`RideRepository`, `ScoreRepository`), not on SwiftData directly.** Repositories are injected with `.environment`.
+
+## Building and testing
+
+Open `ProBase.xcodeproj`, choose the **AshBike** or **GotMind** scheme, and run.
+
+From the command line:
+
+```sh
+# Build an app
+xcodebuild -project ProBase.xcodeproj -scheme AshBike \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+
+# Run a package's tests (Swift Testing)
+cd Packages/AshBike && xcodebuild test -scheme AshBike \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+The Core package's test scheme is `Core-Package`.
+
+## Adding a feature module
+
+1. Add a `.target` to the app's `Packages/<App>/Package.swift`, depending only on Model, Data and Core.
+2. Add it to the root module's dependencies (`AshBikeMobile` / `GotMindMobile`) and wire it into navigation there.
+3. Add a `.testTarget` for any logic.
+
+No project-file changes are needed: app targets link only the root module.

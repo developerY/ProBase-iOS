@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/*/Package.resolved
+
+# Archives and exports
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Secrets and signing
+*.p12
+*.mobileprovision
+*.cer
+*.p8
+Secrets.xcconfig
