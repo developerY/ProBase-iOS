@@ -231,6 +231,7 @@
         "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
         "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks",
         "MARKETING_VERSION": "1.0",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Seaweed uses the camera to scan receipts. Receipts are read on your iPhone and the photos aren't kept.",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.zoewave.probase.seaweed",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",

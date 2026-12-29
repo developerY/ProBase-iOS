@@ -45,6 +45,17 @@ public enum SpendingCategory: String, CaseIterable, Codable, Sendable, Identifia
     }
 }
 
+/// One line on a receipt, e.g. "Bananas 1.29".
+public struct ReceiptItem: Hashable, Codable, Sendable {
+    public var name: String
+    public var price: Decimal?
+
+    public init(name: String, price: Decimal?) {
+        self.name = name
+        self.price = price
+    }
+}
+
 /// One day-to-day purchase. Bills are tracked separately and never appear here.
 public struct Expense: Identifiable, Hashable, Codable, Sendable {
     public var id: UUID
@@ -53,10 +64,12 @@ public struct Expense: Identifiable, Hashable, Codable, Sendable {
     public var kind: SpendingKind
     public var note: String
     public var date: Date
+    /// Line items, when the expense came from a scanned receipt.
+    public var items: [ReceiptItem]
 
     public init(
         id: UUID = UUID(), amount: Decimal, category: SpendingCategory,
-        kind: SpendingKind? = nil, note: String = "", date: Date = .now
+        kind: SpendingKind? = nil, note: String = "", date: Date = .now, items: [ReceiptItem] = []
     ) {
         self.id = id
         self.amount = amount
@@ -64,5 +77,6 @@ public struct Expense: Identifiable, Hashable, Codable, Sendable {
         self.kind = kind ?? category.defaultKind
         self.note = note
         self.date = date
+        self.items = items
     }
 }
