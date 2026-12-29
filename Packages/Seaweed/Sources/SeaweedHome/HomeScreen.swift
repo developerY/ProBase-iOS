@@ -2,6 +2,7 @@ import Charts
 import SwiftUI
 import SeaweedData
 import SeaweedModel
+import SeaweedScan
 import SeaweedUI
 
 /// The dashboard: what's left to spend this month, how fast it's going, and where it went.
@@ -9,6 +10,7 @@ public struct HomeScreen: View {
     @Environment(BudgetStore.self) private var store
     @State private var addingExpense = false
     @State private var editingIncome = false
+    @State private var receiptSource: ReceiptSource?
     @Environment(\.colorScheme) private var colorScheme
 
     public init() {}
@@ -33,21 +35,41 @@ public struct HomeScreen: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Seaweed")
-        // The add button floats over the content on the Liquid Glass control layer.
+        // The add buttons float over the content on the Liquid Glass control layer.
         .safeAreaInset(edge: .bottom) {
-            Button {
-                addingExpense = true
-            } label: {
-                Label("Add Expense", systemImage: "plus")
-                    .font(.headline)
-                    // The dark-mode accent is a bright teal; black text on it reads far better than white.
-                    .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 6)
+            GlassEffectContainer(spacing: 12) {
+                HStack(spacing: 12) {
+                    // Tap to scan with the camera; press and hold to pick a photo instead.
+                    Menu {
+                        Button("Scan Receipt", systemImage: "doc.text.viewfinder") { receiptSource = .camera }
+                        Button("Choose Receipt Photo", systemImage: "photo") { receiptSource = .photoLibrary }
+                    } label: {
+                        Image(systemName: "camera.fill")
+                            .font(.headline)
+                            .frame(width: 30, height: 30)
+                    } primaryAction: {
+                        receiptSource = .camera
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel("Scan Receipt")
+
+                    Button {
+                        addingExpense = true
+                    } label: {
+                        Label("Add Expense", systemImage: "plus")
+                            .font(.headline)
+                            // The dark-mode accent is a bright teal; black text on it reads far better than white.
+                            .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.glassProminent)
+                }
             }
-            .buttonStyle(.glassProminent)
             .padding(.bottom, 8)
         }
+        .receiptScanner(source: $receiptSource, currencyCode: code) { store.save($0) }
         .sheet(isPresented: $addingExpense) {
             ExpenseEditor(currencyCode: code) { store.save($0) }
         }

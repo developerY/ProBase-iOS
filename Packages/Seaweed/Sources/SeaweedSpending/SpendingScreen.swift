@@ -1,6 +1,7 @@
 import SwiftUI
 import SeaweedData
 import SeaweedModel
+import SeaweedScan
 import SeaweedUI
 
 /// Every expense, grouped by day with a daily total. Swipe to delete, tap to edit.
@@ -8,6 +9,7 @@ public struct SpendingScreen: View {
     @Environment(BudgetStore.self) private var store
     @State private var editing: Expense?
     @State private var adding = false
+    @State private var receiptSource: ReceiptSource?
 
     public init() {}
 
@@ -51,9 +53,14 @@ public struct SpendingScreen: View {
         .navigationTitle("Spending")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Add Expense", systemImage: "plus") { adding = true }
+                Menu("Add", systemImage: "plus") {
+                    Button("Add Expense", systemImage: "square.and.pencil") { adding = true }
+                    Button("Scan Receipt", systemImage: "doc.text.viewfinder") { receiptSource = .camera }
+                    Button("Choose Receipt Photo", systemImage: "photo") { receiptSource = .photoLibrary }
+                }
             }
         }
+        .receiptScanner(source: $receiptSource, currencyCode: code) { store.save($0) }
         .sheet(isPresented: $adding) {
             ExpenseEditor(currencyCode: code) { store.save($0) }
         }

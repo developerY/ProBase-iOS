@@ -46,6 +46,8 @@ final class ExpenseRecord {
     var kind: String
     var note: String
     var date: Date
+    /// Receipt line items as JSON. Optional so stores from before scanning migrate automatically.
+    var itemsData: Data?
 
     init(_ expense: Expense) {
         id = expense.id
@@ -54,6 +56,7 @@ final class ExpenseRecord {
         kind = expense.kind.rawValue
         note = expense.note
         date = expense.date
+        itemsData = Self.encode(expense.items)
     }
 
     func update(from expense: Expense) {
@@ -62,6 +65,11 @@ final class ExpenseRecord {
         kind = expense.kind.rawValue
         note = expense.note
         date = expense.date
+        itemsData = Self.encode(expense.items)
+    }
+
+    private static func encode(_ items: [ReceiptItem]) -> Data? {
+        items.isEmpty ? nil : try? JSONEncoder().encode(items)
     }
 
     var expense: Expense {
@@ -69,7 +77,8 @@ final class ExpenseRecord {
         return Expense(
             id: id, amount: amount, category: category,
             kind: SpendingKind(rawValue: kind) ?? category.defaultKind,
-            note: note, date: date
+            note: note, date: date,
+            items: itemsData.flatMap { try? JSONDecoder().decode([ReceiptItem].self, from: $0) } ?? []
         )
     }
 }

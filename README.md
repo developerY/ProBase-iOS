@@ -6,7 +6,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 |---|---|---|
 | AshBike | `com.zoewave.probase.ashbike` | GPS ride tracking with Apple Health workouts and a Live Activity, live map and speed gauge, ride history with route map and charts, settings |
 | GotMind | `com.zoewave.probase.gotmind` | Front page, games and leaderboard, Learn, Zen and settings |
-| Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, bills and settings |
+| Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
 
@@ -21,7 +21,7 @@ Packages/
 ├── Core/             CoreUtil (formatting, units), CoreUI (shared SwiftUI components)
 ├── AshBike/          AshBikeModel → AshBikeData, AshBikeTracking, AshBikeUI → Home / Rides / Settings → AshBikeMobile
 ├── GotMind/          GotMindModel → GotMindData → Games / Learn / Calm / Settings → GotMindMobile
-└── Seaweed/          SeaweedModel → SeaweedData, SeaweedUI → Home / Spending / Bills / Settings → SeaweedMobile
+└── Seaweed/          SeaweedModel → SeaweedData, SeaweedUI, SeaweedScan → Home / Spending / Bills / Settings → SeaweedMobile
 ```
 
 ### Rules
@@ -60,6 +60,6 @@ No project-file changes are needed: app targets link only the root module.
 
 ## License
 
-ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in, and they stay on your device.
+ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept.
 
 Personal and educational use is permitted. Commercial use and redistribution require prior written consent. See [LICENSE.md](LICENSE.md) for the full terms.
