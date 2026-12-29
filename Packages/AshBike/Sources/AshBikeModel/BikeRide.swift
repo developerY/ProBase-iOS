@@ -86,14 +86,34 @@ extension BikeRide {
                 startTime: now.addingTimeInterval(-86_400 - 3_600),
                 endTime: now.addingTimeInterval(-86_400),
                 totalDistance: 21_400, averageSpeed: 5.9, maxSpeed: 11.2,
-                elevationGain: 180, caloriesBurned: 540, notes: "Lakeside loop"
+                elevationGain: 180, caloriesBurned: 540, notes: "Lakeside loop",
+                locations: sampleRoute(start: now.addingTimeInterval(-86_400 - 3_600), latitude: 37.3349, longitude: -122.0090, loop: true)
             ),
             BikeRide(
                 startTime: now.addingTimeInterval(-3 * 86_400 - 1_800),
                 endTime: now.addingTimeInterval(-3 * 86_400),
                 totalDistance: 9_800, averageSpeed: 5.4, maxSpeed: 9.1,
-                elevationGain: 60, caloriesBurned: 240
+                elevationGain: 60, caloriesBurned: 240,
+                locations: sampleRoute(start: now.addingTimeInterval(-3 * 86_400 - 1_800), latitude: 37.3230, longitude: -122.0320, loop: false)
             ),
         ]
     }()
+
+    /// A wavy or looping GPS track for sample rides.
+    private static func sampleRoute(start: Date, latitude: Double, longitude: Double, loop: Bool) -> [LocationPoint] {
+        (0..<60).map { i in
+            let t = Double(i) / 59
+            let lat: Double
+            let lon: Double
+            if loop {
+                lat = latitude + sin(t * 2 * .pi) * 0.008
+                lon = longitude + (1 - cos(t * 2 * .pi)) * 0.006
+            } else {
+                lat = latitude + t * 0.02
+                lon = longitude + sin(t * 6) * 0.003
+            }
+            return LocationPoint(latitude: lat, longitude: lon, altitude: 30 + sin(t * 4) * 15,
+                                 timestamp: start.addingTimeInterval(t * 1_800), speed: 5 + sin(t * 9) * 1.5)
+        }
+    }
 }
