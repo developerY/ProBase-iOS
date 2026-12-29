@@ -5,7 +5,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 | App | Bundle ID | Status |
 |---|---|---|
 | AshBike | `com.zoewave.probase.ashbike` | GPS ride tracking with Apple Health workouts and a Live Activity, live map and speed gauge, ride history with route map and charts, settings |
-| GotMind | `com.zoewave.probase.gotmind` | Brain games: MemBlox (match falling emoji tiles from memory, with combos, stages, power-ups and ranks) and MindWave (repeat tone sequences and real melodies on a 4×4 grid, with the notes shown on a treble staff), a Hall of Fame, settings, and Learn and Zen to come |
+| GotMind | `com.zoewave.probase.gotmind` | Brain games: MemBlox (match falling emoji tiles from memory, with combos, stages, power-ups and ranks) and MindWave (repeat tone sequences and real melodies on a 4×4 grid, with the notes shown on a treble staff), a Hall of Fame; Zen (paced breathing, guided meditations with optional spoken guidance, mixable soundscapes generated on the device with a sleep timer, a Quiet Time meditation timer, mindfulness exercises and a pressure-free progress view); settings; and Learn to come |
 | Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
@@ -60,6 +60,6 @@ No project-file changes are needed: app targets link only the root module.
 
 ## License
 
-ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept.
+ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept. GotMind keeps game scores and Zen history on your device, and its sounds and spoken guidance are generated on the iPhone.
 
 Personal and educational use is permitted. Commercial use and redistribution require prior written consent. See [LICENSE.md](LICENSE.md) for the full terms.

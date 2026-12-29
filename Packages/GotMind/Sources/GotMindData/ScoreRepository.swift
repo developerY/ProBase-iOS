@@ -39,24 +39,15 @@ public final class ScoreRepository {
 
     private let context: ModelContext
 
-    /// - Parameter inMemory: Use `true` for previews and tests.
-    public init(inMemory: Bool = false) {
-        do {
-            let container = try ModelContainer(
-                for: ScoreRecord.self,
-                configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory)
-            )
-            context = ModelContext(container)
-        } catch {
-            // Keep the app usable with an in-memory store and report the failure.
-            let fallback = try! ModelContainer(
-                for: ScoreRecord.self,
-                configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-            )
-            context = ModelContext(fallback)
-            lastError = error.localizedDescription
-        }
+    public init(store: GotMindStore) {
+        context = ModelContext(store.container)
+        lastError = store.openError
         reload()
+    }
+
+    /// A repository with its own store. Use `true` for previews and tests.
+    public convenience init(inMemory: Bool = false) {
+        self.init(store: GotMindStore(inMemory: inMemory))
     }
 
     public static func preview() -> ScoreRepository {
