@@ -5,7 +5,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 | App | Bundle ID | Status |
 |---|---|---|
 | AshBike | `com.zoewave.probase.ashbike` | GPS ride tracking with Apple Health workouts and a Live Activity, live map and speed gauge, ride history with route map and charts, settings |
-| GotMind | `com.zoewave.probase.gotmind` | Front page, games and leaderboard, Learn, Zen and settings |
+| GotMind | `com.zoewave.probase.gotmind` | Brain games: MemBlox (match falling emoji tiles from memory, with combos, stages, power-ups and ranks) and MindWave (repeat tone sequences and real melodies on a 4×4 grid, with the notes shown on a treble staff), a Hall of Fame, settings, and Learn and Zen to come |
 | Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.

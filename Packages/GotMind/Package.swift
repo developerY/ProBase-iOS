@@ -35,5 +35,6 @@ let package = Package(
             swiftSettings: uiSettings
         ),
         .testTarget(name: "GotMindDataTests", dependencies: ["GotMindData", "GotMindModel"]),
+        .testTarget(name: "GotMindModelTests", dependencies: ["GotMindModel"]),
     ]
 )
