@@ -2,7 +2,7 @@
   "fill": {
     "linear-gradient": [
       "display-p3:0.16471,0.61569,0.56078,1.00000",
-      "display-p3:0.04314,0.23137,0.27843,1.00000"
+      "display-p3:0.02353,0.18824,0.23137,1.00000"
     ]
   },
   "groups": [
@@ -10,30 +10,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "bills.svg",
-          "name": "bills"
+          "image-name": "subject.png",
+          "name": "subject"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "kelp.svg",
-          "name": "kelp"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,
@@ -44,12 +27,12 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "bubbles.svg",
-          "name": "bubbles"
+          "image-name": "light.png",
+          "name": "light"
         }
       ],
       "shadow": {
-        "kind": "neutral",
+        "kind": "none",
         "opacity": 0.5
       },
       "translucency": {

@@ -1,8 +1,8 @@
 {
   "fill": {
     "linear-gradient": [
-      "display-p3:0.93333,0.94902,1.00000,1.00000",
-      "display-p3:0.78039,0.82353,0.99608,1.00000"
+      "display-p3:0.29804,0.11373,0.58431,1.00000",
+      "display-p3:0.06667,0.02745,0.14902,1.00000"
     ]
   },
   "groups": [
@@ -10,47 +10,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "hub.svg",
-          "name": "hub"
+          "image-name": "subject.png",
+          "name": "subject"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "tire.svg",
-          "name": "tire"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "wings.svg",
-          "name": "wings"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,
@@ -61,12 +27,12 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "splash.svg",
-          "name": "splash"
+          "image-name": "light.png",
+          "name": "light"
         }
       ],
       "shadow": {
-        "kind": "neutral",
+        "kind": "none",
         "opacity": 0.5
       },
       "translucency": {

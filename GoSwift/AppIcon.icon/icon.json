@@ -1,8 +1,8 @@
 {
   "fill": {
     "linear-gradient": [
-      "display-p3:1.00000,1.00000,1.00000,1.00000",
-      "display-p3:0.81961,0.98039,0.89804,1.00000"
+      "display-p3:0.94118,0.99216,0.95686,1.00000",
+      "display-p3:0.65490,0.95294,0.81569,1.00000"
     ]
   },
   "groups": [
@@ -10,52 +10,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "throat.svg",
-          "name": "throat"
-        },
-        {
-          "glass": true,
-          "image-name": "bird.svg",
-          "name": "bird"
+          "image-name": "subject.png",
+          "name": "subject"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "flame-core.svg",
-          "name": "flame-core"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "flames.svg",
-          "name": "flames"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,
@@ -66,12 +27,12 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "ring.svg",
-          "name": "ring"
+          "image-name": "light.png",
+          "name": "light"
         }
       ],
       "shadow": {
-        "kind": "neutral",
+        "kind": "none",
         "opacity": 0.5
       },
       "translucency": {
