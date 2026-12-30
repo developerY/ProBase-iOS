@@ -107,10 +107,6 @@ public struct EntryEditor: View {
                     importing = false
                 }
             }
-            .task {
-                // Start typing straight away in a new entry.
-                if original == nil { bodyFocused = true }
-            }
         }
     }
 
