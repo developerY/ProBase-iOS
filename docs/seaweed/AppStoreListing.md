@@ -102,3 +102,19 @@ Seaweed needs no account or sign-in, and it works fully offline.
 
 To try it: tap "Set Monthly Income" on Home, add a bill on the Bills tab, then tap Add Expense or the camera button to scan any printed receipt. Receipt reading runs entirely on the device: with Apple Intelligence where it's available, and Seaweed's built-in rules otherwise.
 ```
+
+## Screenshots
+
+Upload in this order. Sizes are Apple's required largest sizes, so App Store Connect scales them for smaller devices.
+
+| Folder | Device | Size |
+|---|---|---|
+| `screenshots/iphone/` | 6.9-inch iPhone | 1320 × 2868 |
+| `screenshots/ipad/` | 13-inch iPad | 2064 × 2752 |
+
+1. `01-home.png`: left to spend, pace and the month chart
+2. `02-spending.png`: expenses by day, needs and wants
+3. `03-bills.png`: bills taken off first
+4. `04-home-dark.png`: Home in dark mode
+
+The data is sample data, shown as December 16 so the month is half gone. To retake them, run a Debug build with the launch arguments `-SeaweedSampleData -SeaweedDate 2026-12-16 -SeaweedTab 0` (tabs 0 to 3). The sample data lives in memory only and never touches a real budget, and these arguments do nothing in Release builds.

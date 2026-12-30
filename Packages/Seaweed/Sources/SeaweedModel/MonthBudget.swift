@@ -28,6 +28,8 @@ public struct MonthBudget: Sendable, Equatable {
     public let daysLeft: Int
     /// The first instant of the month.
     public let monthStart: Date
+    /// The moment these numbers were worked out for ("today").
+    public let date: Date
 
     public init(
         income: Decimal, bills: [Bill], expenses: [Expense],
@@ -47,6 +49,7 @@ public struct MonthBudget: Sendable, Equatable {
         monthProgress = Double(today) / Double(days)
         daysLeft = max(days - today + 1, 1)
         monthStart = interval.start
+        self.date = date
     }
 
     /// Income after bills: the money available for the whole month.

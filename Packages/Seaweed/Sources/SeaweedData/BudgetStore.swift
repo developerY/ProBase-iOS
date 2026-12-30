@@ -23,6 +23,9 @@ public final class BudgetStore {
         didSet { defaults.set(currencyCode, forKey: SeaweedSettingsKeys.currencyCode) }
     }
 
+    /// Pins "today" for App Store screenshots. `nil` (always, in release builds) means the real date.
+    public var fixedToday: Date?
+
     private let context: ModelContext
     private let defaults: UserDefaults
 
@@ -46,8 +49,8 @@ public final class BudgetStore {
     }
 
     /// The current month's numbers.
-    public func budget(on date: Date = .now) -> MonthBudget {
-        MonthBudget(income: income ?? 0, bills: bills, expenses: expenses, on: date)
+    public func budget(on date: Date? = nil) -> MonthBudget {
+        MonthBudget(income: income ?? 0, bills: bills, expenses: expenses, on: date ?? fixedToday ?? .now)
     }
 
     // MARK: - Bills
