@@ -1,14 +1,90 @@
 {
-  "fill": {
-    "solid": "srgb:0.71391,0.70195,0.68307,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.78431,0.83922,0.87059,1.00000",
+          "display-p3:0.70196,0.77255,0.81176,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.16471,0.21176,0.26667,1.00000",
+          "display-p3:0.05098,0.07843,0.10588,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
+          "glass": true,
+          "image-name": "g.svg",
+          "name": "g"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "cerebrum.png",
+          "name": "cerebrum"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.85
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "cerebellum.png",
+          "name": "cerebellum"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
           "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "image-name": "background.png",
+          "name": "background",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
         }
       ],
       "shadow": {

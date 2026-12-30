@@ -1,14 +1,100 @@
 {
-  "fill": {
-    "solid": "srgb:0.26163,0.43989,0.46244,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.03922,0.20784,0.31373,1.00000",
+          "display-p3:0.00392,0.04706,0.09412,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.03137,0.16863,0.23922,1.00000",
+          "display-p3:0.00392,0.03137,0.05882,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
+          "glass": true,
+          "image-name": "bills-front.png",
+          "name": "bills-front"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "plant-back.png",
+          "name": "plant-back"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.75
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "bubbles.svg",
+          "name": "bubbles"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.35
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
           "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "image-name": "halo.png",
+          "name": "halo"
+        },
+        {
+          "glass": false,
+          "image-name": "rays.png",
+          "name": "rays"
+        },
+        {
+          "glass": false,
+          "image-name": "water.png",
+          "name": "water",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
         }
       ],
       "shadow": {

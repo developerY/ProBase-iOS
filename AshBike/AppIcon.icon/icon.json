@@ -1,14 +1,95 @@
 {
-  "fill": {
-    "solid": "srgb:0.86909,0.89825,0.92574,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.75686,0.79608,0.83137,1.00000",
+          "display-p3:0.64706,0.68235,0.71765,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.14902,0.19608,0.23922,1.00000",
+          "display-p3:0.05490,0.05882,0.07059,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
+          "glass": true,
+          "image-name": "wing-front.png",
+          "name": "wing-front"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 1.0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "wheel.png",
+          "name": "wheel"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "wing-back.png",
+          "name": "wing-back"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.7
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
           "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "image-name": "splash.png",
+          "name": "splash"
+        },
+        {
+          "glass": false,
+          "image-name": "background.png",
+          "name": "background",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
         }
       ],
       "shadow": {

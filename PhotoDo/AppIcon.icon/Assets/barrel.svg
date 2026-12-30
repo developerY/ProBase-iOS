@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
+<defs>
+ <linearGradient id='tip' x1='0.15' y1='0.05' x2='0.85' y2='0.95'><stop offset='0' stop-color='#E0F2FE'/><stop offset='0.45' stop-color='#7DD3FC'/><stop offset='1' stop-color='#0EA5E9'/></linearGradient>
+ <linearGradient id='rim' x1='0.85' y1='0.95' x2='0.15' y2='0.05'><stop offset='0' stop-color='#BAE6FD'/><stop offset='1' stop-color='#1D4ED8'/></linearGradient>
+ <linearGradient id='shine' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF' stop-opacity='0.95'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient>
+</defs>
+<circle cx='508' cy='548' r='214' fill='url(#tip)'/>
+<path d='M330 452 A 202 202 0 0 1 566 354' fill='none' stroke='url(#shine)' stroke-width='14' stroke-linecap='round'/>
+<circle cx='508' cy='548' r='172' fill='url(#rim)'/>
+</svg>

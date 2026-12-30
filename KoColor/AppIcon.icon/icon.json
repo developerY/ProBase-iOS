@@ -1,19 +1,69 @@
 {
-  "fill": {
-    "solid": "srgb:0.88451,0.85771,0.93300,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.90588,0.89020,0.95294,1.00000",
+          "display-p3:0.87843,0.86275,0.92157,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.11765,0.16471,0.29020,1.00000",
+          "display-p3:0.03922,0.06275,0.12549,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
-          "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "glass": true,
+          "image-name": "center.png",
+          "name": "center"
         }
       ],
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "petals-front.png",
+          "name": "petals-front"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.9
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "petals-back.png",
+          "name": "petals-back"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,

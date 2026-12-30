@@ -1,19 +1,132 @@
 {
-  "fill": {
-    "solid": "srgb:0.99858,0.99877,0.99833,1.00000"
-  },
   "groups": [
     {
       "layers": [
         {
-          "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "glass": true,
+          "image-name": "wing.png",
+          "name": "wing"
         }
       ],
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "body-dark.png",
+          "name": "body-dark",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": true,
+          "image-name": "body.png",
+          "name": "body",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.85
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "tail.png",
+          "name": "tail"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.7
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "ring.svg",
+          "name": "ring"
+        },
+        {
+          "glass": false,
+          "image-name": "rim.png",
+          "name": "rim",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": false,
+          "image-name": "glow.png",
+          "name": "glow",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": false,
+          "image-name": "glow-light.png",
+          "name": "glow-light",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
       },
       "translucency": {
         "enabled": false,
@@ -23,5 +136,24 @@
   ],
   "supported-platforms": {
     "squares": "shared"
-  }
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.93333,0.99216,0.96471,1.00000",
+          "display-p3:0.56863,0.90588,0.78824,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.06275,0.20392,0.20784,1.00000",
+          "display-p3:0.01569,0.05490,0.06275,1.00000"
+        ]
+      }
+    }
+  ]
 }
