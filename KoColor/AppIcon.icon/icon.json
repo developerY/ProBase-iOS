@@ -23,13 +23,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "tier4.png",
-          "name": "tier4"
+          "image-name": "center.png",
+          "name": "center"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.9
+        "opacity": 0.95
       },
       "translucency": {
         "enabled": false,
@@ -46,7 +46,7 @@
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.85
+        "opacity": 0.9
       },
       "translucency": {
         "enabled": false,
