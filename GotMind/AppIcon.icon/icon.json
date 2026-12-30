@@ -23,8 +23,42 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "foreground.png",
-          "name": "foreground"
+          "image-name": "g.svg",
+          "name": "g"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 1.0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "cerebrum.png",
+          "name": "cerebrum"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.85
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "cerebellum.png",
+          "name": "cerebellum"
         }
       ],
       "shadow": {
