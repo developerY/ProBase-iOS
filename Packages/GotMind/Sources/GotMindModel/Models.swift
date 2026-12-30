@@ -16,8 +16,8 @@ public enum Game: String, CaseIterable, Codable, Sendable, Identifiable, Hashabl
 
     public var subtitle: String {
         switch self {
-        case .memBlox: String(localized: "Remember and repeat block patterns")
-        case .mindWave: String(localized: "Train your ear with tones and melodies")
+        case .memBlox: String(localized: "Match falling tiles from memory")
+        case .mindWave: String(localized: "Repeat sequences of tones and melodies")
         }
     }
 
@@ -35,12 +35,18 @@ public struct GameScore: Identifiable, Hashable, Codable, Sendable {
     public var game: Game
     public var points: Int
     public var date: Date
+    /// Stage reached.
+    public var stage: Int?
+    /// MemBlox letter grade, S to D.
+    public var rank: String?
 
-    public init(id: UUID = UUID(), game: Game, points: Int, date: Date = .now) {
+    public init(id: UUID = UUID(), game: Game, points: Int, date: Date = .now, stage: Int? = nil, rank: String? = nil) {
         self.id = id
         self.game = game
         self.points = points
         self.date = date
+        self.stage = stage
+        self.rank = rank
     }
 }
 

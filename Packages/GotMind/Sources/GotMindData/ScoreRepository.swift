@@ -10,16 +10,23 @@ final class ScoreRecord {
     var gameRawValue: String
     var points: Int
     var date: Date
+    // Optional, so stores from before stages and ranks migrate automatically.
+    var stage: Int?
+    var rank: String?
 
     init(_ score: GameScore) {
         id = score.id
         gameRawValue = score.game.rawValue
         points = score.points
         date = score.date
+        stage = score.stage
+        rank = score.rank
     }
 
     var score: GameScore? {
-        Game(rawValue: gameRawValue).map { GameScore(id: id, game: $0, points: points, date: date) }
+        Game(rawValue: gameRawValue).map {
+            GameScore(id: id, game: $0, points: points, date: date, stage: stage, rank: rank)
+        }
     }
 }
 
@@ -54,15 +61,34 @@ public final class ScoreRepository {
 
     public static func preview() -> ScoreRepository {
         let repository = ScoreRepository(inMemory: true)
-        repository.record(GameScore(game: .memBlox, points: 1_250))
-        repository.record(GameScore(game: .memBlox, points: 980))
-        repository.record(GameScore(game: .mindWave, points: 640))
+        repository.record(GameScore(game: .memBlox, points: 1_250, stage: 6, rank: "A"))
+        repository.record(GameScore(game: .memBlox, points: 980, stage: 5, rank: "B"))
+        repository.record(GameScore(game: .memBlox, points: 310, stage: 2, rank: "C"))
+        repository.record(GameScore(game: .mindWave, points: 640, stage: 4))
+        repository.record(GameScore(game: .mindWave, points: 220, stage: 2))
         return repository
     }
 
     public func record(_ score: GameScore) {
         context.insert(ScoreRecord(score))
         do {
+            try context.save()
+        } catch {
+            lastError = error.localizedDescription
+        }
+        reload()
+    }
+
+    /// The highest scores for a game, best first.
+    public func top(for game: Game, limit: Int = 10) -> [GameScore] {
+        Array(scores.filter { $0.game == game }.prefix(limit))
+    }
+
+    /// Deletes every score for a game.
+    public func clear(_ game: Game) {
+        let raw = game.rawValue
+        do {
+            try context.delete(model: ScoreRecord.self, where: #Predicate { $0.gameRawValue == raw })
             try context.save()
         } catch {
             lastError = error.localizedDescription
