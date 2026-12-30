@@ -23,8 +23,8 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "plant.png",
-          "name": "plant"
+          "image-name": "bills-front.png",
+          "name": "bills-front"
         }
       ],
       "shadow": {
@@ -40,13 +40,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "kelp-mid.png",
-          "name": "kelp-mid"
+          "image-name": "plant-back.png",
+          "name": "plant-back"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.8
+        "opacity": 0.75
       },
       "translucency": {
         "enabled": false,
@@ -57,13 +57,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "kelp-back.png",
-          "name": "kelp-back"
+          "image-name": "bubbles.svg",
+          "name": "bubbles"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.6
+        "opacity": 0.35
       },
       "translucency": {
         "enabled": false,
@@ -76,6 +76,11 @@
           "glass": false,
           "image-name": "halo.png",
           "name": "halo"
+        },
+        {
+          "glass": false,
+          "image-name": "rays.png",
+          "name": "rays"
         },
         {
           "glass": false,
