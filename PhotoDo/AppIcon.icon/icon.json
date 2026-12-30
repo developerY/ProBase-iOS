@@ -65,6 +65,34 @@
               "value": true
             }
           ]
+        },
+        {
+          "glass": true,
+          "image-name": "barrel-dark.svg",
+          "name": "barrel-dark",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": true,
+          "image-name": "barrel.svg",
+          "name": "barrel",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
         }
       ],
       "shadow": {
@@ -80,8 +108,8 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "camera-dark.png",
-          "name": "camera-dark",
+          "image-name": "body-dark.png",
+          "name": "body-dark",
           "hidden-specializations": [
             {
               "value": true
@@ -94,8 +122,8 @@
         },
         {
           "glass": true,
-          "image-name": "camera.png",
-          "name": "camera",
+          "image-name": "body.png",
+          "name": "body",
           "hidden-specializations": [
             {
               "value": false
@@ -118,6 +146,34 @@
     },
     {
       "layers": [
+        {
+          "glass": true,
+          "image-name": "top-dark.png",
+          "name": "top-dark",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": true,
+          "image-name": "top.png",
+          "name": "top",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        },
         {
           "glass": false,
           "image-name": "halo-dark.png",
@@ -148,8 +204,8 @@
         }
       ],
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,

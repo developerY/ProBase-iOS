@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
+<defs>
+ <linearGradient id='barrel' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#1E293B'/></linearGradient>
+ <linearGradient id='rim' x1='1' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#0F172A'/></linearGradient>
+ <radialGradient id='glass' cx='0.42' cy='0.38' r='0.75'><stop offset='0' stop-color='#3B5BDB'/><stop offset='0.45' stop-color='#14286B'/><stop offset='1' stop-color='#030817'/></radialGradient>
+ <radialGradient id='iris' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#0B1640'/><stop offset='1' stop-color='#0B1640' stop-opacity='0'/></radialGradient>
+</defs><circle cx='508' cy='548' r='204' fill='url(#barrel)'/><circle cx='508' cy='548' r='176' fill='url(#rim)'/></svg>
