@@ -1,17 +1,30 @@
 {
-  "fill": {
-    "linear-gradient": [
-      "display-p3:0.98824,0.90588,0.95294,1.00000",
-      "display-p3:0.74902,0.85882,0.99608,1.00000"
-    ]
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.90588,0.89020,0.95294,1.00000",
+          "display-p3:0.87843,0.86275,0.92157,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.11765,0.16471,0.29020,1.00000",
+          "display-p3:0.03922,0.06275,0.12549,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
           "glass": true,
-          "image-name": "subject.png",
-          "name": "subject"
+          "image-name": "foreground.png",
+          "name": "foreground"
         }
       ],
       "shadow": {
@@ -27,8 +40,17 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "light.png",
-          "name": "light"
+          "image-name": "background.png",
+          "name": "background",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
         }
       ],
       "shadow": {
