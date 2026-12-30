@@ -50,36 +50,43 @@ public struct GameScore: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
-/// Zen / calm activities.
-public enum CalmActivity: String, CaseIterable, Sendable, Identifiable, Hashable {
+/// Zen activities.
+public enum CalmActivity: String, CaseIterable, Codable, Sendable, Identifiable, Hashable {
     case breathing
-    case guidedMeditation
-    case mindfulness
+    case meditation
     case soundscapes
     case quietTime
-    case teaCeremony
+    case mindfulness
 
     public var id: String { rawValue }
 
     public var title: String {
         switch self {
         case .breathing: String(localized: "Breathing")
-        case .guidedMeditation: String(localized: "Guided Meditation")
-        case .mindfulness: String(localized: "Mindfulness")
+        case .meditation: String(localized: "Meditations")
         case .soundscapes: String(localized: "Soundscapes")
         case .quietTime: String(localized: "Quiet Time")
-        case .teaCeremony: String(localized: "Tea Ceremony")
+        case .mindfulness: String(localized: "Mindfulness")
+        }
+    }
+
+    public var subtitle: String {
+        switch self {
+        case .breathing: String(localized: "Relax and reset")
+        case .meditation: String(localized: "Guided sessions")
+        case .soundscapes: String(localized: "Relaxing sounds")
+        case .quietTime: String(localized: "Meditate your way")
+        case .mindfulness: String(localized: "Short exercises")
         }
     }
 
     public var systemImage: String {
         switch self {
         case .breathing: "wind"
-        case .guidedMeditation: "figure.mind.and.body"
+        case .meditation: "figure.mind.and.body"
+        case .soundscapes: "water.waves"
+        case .quietTime: "timer"
         case .mindfulness: "leaf"
-        case .soundscapes: "speaker.wave.2"
-        case .quietTime: "moon.stars"
-        case .teaCeremony: "cup.and.saucer"
         }
     }
 }
