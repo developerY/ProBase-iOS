@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "display-p3:0.08235,0.50588,0.54118,1.00000",
-          "display-p3:0.01176,0.27059,0.30588,1.00000"
+          "display-p3:0.03922,0.20784,0.31373,1.00000",
+          "display-p3:0.00392,0.04706,0.09412,1.00000"
         ]
       }
     },
@@ -12,8 +12,8 @@
       "appearance": "dark",
       "value": {
         "linear-gradient": [
-          "display-p3:0.05882,0.29020,0.27843,1.00000",
-          "display-p3:0.01569,0.12549,0.10588,1.00000"
+          "display-p3:0.03137,0.16863,0.23922,1.00000",
+          "display-p3:0.00392,0.03137,0.05882,1.00000"
         ]
       }
     }
@@ -23,13 +23,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "foreground.png",
-          "name": "foreground"
+          "image-name": "plant.png",
+          "name": "plant"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.6
+        "opacity": 0.9
       },
       "translucency": {
         "enabled": false,
@@ -40,8 +40,25 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "background.png",
-          "name": "background",
+          "image-name": "halo.png",
+          "name": "halo"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "water.png",
+          "name": "water",
           "hidden-specializations": [
             {
               "value": false
