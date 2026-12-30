@@ -29,7 +29,41 @@
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.9
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "kelp-mid.png",
+          "name": "kelp-mid"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.8
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "kelp-back.png",
+          "name": "kelp-back"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,
@@ -42,19 +76,7 @@
           "glass": false,
           "image-name": "halo.png",
           "name": "halo"
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
+        },
         {
           "glass": false,
           "image-name": "water.png",
