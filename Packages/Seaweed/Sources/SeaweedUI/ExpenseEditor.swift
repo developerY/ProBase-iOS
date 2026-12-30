@@ -165,8 +165,8 @@ private struct ScanBanner: View {
             return "Type the amount paid. Anything else Seaweed found is filled in below."
         }
         return scan.usedAppleIntelligence
-            ? "Read on this iPhone with Apple Intelligence. Check the details before saving."
-            : "Read on this iPhone. Check the details before saving."
+            ? "Read on this device with Apple Intelligence. Check the details before saving."
+            : "Read on this device. Check the details before saving."
     }
 }
 
