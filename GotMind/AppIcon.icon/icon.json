@@ -1,43 +1,23 @@
 {
   "fill": {
-    "linear-gradient": [
-      "display-p3:0.50588,0.54902,0.97255,1.00000",
-      "display-p3:0.21569,0.18824,0.63922,1.00000"
-    ]
+    "solid": "srgb:0.71391,0.70195,0.68307,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
-          "glass": true,
-          "image-name": "spark.svg",
-          "name": "spark"
+          "glass": false,
+          "image-name": "art.png",
+          "name": "art"
         }
       ],
       "shadow": {
-        "kind": "neutral",
+        "kind": "none",
         "opacity": 0.5
       },
       "translucency": {
         "enabled": false,
-        "value": 0.4
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "enso.svg",
-          "name": "enso"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": true,
-        "value": 0.4
+        "value": 0.5
       }
     }
   ],
