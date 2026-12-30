@@ -23,8 +23,25 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "fg-dark.png",
-          "name": "fg-dark",
+          "image-name": "check.svg",
+          "name": "check"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.9
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "camera-dark.png",
+          "name": "camera-dark",
           "hidden-specializations": [
             {
               "value": true
@@ -37,8 +54,8 @@
         },
         {
           "glass": true,
-          "image-name": "fg.png",
-          "name": "fg",
+          "image-name": "camera.png",
+          "name": "camera",
           "hidden-specializations": [
             {
               "value": false
@@ -52,7 +69,47 @@
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.7
+        "opacity": 0.9
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "halo-dark.png",
+          "name": "halo-dark",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": false,
+          "image-name": "halo.png",
+          "name": "halo",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
       },
       "translucency": {
         "enabled": false,
