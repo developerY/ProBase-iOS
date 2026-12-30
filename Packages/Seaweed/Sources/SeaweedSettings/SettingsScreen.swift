@@ -13,6 +13,13 @@ public struct SettingsScreen: View {
     public var body: some View {
         @Bindable var store = store
         Form {
+            if store.isTemporary {
+                Section {
+                    Label("Your entries aren't being saved right now. Close Seaweed and open it again.", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                }
+            }
+
             Section("Money") {
                 Button { editingIncome = true } label: {
                     LabeledContent("Monthly Income") {
@@ -41,6 +48,9 @@ public struct SettingsScreen: View {
                 Label("Everything stays on this iPhone.", systemImage: "iphone")
                 Label("No bank logins, no accounts, no servers.", systemImage: "building.columns")
                 Label("No ads and no analytics.", systemImage: "eye.slash")
+                Link(destination: Self.privacyPolicyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised.fill")
+                }
             } header: {
                 Text("Privacy")
             } footer: {
@@ -52,6 +62,9 @@ public struct SettingsScreen: View {
             IncomeEditor(income: store.income, currencyCode: store.currencyCode) { store.income = $0 }
         }
     }
+
+    /// The published policy; the same URL is in the App Store listing.
+    private static let privacyPolicyURL = URL(string: "https://github.com/developerY/ProBase-iOS/blob/main/docs/seaweed/PrivacyPolicy.md")!
 
     /// Common currencies sorted by name, with the current one always included.
     private static let currencies: [String] = {

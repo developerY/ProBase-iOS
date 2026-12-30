@@ -11,7 +11,11 @@ public final class BudgetStore {
     public private(set) var bills: [Bill] = []
     /// Newest first.
     public private(set) var expenses: [Expense] = []
-    public private(set) var lastError: String?
+    /// A storage failure the person should hear about. The UI shows it, then sets it back to `nil`.
+    public var problem: StorageProblem?
+    /// `true` when the saved data couldn't be opened and Seaweed is running on a temporary,
+    /// in-memory store. Nothing added in this state survives quitting the app.
+    public private(set) var isTemporary = false
 
     /// Monthly take-home income. `nil` until the user sets it.
     public var income: Decimal? {
@@ -30,20 +34,35 @@ public final class BudgetStore {
     private let defaults: UserDefaults
 
     /// - Parameter inMemory: Use `true` for previews and tests; settings then go to a throwaway suite.
-    public init(inMemory: Bool = false) {
+    public convenience init(inMemory: Bool = false) {
+        self.init(inMemory: inMemory, storeURL: nil)
+    }
+
+    /// - Parameter storeURL: Where to keep the database; `nil` uses the default location. Tests use
+    ///   it to make opening fail.
+    init(inMemory: Bool, storeURL: URL?) {
         defaults = inMemory ? UserDefaults(suiteName: "seaweed.preview.\(UUID())") ?? .standard : .standard
         income = defaults.string(forKey: SeaweedSettingsKeys.monthlyIncome).flatMap { Decimal(string: $0, locale: Locale(identifier: "en_US_POSIX")) }
         currencyCode = defaults.string(forKey: SeaweedSettingsKeys.currencyCode) ?? SeaweedSettingsKeys.defaultCurrencyCode
 
         let schema = Schema([BillRecord.self, ExpenseRecord.self])
+        let configuration = if inMemory {
+            ModelConfiguration(isStoredInMemoryOnly: true)
+        } else if let storeURL {
+            ModelConfiguration(url: storeURL)
+        } else {
+            ModelConfiguration()
+        }
         do {
-            let container = try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory))
+            let container = try ModelContainer(for: schema, configurations: configuration)
             context = ModelContext(container)
         } catch {
-            // Fall back to memory so the app still launches; surface the problem to the UI.
+            // Keep the app usable on a temporary store, and leave the saved file alone so the data
+            // can come back on a later launch. The UI must tell the person nothing is being kept.
             let fallback = try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             context = ModelContext(fallback)
-            lastError = error.localizedDescription
+            isTemporary = true
+            problem = .couldNotOpen
         }
         reload()
     }
@@ -71,7 +90,7 @@ public final class BudgetStore {
         do {
             try context.delete(model: BillRecord.self, where: #Predicate { $0.id == id })
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         persist()
     }
@@ -94,7 +113,7 @@ public final class BudgetStore {
         do {
             try context.delete(model: ExpenseRecord.self, where: #Predicate { $0.id == id })
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         persist()
     }
@@ -105,7 +124,7 @@ public final class BudgetStore {
         do {
             try context.save()
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         reload()
     }
@@ -115,8 +134,13 @@ public final class BudgetStore {
             bills = try context.fetch(FetchDescriptor<BillRecord>(sortBy: [SortDescriptor(\.createdAt)])).map(\.bill)
             expenses = try context.fetch(FetchDescriptor<ExpenseRecord>(sortBy: [SortDescriptor(\.date, order: .reverse)])).map(\.expense)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotOpen)
         }
+    }
+
+    /// Records a problem without hiding a more serious one that hasn't been shown yet.
+    private func report(_ new: StorageProblem) {
+        if problem != .couldNotOpen { problem = new }
     }
 }
 
