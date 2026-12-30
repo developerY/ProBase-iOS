@@ -1,18 +1,55 @@
 {
   "fill": {
-    "solid": "srgb:0.71391,0.70195,0.68307,1.00000"
+    "linear-gradient": [
+      "display-p3:0.96078,0.96078,0.95686,1.00000",
+      "display-p3:0.65882,0.63529,0.61961,1.00000"
+    ]
   },
   "groups": [
     {
       "layers": [
         {
-          "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "glass": true,
+          "image-name": "g.svg",
+          "name": "g"
         }
       ],
       "shadow": {
-        "kind": "none",
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "maze.svg",
+          "name": "maze"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "brain.svg",
+          "name": "brain"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
         "opacity": 0.5
       },
       "translucency": {

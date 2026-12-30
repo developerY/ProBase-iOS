@@ -1,18 +1,72 @@
 {
   "fill": {
-    "solid": "srgb:0.86909,0.89825,0.92574,1.00000"
+    "linear-gradient": [
+      "display-p3:0.93333,0.94902,1.00000,1.00000",
+      "display-p3:0.78039,0.82353,0.99608,1.00000"
+    ]
   },
   "groups": [
     {
       "layers": [
         {
-          "glass": false,
-          "image-name": "art.png",
-          "name": "art"
+          "glass": true,
+          "image-name": "hub.svg",
+          "name": "hub"
         }
       ],
       "shadow": {
-        "kind": "none",
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "tire.svg",
+          "name": "tire"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "wings.svg",
+          "name": "wings"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "splash.svg",
+          "name": "splash"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
         "opacity": 0.5
       },
       "translucency": {
