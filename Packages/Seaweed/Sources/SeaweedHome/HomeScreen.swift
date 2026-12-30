@@ -267,7 +267,7 @@ private struct SpendingChart: View {
 
     /// One point at the start of the month, then one per day with spending, up to now.
     private func runningTotals(calendar: Calendar) -> [Point] {
-        let thisMonth = expenses.filter { $0.date >= budget.monthStart && $0.date <= .now }
+        let thisMonth = expenses.filter { $0.date >= budget.monthStart && $0.date <= budget.date }
         let byDay = Dictionary(grouping: thisMonth) { calendar.startOfDay(for: $0.date) }
         var total = 0.0
         var points = [Point(date: budget.monthStart, total: 0)]
@@ -275,7 +275,7 @@ private struct SpendingChart: View {
             total += byDay[day, default: []].reduce(0) { $0 + $1.amount.doubleValue }
             points.append(Point(date: day, total: total))
         }
-        points.append(Point(date: .now, total: total))
+        points.append(Point(date: budget.date, total: total))
         return points
     }
 }
