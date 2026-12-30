@@ -17,9 +17,18 @@ public enum GotMindRoute: Hashable {
 public struct GotMindRootView: View {
     @State private var path: [GotMindRoute] = []
     @State private var scores: ScoreRepository
+    @State private var zen: ZenRepository
+    @State private var zenAudio = ZenAudio()
 
-    public init(scores: ScoreRepository = ScoreRepository()) {
+    /// - Parameter store: The app's one SwiftData store, shared by scores and Zen history.
+    public init(store: GotMindStore = GotMindStore()) {
+        _scores = State(initialValue: ScoreRepository(store: store))
+        _zen = State(initialValue: ZenRepository(store: store))
+    }
+
+    init(scores: ScoreRepository, zen: ZenRepository) {
         _scores = State(initialValue: scores)
+        _zen = State(initialValue: zen)
     }
 
     public var body: some View {
@@ -35,6 +44,12 @@ public struct GotMindRootView: View {
                 }
         }
         .environment(scores)
+        .environment(zen)
+        .environment(zenAudio)
+        .onChange(of: path) { _, path in
+            // Zen sounds play while you're anywhere in Zen, and stop when you leave it.
+            if !path.contains(.zen) { zenAudio.shutDown() }
+        }
     }
 }
 
@@ -162,5 +177,5 @@ extension Color {
 }
 
 #Preview {
-    GotMindRootView(scores: .preview())
+    GotMindRootView(scores: .preview(), zen: .preview())
 }
