@@ -2,9 +2,9 @@
 <defs>
  <linearGradient id='tip' x1='0.15' y1='0.05' x2='0.85' y2='0.95'><stop offset='0' stop-color='#BAE6FD'/><stop offset='0.45' stop-color='#60A5FA'/><stop offset='1' stop-color='#2563EB'/></linearGradient>
  <linearGradient id='rim' x1='0.85' y1='0.95' x2='0.15' y2='0.05'><stop offset='0' stop-color='#7DD3FC'/><stop offset='1' stop-color='#172554'/></linearGradient>
- <linearGradient id='shine' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF' stop-opacity='0.8'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient>
+ <linearGradient id='shine' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF' stop-opacity='0.95'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient>
 </defs>
-<circle cx='508' cy='548' r='204' fill='url(#tip)'/>
-<path d='M346 450 A 190 190 0 0 1 560 364' fill='none' stroke='url(#shine)' stroke-width='10' stroke-linecap='round'/>
-<circle cx='508' cy='548' r='176' fill='url(#rim)'/>
+<circle cx='508' cy='548' r='214' fill='url(#tip)'/>
+<path d='M330 452 A 202 202 0 0 1 566 354' fill='none' stroke='url(#shine)' stroke-width='14' stroke-linecap='round'/>
+<circle cx='508' cy='548' r='172' fill='url(#rim)'/>
 </svg>
