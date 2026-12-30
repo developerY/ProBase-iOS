@@ -30,7 +30,7 @@ public struct ProjectsScreen: View {
                                 changed.isFavorite.toggle()
                                 store.save(changed)
                             }
-                            .tint(.yellow)
+                            .tint(.orange)
                         }
                         .swipeActions(edge: .trailing) {
                             Button("Delete", systemImage: "trash", role: .destructive) {
@@ -76,8 +76,10 @@ public struct ProjectsScreen: View {
                     withAnimation { showingArchive.toggle() }
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("New Project", systemImage: "plus") { editing = Project(name: "") }
+            if !showingArchive {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("New Project", systemImage: "plus") { editing = Project(name: "") }
+                }
             }
         }
         .sheet(item: $editing) { project in

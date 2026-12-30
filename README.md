@@ -6,6 +6,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 |---|---|---|
 | AshBike | `com.zoewave.probase.ashbike` | GPS ride tracking with Apple Health workouts and a Live Activity, live map and speed gauge, ride history with route map and charts, settings |
 | GotMind | `com.zoewave.probase.gotmind` | Front page, games and leaderboard, Learn, Zen and settings |
+| PhotoDo | `com.zoewave.probase.photodo` | Photo-first projects: checklists, photos from the camera or library, budgets with expenses, categories and templates |
 | Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
@@ -16,25 +17,27 @@ Requirements: Xcode 27, iOS 26 or later.
 ProBase.xcodeproj     Xcode project (app targets only)
 AshBike/              AshBike app target: @main entry point and assets
 GotMind/              GotMind app target: @main entry point and assets
+PhotoDo/              PhotoDo app target: @main entry point and assets
 Seaweed/              Seaweed app target: @main entry point and assets
 Packages/
 ├── Core/             CoreUtil (formatting, units), CoreUI (shared SwiftUI components)
 ├── AshBike/          AshBikeModel → AshBikeData, AshBikeTracking, AshBikeUI → Home / Rides / Settings → AshBikeMobile
 ├── GotMind/          GotMindModel → GotMindData → Games / Learn / Calm / Settings → GotMindMobile
+├── PhotoDo/          PhotoDoModel → PhotoDoData, PhotoDoUI → Projects / Settings → PhotoDoMobile
 └── Seaweed/          SeaweedModel → SeaweedData, SeaweedUI, SeaweedScan → Home / Spending / Bills / Settings → SeaweedMobile
 ```
 
 ### Rules
 
-- **App targets stay thin.** They hold only the `@main` app, assets and entitlements, and import one root module (`AshBikeMobile`, `GotMindMobile`, `SeaweedMobile`).
+- **App targets stay thin.** They hold only the `@main` app, assets and entitlements, and import one root module (`AshBikeMobile`, `GotMindMobile`, `PhotoDoMobile`, `SeaweedMobile`).
 - **Dependencies point downward:** Model → Data → Feature → root module. Feature modules never import each other; the root module composes them.
 - **Model modules have no framework dependencies** beyond Foundation, so they stay fast to test.
 - **UI modules default to `@MainActor` isolation** (`.defaultIsolation(MainActor.self)`).
-- **Features depend on repositories (`RideRepository`, `ScoreRepository`, `BudgetStore`), not on SwiftData directly.** Repositories are injected with `.environment`.
+- **Features depend on repositories (`RideRepository`, `ScoreRepository`, `PhotoDoStore`, `BudgetStore`), not on SwiftData directly.** Repositories are injected with `.environment`.
 
 ## Building and testing
 
-Open `ProBase.xcodeproj`, choose the **AshBike**, **GotMind** or **Seaweed** scheme, and run.
+Open `ProBase.xcodeproj`, choose the **AshBike**, **GotMind**, **PhotoDo** or **Seaweed** scheme, and run.
 
 From the command line:
 
@@ -48,18 +51,18 @@ cd Packages/AshBike && xcodebuild test -scheme AshBike-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-Package test schemes are `AshBike-Package`, `Core-Package`, `GotMind` and `Seaweed`. A package with more than one library product gets a `-Package` scheme.
+Package test schemes are `AshBike-Package`, `Core-Package`, `GotMind`, `PhotoDo` and `Seaweed`. A package with more than one library product gets a `-Package` scheme.
 
 ## Adding a feature module
 
 1. Add a `.target` to the app's `Packages/<App>/Package.swift`, depending only on Model, Data and Core.
-2. Add it to the root module's dependencies (`AshBikeMobile` / `GotMindMobile` / `SeaweedMobile`) and wire it into navigation there.
+2. Add it to the root module's dependencies (`AshBikeMobile` / `GotMindMobile` / `PhotoDoMobile` / `SeaweedMobile`) and wire it into navigation there.
 3. Add a `.testTarget` for any logic.
 
 No project-file changes are needed: app targets link only the root module.
 
 ## License
 
-ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept.
+ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept. PhotoDo keeps projects and photos only on your device; photos you take or pick are resized on the iPhone and never uploaded.
 
 Personal and educational use is permitted. Commercial use and redistribution require prior written consent. See [LICENSE.md](LICENSE.md) for the full terms.

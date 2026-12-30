@@ -244,7 +244,7 @@ struct ProjectDetailScreen: View {
         Section {
             if !project.photos.isEmpty || importing {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6)], spacing: 6) {
-                    ForEach(project.photos) { photo in
+                    ForEach(Array(project.photos.enumerated()), id: \.element.id) { index, photo in
                         Button {
                             viewing = photo
                         } label: {
@@ -253,9 +253,8 @@ struct ProjectDetailScreen: View {
                                 .clipShape(.rect(cornerRadius: 10))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(photo.caption.isEmpty
-                                            ? Text("Photo from \(photo.date, format: .dateTime.day().month().hour().minute())")
-                                            : Text(photo.caption))
+                        .accessibilityLabel(Text("Photo \(index + 1) of \(project.photos.count)"))
+                        .accessibilityValue(Text(photo.caption))
                     }
                     if importing {
                         ProgressView()
@@ -271,17 +270,19 @@ struct ProjectDetailScreen: View {
                     Button {
                         showingCamera = true
                     } label: {
-                        Label("Take Photo", systemImage: "camera.fill").frame(maxWidth: .infinity)
+                        Label("Camera", systemImage: "camera.fill").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
                 }
                 Button {
                     showingLibrary = true
                 } label: {
-                    Label("Choose Photos", systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                    Label("Library", systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityLabel(Text("Choose from Library"))
             }
+            .lineLimit(1)
             .listRowSeparator(.hidden)
         } header: {
             Text("Photos")

@@ -28,6 +28,7 @@ public struct SettingsScreen: View {
                                 .accessibilityLabel(Text("^[\(store.projects.filter { $0.categoryID == category.id }.count) project](inflect: true)"))
                         }
                     }
+                    .tint(.primary)
                 }
                 .onDelete { offsets in
                     offsets.map { store.categories[$0] }.forEach(store.delete)
@@ -57,6 +58,7 @@ public struct SettingsScreen: View {
                     .confirmationDialog("Delete all projects, photos and categories?",
                                         isPresented: $confirmingDeleteAll, titleVisibility: .visible) {
                         Button("Delete Everything", role: .destructive) { store.deleteAll() }
+                        Button("Cancel", role: .cancel) {}
                     } message: {
                         Text("The starter categories come back. This can't be undone.")
                     }
@@ -81,6 +83,7 @@ private struct CategoryEditor: View {
     @Environment(PhotoDoStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var draft: ProjectCategory
+    @FocusState private var nameFocused: Bool
     let isNew: Bool
 
     init(category: ProjectCategory, isNew: Bool) {
@@ -96,6 +99,7 @@ private struct CategoryEditor: View {
                         CategoryBadge(category: draft, size: 44)
                         TextField("Name", text: $draft.name)
                             .font(.headline)
+                            .focused($nameFocused)
                     }
                 }
                 Section("Color") {
@@ -144,6 +148,7 @@ private struct CategoryEditor: View {
                     .padding(.vertical, 4)
                 }
             }
+            .task { if isNew { nameFocused = true } }
             .navigationTitle(isNew ? "New Category" : "Edit Category")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

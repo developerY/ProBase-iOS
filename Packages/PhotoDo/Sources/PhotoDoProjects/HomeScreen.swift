@@ -26,11 +26,16 @@ public struct HomeScreen: View {
                         Text("Make a project for anything you need to get done, then add a checklist and photos. Start blank or from a template below.")
                     }
                 } else {
-                    Text(openTasks == 0
-                         ? String(localized: "Everything's done. Nice work.")
-                         : String(localized: "^[\(openTasks) open task](inflect: true) across ^[\(active.filter { $0.openCount > 0 }.count) project](inflect: true)"))
-                        .font(.title3.weight(.medium))
-                        .foregroundStyle(.secondary)
+                    // Text with a literal key, so the ^[…](inflect: true) plurals are applied.
+                    Group {
+                        if openTasks == 0 {
+                            Text("Everything's done. Nice work.")
+                        } else {
+                            Text("^[\(openTasks) open task](inflect: true) across ^[\(active.filter { $0.openCount > 0 }.count) project](inflect: true)")
+                        }
+                    }
+                    .font(.title3.weight(.medium))
+                    .foregroundStyle(.secondary)
                 }
 
                 if !urgent.isEmpty {

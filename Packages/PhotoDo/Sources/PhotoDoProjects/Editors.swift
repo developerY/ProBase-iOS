@@ -12,9 +12,12 @@ struct ProjectEditor: View {
     private let saved: (Project.ID) -> Void
     @FocusState private var focused: Bool
     @FocusState private var budgetFocused: Bool
+    @State private var confirmingDiscard = false
+    private let original: Project
 
     init(project: Project, isNew: Bool, saved: @escaping (Project.ID) -> Void = { _ in }) {
         _draft = State(initialValue: project)
+        original = project
         self.isNew = isNew
         self.saved = saved
     }
@@ -53,7 +56,7 @@ struct ProjectEditor: View {
 
                 Section {
                     Toggle("Favorite", systemImage: "star", isOn: $draft.isFavorite)
-                    Toggle("Urgent", systemImage: "exclamationmark.circle", isOn: $draft.isUrgent)
+                    Toggle("Urgent", systemImage: "flag", isOn: $draft.isUrgent)
                 }
 
                 if isNew && !draft.tasks.isEmpty {
@@ -70,7 +73,14 @@ struct ProjectEditor: View {
             .modifier(KeyboardDoneButton(focused: $budgetFocused))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) { dismiss() }
+                    Button("Cancel", role: .cancel) {
+                        if draft != original { confirmingDiscard = true } else { dismiss() }
+                    }
+                    .confirmationDialog(isNew ? "Discard this project?" : "Discard your changes?",
+                                        isPresented: $confirmingDiscard, titleVisibility: .visible) {
+                        Button("Discard", role: .destructive) { dismiss() }
+                        Button("Keep Editing", role: .cancel) {}
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", role: .confirm) {
@@ -82,6 +92,7 @@ struct ProjectEditor: View {
                     .disabled(!canSave)
                 }
             }
+            .interactiveDismissDisabled(draft != original)
             .task { if isNew && draft.name.isEmpty { focused = true } }
         }
     }
@@ -166,10 +177,13 @@ struct PhotoViewer: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", role: .confirm) {
+                    // Plain, not a filled confirm button: on the dark viewer the accent turns pale pink,
+                    // and white text on it is hard to read.
+                    Button("Done") {
                         store.updateCaption(caption, for: current)
                         dismiss()
                     }
+                    .fontWeight(.semibold)
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Delete Photo", systemImage: "trash", role: .destructive) { confirmingDelete = true }
