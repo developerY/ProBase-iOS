@@ -1,0 +1,104 @@
+# Seaweed: App Store listing (v1.0)
+
+Copy these into App Store Connect. The character counts were checked against Apple's limits.
+
+| Field | Limit | Used |
+|---|---|---|
+| Name | 30 | 28 |
+| Subtitle | 30 | 29 |
+| Promotional text | 170 | 157 |
+| Keywords | 100 bytes | 94 |
+| Description | 4,000 | 1,658 |
+
+If the name is taken, fall back to `Seaweed Budget` or `Seaweed: Budget & Bills`.
+
+---
+
+## Name
+
+```
+Seaweed: Money Left to Spend
+```
+
+## Subtitle
+
+```
+Bills first, then what's left
+```
+
+## Promotional text
+
+You can change this at any time without a new build.
+
+```
+Know what you can really spend. Seaweed takes your bills off your income first, then shows the money left for this month, and about how much that is per day.
+```
+
+## Keywords
+
+App Store search already indexes the words in the name and subtitle, so they aren't repeated here.
+
+```
+budget,budgeting,expense,tracker,receipt,scanner,income,savings,finance,planner,paycheck,wants
+```
+
+## Description
+
+```
+Most budget apps show what you've already spent. Seaweed shows what you can still spend.
+
+Tell Seaweed your monthly take-home pay and your bills. It takes the bills off first, so the number on the Home screen is money you can really use this month, and it shows roughly how much that leaves you per day.
+
+LEFT TO SPEND, AT A GLANCE
+• See the money left for the month and about how much a day that gives you
+• "How it adds up" shows income, bills, spending and what's left, so the number is never a mystery
+• A chart compares your spending so far with an even pace for the month, so you know early if you're running ahead
+• Needs and wants are split out, so you can see how much was essential
+
+SCAN A RECEIPT, SKIP THE TYPING
+• Point the camera at a receipt, or pick a photo you already have
+• Seaweed finds the store, total, date, category and items for you
+• On iPhones with Apple Intelligence, receipts are read by Apple's on-device model. On other iPhones, Seaweed's own rules do the job
+• You check everything before it's saved, and the receipt photo isn't kept
+
+BILLS, ANY SCHEDULE
+• Add rent, phone, subscriptions and anything else that repeats
+• Weekly, every two weeks, monthly, quarterly or yearly. Seaweed works out the monthly cost for you
+
+PRIVATE BY DESIGN
+• No account, no sign-in and no bank login
+• No ads, no analytics and no tracking
+• Everything stays on your device. Receipts are read on your iPhone and never uploaded
+• Delete the app and your data goes with it
+
+THE DETAILS
+• Works in any currency
+• Light and dark mode
+
+Seaweed is a budgeting tool, not a bank or a financial advisor. It doesn't connect to your accounts or move money.
+```
+
+## Other fields
+
+| Field | Value |
+|---|---|
+| Primary category | Finance |
+| Secondary category | Productivity (optional) |
+| Age rating | 4+ (answer "None" to every content question) |
+| Price | Your call |
+| Privacy policy URL | https://github.com/developerY/ProBase-iOS/blob/main/docs/seaweed/PrivacyPolicy.md (works once PR #14 is merged) |
+| Support URL | A page or email for support, for example a GitHub page that lists Developer@ZoeWave.com |
+| Copyright | 2026 ZoeWave |
+
+## App Privacy answers (App Store Connect › App Privacy)
+
+* **Do you or your third-party partners collect data from this app?** No.
+* The listing will then show **Data Not Collected**. This matches `Seaweed/PrivacyInfo.xcprivacy` and the privacy policy.
+
+## App Review notes
+
+```
+Seaweed needs no account or sign-in, and it works fully offline.
+
+To try it: tap "Set Monthly Income" on Home, add a bill on the Bills tab, then tap Add Expense or the camera button to scan any printed receipt. Receipt reading runs entirely on the device: with Apple Intelligence where it's available, and Seaweed's built-in rules otherwise.
+```
