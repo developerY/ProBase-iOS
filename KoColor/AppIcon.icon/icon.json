@@ -40,8 +40,8 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "tier3.png",
-          "name": "tier3"
+          "image-name": "petals-front.png",
+          "name": "petals-front"
         }
       ],
       "shadow": {
@@ -57,30 +57,13 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "tier2.png",
-          "name": "tier2"
+          "image-name": "petals-back.png",
+          "name": "petals-back"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.8
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "tier1.png",
-          "name": "tier1"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.7
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": false,
