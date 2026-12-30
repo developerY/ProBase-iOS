@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
+<defs>
+ <linearGradient id='barrel' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#1E293B'/></linearGradient>
+ <linearGradient id='rim' x1='1' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#0F172A'/></linearGradient>
+ <radialGradient id='glass' cx='0.42' cy='0.38' r='0.75'><stop offset='0' stop-color='#3B5BDB'/><stop offset='0.45' stop-color='#14286B'/><stop offset='1' stop-color='#030817'/></radialGradient>
+ <radialGradient id='iris' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#0B1640'/><stop offset='1' stop-color='#0B1640' stop-opacity='0'/></radialGradient>
+</defs>
+<circle cx='508' cy='548' r='204' fill='url(#barrel)'/>
+<circle cx='508' cy='548' r='176' fill='url(#rim)'/>
+<circle cx='508' cy='548' r='160' fill='url(#glass)'/>
+<circle cx='508' cy='548' r='92' fill='url(#iris)'/>
+<circle cx='508' cy='548' r='120' fill='none' stroke='#6C8CFF' stroke-opacity='0.35' stroke-width='5'/>
+<path d='M390 508 A 128 128 0 0 1 478 426' fill='none' stroke='#FFFFFF' stroke-opacity='0.75' stroke-width='16' stroke-linecap='round'/>
+<circle cx='450 ' cy='478' r='16' fill='#FFFFFF' fill-opacity='0.7'/>
+</svg>

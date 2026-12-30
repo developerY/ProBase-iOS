@@ -40,6 +40,46 @@
       "layers": [
         {
           "glass": true,
+          "image-name": "lens-dark.svg",
+          "name": "lens-dark",
+          "hidden-specializations": [
+            {
+              "value": true
+            },
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
+        },
+        {
+          "glass": true,
+          "image-name": "lens.svg",
+          "name": "lens",
+          "hidden-specializations": [
+            {
+              "value": false
+            },
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.85
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
           "image-name": "camera-dark.png",
           "name": "camera-dark",
           "hidden-specializations": [
