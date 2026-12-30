@@ -1,21 +1,21 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
 <defs>
- <radialGradient id='pocket' cx='0.5' cy='0.45' r='0.55'><stop offset='0' stop-color='#3F1210'/><stop offset='0.75' stop-color='#6E241D'/><stop offset='1' stop-color='#C2513F'/></radialGradient>
- <radialGradient id='inner' cx='0.5' cy='0.5' r='0.5'><stop offset='0.8' stop-color='#2A0A08' stop-opacity='0'/><stop offset='1' stop-color='#2A0A08' stop-opacity='0.55'/></radialGradient>
- <linearGradient id='neon' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#22C55E'/><stop offset='0.35' stop-color='#22D3EE'/><stop offset='0.65' stop-color='#3B82F6'/><stop offset='1' stop-color='#EC4899'/></linearGradient>
- <linearGradient id='coral' x1='0' y1='0' x2='0.3' y2='1'><stop offset='0' stop-color='#FFC9B8'/><stop offset='0.45' stop-color='#FA9A7F'/><stop offset='1' stop-color='#D9573F'/></linearGradient>
+ <radialGradient id='counter' cx='0.5' cy='0.45' r='0.5'><stop offset='0' stop-color='#3A100E'/><stop offset='1' stop-color='#6A231C'/></radialGradient>
+ <linearGradient id='coral' x1='0' y1='0' x2='0.3' y2='1'><stop offset='0' stop-color='#FFC4B2'/><stop offset='0.45' stop-color='#F8957A'/><stop offset='1' stop-color='#D9573F'/></linearGradient>
  <linearGradient id='hi' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF' stop-opacity='0.7'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient>
+ <linearGradient id='green' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4ADE80'/><stop offset='1' stop-color='#22D3EE'/></linearGradient>
+ <linearGradient id='blue' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#60A5FA'/><stop offset='1' stop-color='#A855F7'/></linearGradient>
  <radialGradient id='spark'><stop offset='0' stop-color='#FFFFFF'/><stop offset='0.4' stop-color='#E0F2FE' stop-opacity='0.8'/><stop offset='1' stop-color='#E0F2FE' stop-opacity='0'/></radialGradient>
 </defs>
-<circle cx='700' cy='480' r='160' fill='url(#pocket)'/>
-<circle cx='700' cy='480' r='160' fill='url(#inner)'/>
-<circle cx='700' cy='480' r='155' fill='none' stroke='url(#neon)' stroke-width='7'/>
-<path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='#7A261D' stroke-width='62' stroke-linecap='round' stroke-linejoin='round' transform='translate(3 6)' opacity='0.8'/>
+<circle cx='700' cy='480' r='70.0' fill='url(#counter)'/>
+<path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='#5A1A15' stroke-opacity='0.35' stroke-width='92' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='#4A1411' stroke-opacity='0.85' stroke-width='76' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M 655.2 603.1 A 131.0 131.0 0 0 1 666.1 353.5' fill='none' stroke='url(#green)' stroke-width='5' stroke-linecap='round'/>
+<path d='M 826.5 513.9 A 131.0 131.0 0 0 1 722.7 609.0' fill='none' stroke='url(#blue)' stroke-width='5' stroke-linecap='round'/>
 <path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='#A8392B' stroke-width='58' stroke-linecap='round' stroke-linejoin='round'/>
 <path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='url(#coral)' stroke-width='52' stroke-linecap='round' stroke-linejoin='round'/>
 <path d='M 761.6 411.6 A 92 92 0 1 0 792 480 L 714 480' fill='none' stroke='url(#hi)' stroke-width='17' stroke-linecap='round' stroke-linejoin='round' transform='translate(-5 -9)'/>
-<circle cx='642' cy='416' r='13' fill='url(#spark)'/>
-<circle cx='762' cy='482' r='10' fill='url(#spark)'/>
-<circle cx='604' cy='520' r='9' fill='url(#spark)'/>
-<circle cx='818' cy='388' r='8' fill='url(#spark)'/>
+<circle cx='642' cy='416' r='12' fill='url(#spark)'/>
+<circle cx='760' cy='482' r='9' fill='url(#spark)'/>
+<circle cx='577' cy='510' r='9' fill='url(#spark)'/>
 </svg>
