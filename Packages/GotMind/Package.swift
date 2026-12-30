@@ -5,7 +5,7 @@
 //   GotMindData      SwiftData persistence and ScoreRepository
 //   GotMindGames     game picker and leaderboard
 //   GotMindLearn     learning hub
-//   GotMindCalm      Zen activities
+//   GotMindCalm      Zen: breathing, meditations, soundscapes, quiet time, mindfulness, progress
 //   GotMindSettings  preferences
 //   GotMindMobile    front page and navigation; the app target only imports this
 import PackageDescription
@@ -27,7 +27,7 @@ let package = Package(
         .target(name: "GotMindData", dependencies: ["GotMindModel"]),
         .target(name: "GotMindGames", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
         .target(name: "GotMindLearn", dependencies: ["GotMindModel", coreUI], swiftSettings: uiSettings),
-        .target(name: "GotMindCalm", dependencies: ["GotMindModel", coreUI], swiftSettings: uiSettings),
+        .target(name: "GotMindCalm", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
         .target(name: "GotMindSettings", dependencies: ["GotMindModel", coreUI], swiftSettings: uiSettings),
         .target(
             name: "GotMindMobile",
@@ -35,5 +35,6 @@ let package = Package(
             swiftSettings: uiSettings
         ),
         .testTarget(name: "GotMindDataTests", dependencies: ["GotMindData", "GotMindModel"]),
+        .testTarget(name: "GotMindModelTests", dependencies: ["GotMindModel"]),
     ]
 )
