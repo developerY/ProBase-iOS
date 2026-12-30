@@ -1,7 +1,16 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'>
 <defs>
- <linearGradient id='barrel' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#1E293B'/></linearGradient>
- <linearGradient id='rim' x1='1' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#94A3B8'/><stop offset='1' stop-color='#0F172A'/></linearGradient>
- <radialGradient id='glass' cx='0.42' cy='0.38' r='0.75'><stop offset='0' stop-color='#3B5BDB'/><stop offset='0.45' stop-color='#14286B'/><stop offset='1' stop-color='#030817'/></radialGradient>
- <radialGradient id='iris' cx='0.5' cy='0.5' r='0.5'><stop offset='0' stop-color='#0B1640'/><stop offset='1' stop-color='#0B1640' stop-opacity='0'/></radialGradient>
-</defs><circle cx='508' cy='548' r='160' fill='url(#glass)'/><circle cx='508' cy='548' r='92' fill='url(#iris)'/><circle cx='508' cy='548' r='120' fill='none' stroke='#6C8CFF' stroke-opacity='0.35' stroke-width='5'/><path d='M390 508 A 128 128 0 0 1 478 426' fill='none' stroke='#FFFFFF' stroke-opacity='0.75' stroke-width='16' stroke-linecap='round'/><circle cx='450 ' cy='478' r='16' fill='#FFFFFF' fill-opacity='0.7'/></svg>
+ <linearGradient id='sweep' x1='0.1' y1='0.05' x2='0.9' y2='0.95'><stop offset='0' stop-color='#60A5FA'/><stop offset='0.4' stop-color='#2563EB'/><stop offset='0.75' stop-color='#1E3A8A'/><stop offset='1' stop-color='#0B1B44'/></linearGradient>
+ <radialGradient id='depth' cx='0.5' cy='0.52' r='0.5'><stop offset='0' stop-color='#020817' stop-opacity='0.55'/><stop offset='0.6' stop-color='#020817' stop-opacity='0.2'/><stop offset='1' stop-color='#020817' stop-opacity='0'/></radialGradient>
+ <radialGradient id='coat' cx='0.5' cy='0.5' r='0.5'><stop offset='0.82' stop-color='#67E8F9' stop-opacity='0'/><stop offset='1' stop-color='#67E8F9' stop-opacity='0.45'/></radialGradient>
+ <linearGradient id='sheen' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF' stop-opacity='0.55'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient>
+</defs>
+<circle cx='508' cy='548' r='160' fill='url(#sweep)'/>
+<circle cx='508' cy='548' r='160' fill='url(#depth)'/>
+<circle cx='508' cy='548' r='160' fill='url(#coat)'/>
+<circle cx='508' cy='548' r='112' fill='none' stroke='#FFFFFF' stroke-opacity='0.18' stroke-width='4'/>
+<circle cx='508' cy='548' r='70' fill='none' stroke='#FFFFFF' stroke-opacity='0.12' stroke-width='3'/>
+<ellipse cx='468' cy='456' rx='96' ry='46' transform='rotate(-28 468 456)' fill='url(#sheen)'/>
+<circle cx='438' cy='486' r='13' fill='#FFFFFF' fill-opacity='0.75'/>
+<path d='M578 668 A 140 140 0 0 0 638 588' fill='none' stroke='#BFE3FF' stroke-opacity='0.45' stroke-width='8' stroke-linecap='round'/>
+</svg>
