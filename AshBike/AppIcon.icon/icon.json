@@ -23,13 +23,47 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "foreground.png",
-          "name": "foreground"
+          "image-name": "wing-front.png",
+          "name": "wing-front"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.6
+        "opacity": 1.0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "wheel.png",
+          "name": "wheel"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.95
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "wing-back.png",
+          "name": "wing-back"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.7
       },
       "translucency": {
         "enabled": false,
@@ -42,19 +76,7 @@
           "glass": false,
           "image-name": "swirl.png",
           "name": "swirl"
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
+        },
         {
           "glass": false,
           "image-name": "background.png",
