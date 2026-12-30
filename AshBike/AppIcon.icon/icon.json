@@ -74,8 +74,8 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "swirl.png",
-          "name": "swirl"
+          "image-name": "splash.png",
+          "name": "splash"
         },
         {
           "glass": false,
