@@ -261,7 +261,7 @@
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.finance",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "Seaweed uses the camera to scan receipts. Receipts are read on your iPhone and the photos aren't kept.",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Seaweed uses the camera to scan receipts. Receipts are read on your device and the photos aren't kept.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",

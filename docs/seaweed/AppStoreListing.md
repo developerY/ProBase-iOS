@@ -8,7 +8,7 @@ Copy these into App Store Connect. The character counts were checked against App
 | Subtitle | 30 | 29 |
 | Promotional text | 170 | 157 |
 | Keywords | 100 bytes | 94 |
-| Description | 4,000 | 1,658 |
+| Description | 4,000 | 1,650 |
 
 If the name is taken, fall back to `Seaweed Budget` or `Seaweed: Budget & Bills`.
 
@@ -58,7 +58,7 @@ LEFT TO SPEND, AT A GLANCE
 SCAN A RECEIPT, SKIP THE TYPING
 • Point the camera at a receipt, or pick a photo you already have
 • Seaweed finds the store, total, date, category and items for you
-• On iPhones with Apple Intelligence, receipts are read by Apple's on-device model. On other iPhones, Seaweed's own rules do the job
+• On devices with Apple Intelligence, receipts are read by Apple's on-device model. On others, Seaweed's own rules do the job
 • You check everything before it's saved, and the receipt photo isn't kept
 
 BILLS, ANY SCHEDULE
@@ -68,7 +68,7 @@ BILLS, ANY SCHEDULE
 PRIVATE BY DESIGN
 • No account, no sign-in and no bank login
 • No ads, no analytics and no tracking
-• Everything stays on your device. Receipts are read on your iPhone and never uploaded
+• Everything stays on your device. Receipts are read on your device and never uploaded
 • Delete the app and your data goes with it
 
 THE DETAILS

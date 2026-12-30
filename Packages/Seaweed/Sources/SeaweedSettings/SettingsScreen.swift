@@ -45,7 +45,7 @@ public struct SettingsScreen: View {
             }
 
             Section {
-                Label("Everything stays on this device.", systemImage: "iphone")
+                Label("Everything stays on this device.", systemImage: "lock.shield")
                 Label("No bank logins, no accounts, no servers.", systemImage: "building.columns")
                 Label("No ads and no analytics.", systemImage: "eye.slash")
                 Link(destination: Self.privacyPolicyURL) {
