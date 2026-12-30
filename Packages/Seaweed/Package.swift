@@ -35,6 +35,7 @@ let package = Package(
             swiftSettings: uiSettings
         ),
         .testTarget(name: "SeaweedModelTests", dependencies: ["SeaweedModel"]),
+        .testTarget(name: "SeaweedDataTests", dependencies: ["SeaweedData", "SeaweedModel"]),
         .testTarget(name: "SeaweedScanTests", dependencies: ["SeaweedScan", "SeaweedModel"]),
     ]
 )
