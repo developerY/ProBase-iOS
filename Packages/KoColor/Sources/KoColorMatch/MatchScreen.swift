@@ -10,6 +10,8 @@ import KoColorUI
 public struct MatchScreen: View {
     @Environment(VanityStore.self) private var store
     @State private var target: RGBColor?
+    /// The item whose color is being matched, so it isn't listed as its own match.
+    @State private var sourceItem: VanityItem.ID?
     @State private var photo: UIImage?
     @State private var suggestions: [RGBColor] = []
     @State private var picked: PhotosPickerItem?
@@ -79,11 +81,11 @@ public struct MatchScreen: View {
                     Button {
                         showingCamera = true
                     } label: {
-                        Label("Camera", systemImage: "camera.fill").frame(maxWidth: .infinity)
+                        SourceLabel("Camera", systemImage: "camera.fill")
                     }
                 }
                 PhotosPicker(selection: $picked, matching: .images) {
-                    Label("Photo", systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                    SourceLabel("Photo", systemImage: "photo.on.rectangle")
                 }
                 Menu {
                     ForEach(store.items.filter { $0.color != nil }) { item in
@@ -91,10 +93,11 @@ public struct MatchScreen: View {
                             photo = nil
                             suggestions = []
                             target = item.color
+                            sourceItem = item.id
                         }
                     }
                 } label: {
-                    Label("Mine", systemImage: "square.stack.fill").frame(maxWidth: .infinity)
+                    SourceLabel("Mine", systemImage: "square.stack.fill")
                 }
                 .disabled(!store.items.contains { $0.color != nil })
                 .accessibilityLabel(Text("From My Collection"))
@@ -104,22 +107,24 @@ public struct MatchScreen: View {
                         photo = nil
                         suggestions = []
                         target = RGBColor(color)
+                        sourceItem = nil
                     }
                 ), supportsOpacity: false) {
                     EmptyView()
                 }
                 .labelsHidden()
+                .frame(width: 44, height: 44)
+                .contentShape(.rect)
                 .accessibilityLabel(Text("Pick a Color"))
             }
             .buttonStyle(.glass)
-            .controlSize(.large)
             .lineLimit(1)
         }
     }
 
     @ViewBuilder
     private func results(for color: RGBColor) -> some View {
-        let groups = matches(for: color, in: store.items)
+        let groups = matches(for: color, in: store.items.filter { $0.id != sourceItem })
         if store.items.isEmpty {
             Text("Add items to your Vanity to see matches here.")
                 .foregroundStyle(.secondary)
@@ -151,10 +156,30 @@ public struct MatchScreen: View {
 
     private func read(_ image: UIImage) async {
         photo = image
+        sourceItem = nil
         reading = true
         suggestions = await PhotoTools.dominantColors(in: image)
         target = suggestions.first
         reading = false
+    }
+}
+
+/// An icon over a short word, so four sources fit across an iPhone.
+private struct SourceLabel: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+
+    init(_ title: LocalizedStringKey, systemImage: String) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    var body: some View {
+        VStack(spacing: 3) {
+            Image(systemName: systemImage).font(.title3)
+            Text(title).font(.caption.weight(.semibold))
+        }
+        .frame(maxWidth: .infinity, minHeight: 44)
     }
 }
 

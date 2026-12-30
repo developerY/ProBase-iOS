@@ -33,12 +33,20 @@ import Testing
         #expect(RGBColor(hex: "#E8772E")!.temperature == .warm)
         #expect(RGBColor(hex: "#2F6DB5")!.temperature == .cool)
         #expect(!RGBColor(hex: "#C2187F")!.isNeutral)
+        // Fashion neutrals: navy, camel, beige. Bright and mid colors are not.
+        #expect(RGBColor(hex: "#011D57")!.isNeutral)
+        #expect(RGBColor(hex: "#B98A55")!.isNeutral)
+        #expect(RGBColor(hex: "#D9C3A0")!.isNeutral)
+        #expect(!RGBColor(hex: "#A50F2D")!.isNeutral)
+        #expect(!RGBColor(hex: "#1F7A7A")!.isNeutral)
     }
 
     @Test func names() {
         #expect(RGBColor(hex: "#1E2943")!.name == "Navy")
         #expect(RGBColor(hex: "#C9102C")!.name == "Red")
         #expect(RGBColor(hex: "#000000")!.name == "Black")
+        #expect(["Bright Blue", "Royal Blue", "Blue", "Cobalt"].contains(RGBColor(hex: "#0161FD")!.name))
+        #expect(RGBColor(hex: "#282818")!.name == "Dark Olive")
     }
 
     @Test func harmonyRules() {
@@ -49,9 +57,10 @@ import Testing
         #expect(Harmony.between(red, and: RGBColor(hex: "#111111")!) == .neutral)
         // Red and a mid green-yellow are neither close nor opposite.
         #expect(Harmony.between(red, and: RGBColor(hex: "#7FBF2A")!) == nil)
-        // Only neutrals match a neutral target.
+        // A neutral target goes with any color.
         let gray = RGBColor(hex: "#8E8E8E")!
-        #expect(Harmony.between(gray, and: RGBColor(hex: "#2F6DB5")!) == nil)
+        #expect(Harmony.between(gray, and: RGBColor(hex: "#2F6DB5")!) == .anyColor)
+        #expect(Harmony.between(gray, and: RGBColor(hex: "#F8F8F6")!) == .neutral)
     }
 
     @Test func dominantColorsFindTheBigAreasFirst() {

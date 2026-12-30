@@ -69,10 +69,35 @@ public struct RGBColor: Hashable, Codable, Sendable {
         return sqrt(pow(a.l - b.l, 2) + pow(a.a - b.a, 2) + pow(a.b - b.b, 2))
     }
 
-    /// Black, white, gray, beige and other low-chroma colors that go with almost anything.
-    public var isNeutral: Bool {
+    /// Perceived difference (CIE94 ΔE), which forgives saturation more than hue. Better for naming.
+    public func distance94(to other: RGBColor) -> Double {
+        let a = lab, b = other.lab
+        let c1 = sqrt(a.a * a.a + a.b * a.b), c2 = sqrt(b.a * b.a + b.b * b.b)
+        let dL = a.l - b.l, dC = c1 - c2
+        let dA = a.a - b.a, dB = a.b - b.b
+        let dH = sqrt(max(0, dA * dA + dB * dB - dC * dC))
+        let sC = 1 + 0.045 * c1, sH = 1 + 0.015 * c1
+        return sqrt(dL * dL + pow(dC / sC, 2) + pow(dH / sH, 2))
+    }
+
+    /// Colorfulness (CIE LCh chroma).
+    var chroma: Double { let lab = lab; return sqrt(lab.a * lab.a + lab.b * lab.b) }
+
+    /// Hue angle in Lab, in degrees 0..<360.
+    var labHue: Double {
         let lab = lab
-        return sqrt(lab.a * lab.a + lab.b * lab.b) < 14 || lab.l < 12 || lab.l > 95
+        let angle = atan2(lab.b, lab.a) * 180 / .pi
+        return angle < 0 ? angle + 360 : angle
+    }
+
+    /// Colors that go with almost anything: black, white and grays; very dark shades such as
+    /// navy, chocolate and charcoal; and soft earth tones such as beige, camel and tan.
+    public var isNeutral: Bool {
+        let lab = lab, chroma = chroma
+        if chroma < 14 || lab.l < 12 || lab.l > 95 { return true }
+        if lab.l < 25 && chroma < 50 { return true }
+        if (50...115).contains(labHue) && chroma < 40 && (30...92).contains(lab.l) { return true }
+        return false
     }
 
     /// Warm, cool or neutral, from the hue.
@@ -90,7 +115,7 @@ public struct RGBColor: Hashable, Codable, Sendable {
 
     /// The closest name from a short, everyday list.
     public var name: String {
-        ColorName.all.min { distance(to: $0.color) < distance(to: $1.color) }?.name ?? hex
+        ColorName.all.min { distance94(to: $0.color) < distance94(to: $1.color) }?.name ?? hex
     }
 }
 
@@ -114,7 +139,10 @@ enum ColorName {
         ("Chocolate", "#3D2314"), ("Burgundy", "#7A1730"), ("Wine", "#5E1224"), ("Red", "#C8102E"), ("Crimson", "#A50F2D"),
         ("Coral", "#F27059"), ("Peach", "#F6B88E"), ("Nude", "#D8A48F"), ("Rose", "#D9738B"), ("Pink", "#F4A6C1"),
         ("Fuchsia", "#C2187F"), ("Berry", "#8E2A5C"), ("Plum", "#5E2A57"), ("Lavender", "#B9A6D9"), ("Purple", "#6A3D9A"),
-        ("Navy", "#1F2A44"), ("Blue", "#2F6DB5"), ("Sky Blue", "#8CC5E8"), ("Teal", "#1F7A7A"), ("Turquoise", "#3CC7C0"),
+        ("Navy", "#1F2A44"), ("Navy", "#0A1F5C"), ("Blue", "#2F6DB5"), ("Royal Blue", "#2250D9"), ("Bright Blue", "#0A6CFF"),
+        ("Cobalt", "#0047AB"), ("Sky Blue", "#8CC5E8"), ("Teal", "#1F7A7A"), ("Turquoise", "#3CC7C0"),
+        ("Magenta", "#E0109A"), ("Violet", "#7F3FE0"), ("Lime", "#9ACD32"), ("Bright Green", "#2DBE4E"),
+        ("Scarlet", "#F02A12"), ("Dark Olive", "#33331F"), ("Khaki", "#B5A77A"), ("Lilac", "#C8A2C8"),
         ("Mint", "#A8E6CF"), ("Sage", "#9CAF88"), ("Olive", "#6B7033"), ("Green", "#2E8B57"), ("Emerald", "#0F7A4D"),
         ("Forest", "#234D32"), ("Mustard", "#D4A017"), ("Yellow", "#F5D547"), ("Gold", "#C9A227"), ("Orange", "#E8772E"),
         ("Rust", "#A9472A"), ("Terracotta", "#C46A4A"),
@@ -131,6 +159,8 @@ public enum Harmony: Int, CaseIterable, Comparable, Sendable {
     case complementary
     /// A neutral that goes with anything.
     case neutral
+    /// Any color, because the chosen color is itself a neutral.
+    case anyColor
 
     public static func < (lhs: Harmony, rhs: Harmony) -> Bool { lhs.rawValue < rhs.rawValue }
 
@@ -140,6 +170,7 @@ public enum Harmony: Int, CaseIterable, Comparable, Sendable {
         case .analogous: String(localized: "Neighbors")
         case .complementary: String(localized: "Contrast")
         case .neutral: String(localized: "Neutrals")
+        case .anyColor: String(localized: "Any Color")
         }
     }
 
@@ -149,6 +180,7 @@ public enum Harmony: Int, CaseIterable, Comparable, Sendable {
         case .analogous: String(localized: "Next to it on the color wheel, for an easy blend.")
         case .complementary: String(localized: "Across the color wheel, so both colors pop.")
         case .neutral: String(localized: "Quiet colors that go with almost anything.")
+        case .anyColor: String(localized: "This is a neutral, so it works with every color.")
         }
     }
 
@@ -158,6 +190,7 @@ public enum Harmony: Int, CaseIterable, Comparable, Sendable {
         case .analogous: "circle.lefthalf.filled"
         case .complementary: "circle.righthalf.filled.inverse"
         case .neutral: "circle.dotted.circle"
+        case .anyColor: "paintpalette.fill"
         }
     }
 
@@ -165,7 +198,7 @@ public enum Harmony: Int, CaseIterable, Comparable, Sendable {
     public static func between(_ target: RGBColor, and color: RGBColor) -> Harmony? {
         if target.distance(to: color) < 14 { return .match }
         if color.isNeutral { return .neutral }
-        if target.isNeutral { return nil }
+        if target.isNeutral { return .anyColor }
         let difference = abs(target.hsl.hue - color.hsl.hue)
         let angle = min(difference, 360 - difference)
         if angle <= 40 { return .analogous }

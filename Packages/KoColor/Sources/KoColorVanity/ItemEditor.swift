@@ -153,7 +153,8 @@ struct ItemEditor: View {
                         }
                     }
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.bordered)
+                .controlSize(.small)
             }
         } footer: {
             Text("Photos stay on this iPhone. KoColor reads their colors on the device.")

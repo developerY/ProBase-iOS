@@ -53,7 +53,15 @@ public struct Swatch: View {
     }
 }
 
-/// "Expires in 12 days", "Expired 3 days ago", with a matching color.
+extension Color {
+    /// Readable on white in light mode and on black in dark mode.
+    static let freshGreen = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
+        ? .systemGreen : UIColor(red: 0.08, green: 0.50, blue: 0.24, alpha: 1) })   // #15803D
+    static let soonOrange = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
+        ? .systemOrange : UIColor(red: 0.71, green: 0.33, blue: 0.04, alpha: 1) })  // #B45309
+}
+
+/// "Expires in 12 days", "Expired 3 months ago", with a matching color.
 public struct FreshnessLabel: View {
     let freshness: Freshness
 
@@ -67,21 +75,30 @@ public struct FreshnessLabel: View {
             EmptyView()
         case .fresh(let days):
             Label {
-                Text("Good for ^[\(days) more day](inflect: true)")
+                days >= 60 ? Text("Good for ^[\(days / 30) more month](inflect: true)")
+                           : Text("Good for ^[\(days) more day](inflect: true)")
             } icon: {
                 Image(systemName: "checkmark.seal.fill")
             }
-            .foregroundStyle(.green)
+            .foregroundStyle(Color.freshGreen)
         case .soon(let days):
             Label {
                 Text(days == 0 ? "Expires today" : "Expires in ^[\(days) day](inflect: true)")
             } icon: {
                 Image(systemName: "clock.badge.exclamationmark.fill")
             }
-            .foregroundStyle(.orange)
+            .foregroundStyle(Color.soonOrange)
         case .expired(let days):
             Label {
-                Text(days == 0 ? "Expired today" : "Expired ^[\(days) day](inflect: true) ago")
+                if days == 0 {
+                    Text("Expired today")
+                } else if days >= 365 {
+                    Text("Expired over a year ago")
+                } else if days >= 60 {
+                    Text("Expired ^[\(days / 30) month](inflect: true) ago")
+                } else {
+                    Text("Expired ^[\(days) day](inflect: true) ago")
+                }
             } icon: {
                 Image(systemName: "exclamationmark.triangle.fill")
             }

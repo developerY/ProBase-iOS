@@ -26,16 +26,20 @@ public struct VanityScreen: View {
     public init() {}
 
     public var body: some View {
-        let shown = store.items.filter { shelf.groups.contains($0.group) && $0.matches(query) }
+        // Search looks across both shelves; browsing shows one.
+        let shown = store.items.filter { (!query.isEmpty || shelf.groups.contains($0.group)) && $0.matches(query) }
         let first = shelf == .beauty && query.isEmpty ? useFirst(shown) : []
         List {
-            Section {
-                Picker("Shelf", selection: $shelf) {
-                    ForEach(Shelf.allCases) { Text($0.title).tag($0) }
+            // Hidden while searching, because search covers both shelves.
+            if query.isEmpty {
+                Section {
+                    Picker("Shelf", selection: $shelf) {
+                        ForEach(Shelf.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
             }
 
             if !first.isEmpty {
@@ -50,7 +54,7 @@ public struct VanityScreen: View {
                 }
             }
 
-            ForEach(shelf.groups) { group in
+            ForEach(query.isEmpty ? shelf.groups : ItemGroup.allCases) { group in
                 let items = shown.filter { $0.group == group }
                 if !items.isEmpty {
                     Section {
@@ -127,7 +131,7 @@ struct ItemRow: View {
                     .lineLimit(1)
                 HStack(spacing: 6) {
                     if let color = item.color {
-                        Swatch(color, size: 12)
+                        Swatch(color, size: 12).accessibilityHidden(true)
                         Text(color.name)
                     }
                     if !item.brand.isEmpty {
