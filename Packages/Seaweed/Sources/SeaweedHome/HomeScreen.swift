@@ -34,7 +34,7 @@ public struct HomeScreen: View {
             .padding()
         }
         .background(Color(.systemGroupedBackground))
-        .navigationTitle("Seaweed")
+        .navigationTitle("SeaWeed")
         // The add buttons float over the content on the Liquid Glass control layer.
         .safeAreaInset(edge: .bottom) {
             GlassEffectContainer(spacing: 12) {
@@ -409,7 +409,7 @@ private struct IncomePrompt: View {
             Label("Start with your income", systemImage: "leaf.fill")
                 .font(.headline)
                 .foregroundStyle(Color.accentColor)
-            Text("Seaweed takes your bills off your monthly income first, so you always see the money you can really spend.")
+            Text("SeaWeed takes your bills off your monthly income first, so you always see the money you can really spend.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Button("Set Monthly Income", action: action)

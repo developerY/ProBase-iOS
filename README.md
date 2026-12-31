@@ -10,7 +10,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 | Journal | `com.zoewave.probase.journal` | Private journal: entries with mood and photos, a month timeline, a daily writing prompt, On This Day, photo grid, search, and a Face ID lock that also hides entries in the app switcher |
 | KoColor | `com.zoewave.probase.kocolor` | Beauty and wardrobe: expiry from the open-jar date with a Use First list, cost per use, colors read from photos, and matching what you own to any color |
 | PhotoDo | `com.zoewave.probase.photodo` | Photo-first projects: checklists, photos from the camera or library, budgets with expenses, categories and templates |
-| Seaweed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
+| SeaWeed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
 

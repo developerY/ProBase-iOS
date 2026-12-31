@@ -70,7 +70,7 @@ public struct ExpenseEditor: View {
                     .pickerStyle(.segmented)
                     TextField("Note", text: $expense.note)
                 } footer: {
-                    Text("Needs are essentials, like groceries. Wants are nice to have. Seaweed shows the split so you can see where money goes.")
+                    Text("Needs are essentials, like groceries. Wants are nice to have. SeaWeed shows the split so you can see where money goes.")
                 }
 
                 Section("Category") {
@@ -162,7 +162,7 @@ private struct ScanBanner: View {
 
     private var detail: LocalizedStringKey {
         if !foundTotal {
-            return "Type the amount paid. Anything else Seaweed found is filled in below."
+            return "Type the amount paid. Anything else SeaWeed found is filled in below."
         }
         return scan.usedAppleIntelligence
             ? "Read on this device with Apple Intelligence. Check the details before saving."

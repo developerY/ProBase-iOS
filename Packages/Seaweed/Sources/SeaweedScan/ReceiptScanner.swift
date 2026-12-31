@@ -201,7 +201,7 @@ private struct ReceiptReviewView: View {
             Label { Text("Finding the total, date and items…") } icon: { ProgressView() }
         case .noText:
             VStack(spacing: 12) {
-                Text("Seaweed couldn't find any text in this photo. Try again in better light, or enter the expense yourself.")
+                Text("SeaWeed couldn't find any text in this photo. Try again in better light, or enter the expense yourself.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
                 Button("Enter by Hand") { job.enterByHand() }
