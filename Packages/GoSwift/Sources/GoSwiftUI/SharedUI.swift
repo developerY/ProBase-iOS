@@ -7,13 +7,42 @@ public enum GoSwiftPalette {
     /// Deep emerald for filled buttons with white text, in light and dark mode.
     public static let button = Color(red: 0.02, green: 0.47, blue: 0.34) // #047857
     /// Caffeine: roasted amber, readable as text on white and on black.
-    public static let caffeine = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.98, green: 0.75, blue: 0.36, alpha: 1)     // #FBBF5C
-        : UIColor(red: 0.66, green: 0.33, blue: 0.05, alpha: 1) })  // #A8540D
+    public static let caffeine = Color(uiColor: dynamicColor(
+        light: UIColor(red: 0.66, green: 0.33, blue: 0.05, alpha: 1),   // #A8540D
+        dark: UIColor(red: 0.98, green: 0.75, blue: 0.36, alpha: 1)))   // #FBBF5C
     /// Water: clear blue, readable as text on white and on black.
-    public static let water = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.45, green: 0.75, blue: 1.0, alpha: 1)      // #73BFFF
-        : UIColor(red: 0.05, green: 0.40, blue: 0.75, alpha: 1) })  // #0D66BF
+    public static let water = Color(uiColor: dynamicColor(
+        light: UIColor(red: 0.05, green: 0.40, blue: 0.75, alpha: 1),   // #0D66BF
+        dark: UIColor(red: 0.45, green: 0.75, blue: 1.0, alpha: 1)))    // #73BFFF
+}
+
+/// A color that switches between light and dark values.
+///
+/// The UI modules default to the main actor, but UIKit can ask for the color from SwiftUI's
+/// render thread. Building the provider in a `nonisolated` function keeps it free of main-actor
+/// checks, which would otherwise crash the app.
+private nonisolated func dynamicColor(light: UIColor, dark: UIColor) -> UIColor {
+    UIColor { traits in traits.userInterfaceStyle == .dark ? dark : light }
+}
+
+extension View {
+    /// Keeps list rows a comfortable width on iPad instead of stretching edge to edge.
+    public func readableListWidth() -> some View {
+        modifier(ReadableListWidth())
+    }
+}
+
+private struct ReadableListWidth: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        if sizeClass == .regular {
+            content.contentMargins(.horizontal, 140, for: .scrollContent)
+        } else {
+            // Keep the system's usual list insets on iPhone.
+            content
+        }
+    }
 }
 
 /// Caffeine settings from the person's preferences.

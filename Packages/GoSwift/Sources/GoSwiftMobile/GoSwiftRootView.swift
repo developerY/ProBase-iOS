@@ -8,36 +8,60 @@ import GoSwiftSettings
 
 /// Today, History and Settings tabs, with the water and caffeine buttons floating over them.
 public struct GoSwiftRootView: View {
-    @State private var store = FuelStore()
+    enum Section: String, Hashable {
+        case today, history, settings
+    }
+
+    @State private var store: FuelStore
+    @State private var section: Section
     @State private var sheet: LogSheet?
     @AppStorage(GoSwiftSettingsKeys.healthSync) private var healthSync = false
     @AppStorage(GoSwiftSettingsKeys.acceptedDisclaimer) private var acceptedDisclaimer = false
     @State private var healthProblem: String?
+    /// Screenshot mode: skips the first-launch notice. Debug builds only.
+    private let skipsNotice: Bool
 
-    public init() {}
+    public init() {
+        var store: FuelStore?
+        var section = Section.today
+        var skipsNotice = false
+        #if DEBUG
+        // Screenshot switches, read from launch arguments or the environment
+        // (`simctl launch` passes `SIMCTL_CHILD_` variables). Never in Release builds.
+        let environment = ProcessInfo.processInfo.environment
+        if environment["GoSwiftSampleData"] == "1" || ProcessInfo.processInfo.arguments.contains("-GoSwiftSampleData") {
+            store = FuelStore.sample()
+            skipsNotice = true
+        }
+        section = environment["GoSwiftTab"].flatMap(Section.init(rawValue:)) ?? .today
+        #endif
+        _store = State(initialValue: store ?? FuelStore())
+        _section = State(initialValue: section)
+        self.skipsNotice = skipsNotice
+    }
 
     public var body: some View {
-        TabView {
-            Tab("Today", systemImage: "bolt.heart.fill") {
+        TabView(selection: $section) {
+            Tab("Today", systemImage: "bolt.heart.fill", value: .today) {
                 NavigationStack {
                     TodayScreen()
                         .safeAreaInset(edge: .bottom) { QuickLogBar(sheet: $sheet) }
                 }
             }
-            Tab("History", systemImage: "chart.bar.fill") {
+            Tab("History", systemImage: "chart.bar.fill", value: .history) {
                 NavigationStack {
                     HistoryScreen()
                         .safeAreaInset(edge: .bottom) { QuickLogBar(sheet: $sheet) }
                 }
             }
-            Tab("Settings", systemImage: "gearshape.fill") {
+            Tab("Settings", systemImage: "gearshape.fill", value: .settings) {
                 NavigationStack { SettingsScreen() }
             }
         }
         .logSheet($sheet)
         .environment(store)
         .task(id: healthSync) { await applyHealthSync() }
-        .sheet(isPresented: Binding(get: { !acceptedDisclaimer }, set: { _ in })) {
+        .sheet(isPresented: Binding(get: { !acceptedDisclaimer && !skipsNotice }, set: { _ in })) {
             WellnessNotice { acceptedDisclaimer = true }
                 .interactiveDismissDisabled()
         }
@@ -46,14 +70,13 @@ public struct GoSwiftRootView: View {
         } message: {
             Text(healthProblem ?? "")
         }
-        .overlay(alignment: .top) {
-            if let error = store.lastError {
-                Label(error, systemImage: "exclamationmark.triangle.fill")
-                    .font(.footnote)
-                    .padding(10)
-                    .glassEffect(.regular.tint(.red.opacity(0.3)), in: .capsule)
-                    .padding()
-            }
+        .alert(store.problem == .couldNotOpen ? "Couldn't Open Your Log" : "Couldn't Save",
+               isPresented: Binding(get: { store.problem != nil }, set: { if !$0 { store.problem = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(store.problem == .couldNotOpen
+                 ? "GoSwift couldn't open the drinks saved on this device. They haven't been deleted. Until you restart GoSwift, anything new won't be kept. If this keeps happening, email Developer@ZoeWave.com."
+                 : "Your last change couldn't be saved. Your device may be low on storage.")
         }
     }
 
@@ -91,7 +114,7 @@ private struct WellnessNotice: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Label("Log caffeine and water in a tap.", systemImage: "hand.tap.fill")
                     Label("See roughly how much caffeine is still in your body, and when it should be low enough for sleep.", systemImage: "moon.zzz.fill")
-                    Label("Your log stays on this iPhone. Saving to Apple Health is optional.", systemImage: "lock.fill")
+                    Label("Your log stays on this device. Saving to Apple Health is optional.", systemImage: "lock.fill")
                 }
                 .font(.body)
                 Text("GoSwift is for general wellness. Its estimates use a simple model and aren't medical advice. If you're pregnant, take medicine or have a heart condition, ask your doctor about caffeine.")

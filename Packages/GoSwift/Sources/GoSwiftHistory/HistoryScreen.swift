@@ -46,6 +46,18 @@ public struct HistoryScreen: View {
                 Text("Last 7 Days")
             }
 
+            let goalMl = unit.snappedGoalMl(waterGoalMl)
+            let summary = WeekSummary(days: days, intakes: store.intakes, dailyLimitMg: settings.dailyLimitMg, waterGoalMl: goalMl)
+            if summary.daysLogged > 0 {
+                Section {
+                    WeekSummaryView(summary: summary, settings: settings)
+                } header: {
+                    Text("Your Week")
+                } footer: {
+                    Text("Caffeine late in the day is more likely to still be on board at bedtime.")
+                }
+            }
+
             if store.intakes.isEmpty {
                 Section {
                     Text("Drinks you log appear here.")
@@ -66,6 +78,7 @@ public struct HistoryScreen: View {
                 }
             }
         }
+        .readableListWidth()
         .navigationTitle("History")
     }
 
@@ -74,6 +87,46 @@ public struct HistoryScreen: View {
         let calendar = Calendar.current
         let groups = Dictionary(grouping: store.intakes) { calendar.startOfDay(for: $0.date) }
         return groups.keys.sorted(by: >).map { ($0, groups[$0] ?? []) }
+    }
+}
+
+/// Days over the limit, days the water goal was met, and the usual last caffeine.
+private struct WeekSummaryView: View {
+    let summary: WeekSummary
+    let settings: CaffeineSettings
+
+    var body: some View {
+        LabeledContent {
+            Text("\(summary.daysOverLimit) of 7")
+                .foregroundStyle(summary.daysOverLimit > 0 ? .red : .secondary)
+        } label: {
+            Label("Days Over Limit", systemImage: "exclamationmark.circle")
+        }
+        LabeledContent {
+            Text("\(summary.daysWaterGoalMet) of 7")
+        } label: {
+            Label {
+                Text("Water Goal Met")
+            } icon: {
+                Image(systemName: "drop.fill").foregroundStyle(GoSwiftPalette.water)
+            }
+        }
+        if let minute = summary.typicalLastCaffeineMinute, let time = Self.time(minute) {
+            LabeledContent {
+                Text(time, format: .dateTime.hour().minute())
+            } label: {
+                Label {
+                    Text("Usual Last Caffeine")
+                } icon: {
+                    Image(systemName: "cup.and.heat.waves.fill").foregroundStyle(GoSwiftPalette.caffeine)
+                }
+            }
+        }
+    }
+
+    /// Today at `minute` past midnight, just for formatting the time.
+    private static func time(_ minute: Int) -> Date? {
+        Calendar.current.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: .now)
     }
 }
 

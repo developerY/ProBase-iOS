@@ -317,6 +317,8 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "GoSwift",
+        "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.healthcare-fitness",
         "INFOPLIST_KEY_NSHealthShareUsageDescription": "GoSwift doesn't read your health data. It only saves drinks you log, if you turn this on.",
         "INFOPLIST_KEY_NSHealthUpdateUsageDescription": "GoSwift saves the water and caffeine you log to Apple Health, only if you turn this on in Settings.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
