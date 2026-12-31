@@ -35,13 +35,14 @@ final class ScoreRecord {
 @Observable
 public final class ScoreRepository {
     public private(set) var scores: [GameScore] = []
-    public private(set) var lastError: String?
+    /// A storage failure to tell the person about. The UI clears it once it's been shown.
+    public var problem: StorageProblem?
 
     private let context: ModelContext
 
     public init(store: GotMindStore) {
         context = ModelContext(store.container)
-        lastError = store.openError
+        if store.isTemporary { problem = .couldNotOpen }
         reload()
     }
 
@@ -65,7 +66,7 @@ public final class ScoreRepository {
         do {
             try context.save()
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         reload()
     }
@@ -82,7 +83,18 @@ public final class ScoreRepository {
             try context.delete(model: ScoreRecord.self, where: #Predicate { $0.gameRawValue == raw })
             try context.save()
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
+        }
+        reload()
+    }
+
+    /// Deletes every score for every game.
+    public func clearAll() {
+        do {
+            try context.delete(model: ScoreRecord.self)
+            try context.save()
+        } catch {
+            report(.couldNotSave)
         }
         reload()
     }
@@ -92,12 +104,17 @@ public final class ScoreRepository {
         scores.filter { $0.game == game }.max { $0.points < $1.points }
     }
 
+    /// Records a problem without hiding an unshown `couldNotOpen`, which matters more.
+    private func report(_ new: StorageProblem) {
+        if problem != .couldNotOpen { problem = new }
+    }
+
     private func reload() {
         let descriptor = FetchDescriptor<ScoreRecord>(sortBy: [SortDescriptor(\.points, order: .reverse)])
         do {
             scores = try context.fetch(descriptor).compactMap(\.score)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotOpen)
         }
     }
 }

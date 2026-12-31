@@ -2,9 +2,9 @@
 // GotMind modules. Dependencies point downward only; features never import each other.
 //
 //   GotMindModel     domain types, no frameworks
-//   GotMindData      SwiftData persistence and ScoreRepository
+//   GotMindData      SwiftData persistence: scores, Zen sessions, learning progress
 //   GotMindGames     game picker and leaderboard
-//   GotMindLearn     learning hub
+//   GotMindLearn     lessons, paths and word of the day, bundled in the app
 //   GotMindCalm      Zen: breathing, meditations, soundscapes, quiet time, mindfulness, progress
 //   GotMindSettings  preferences
 //   GotMindMobile    front page and navigation; the app target only imports this
@@ -23,12 +23,12 @@ let package = Package(
         .package(path: "../Core"),
     ],
     targets: [
-        .target(name: "GotMindModel"),
+        .target(name: "GotMindModel", resources: [.process("Resources")]),
         .target(name: "GotMindData", dependencies: ["GotMindModel"]),
         .target(name: "GotMindGames", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
-        .target(name: "GotMindLearn", dependencies: ["GotMindModel", coreUI], swiftSettings: uiSettings),
+        .target(name: "GotMindLearn", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
         .target(name: "GotMindCalm", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
-        .target(name: "GotMindSettings", dependencies: ["GotMindModel", coreUI], swiftSettings: uiSettings),
+        .target(name: "GotMindSettings", dependencies: ["GotMindModel", "GotMindData", coreUI], swiftSettings: uiSettings),
         .target(
             name: "GotMindMobile",
             dependencies: ["GotMindModel", "GotMindData", "GotMindGames", "GotMindLearn", "GotMindCalm", "GotMindSettings"],

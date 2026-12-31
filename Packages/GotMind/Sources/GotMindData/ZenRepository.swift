@@ -32,13 +32,14 @@ final class ZenSessionRecord {
 @Observable
 public final class ZenRepository {
     public private(set) var sessions: [ZenSession] = []
-    public private(set) var lastError: String?
+    /// A storage failure to tell the person about. The UI clears it once it's been shown.
+    public var problem: StorageProblem?
 
     private let context: ModelContext
 
     public init(store: GotMindStore) {
         context = ModelContext(store.container)
-        lastError = store.openError
+        if store.isTemporary { problem = .couldNotOpen }
         reload()
     }
 
@@ -71,7 +72,7 @@ public final class ZenRepository {
         do {
             try context.delete(model: ZenSessionRecord.self, where: #Predicate { $0.id == id })
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         save()
     }
@@ -80,7 +81,7 @@ public final class ZenRepository {
         do {
             try context.delete(model: ZenSessionRecord.self)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         save()
     }
@@ -89,9 +90,14 @@ public final class ZenRepository {
         do {
             try context.save()
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         reload()
+    }
+
+    /// Records a problem without hiding an unshown `couldNotOpen`, which matters more.
+    private func report(_ new: StorageProblem) {
+        if problem != .couldNotOpen { problem = new }
     }
 
     private func reload() {
@@ -99,7 +105,7 @@ public final class ZenRepository {
         do {
             sessions = try context.fetch(descriptor).compactMap(\.session)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotOpen)
         }
     }
 }
