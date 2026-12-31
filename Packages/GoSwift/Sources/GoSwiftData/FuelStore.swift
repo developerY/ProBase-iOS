@@ -54,8 +54,9 @@ public final class AppleHealthSync: HealthSyncing {
     public func requestAccess() async throws {
         // Write only: GoSwift doesn't read anything from Apple Health.
         try await store.requestAuthorization(toShare: types, read: [])
-        // Write permission is visible to the app; if both were turned off, say so.
-        if types.allSatisfy({ store.authorizationStatus(for: $0) == .sharingDenied }) {
+        // Write permission is visible to the app. Sync only if at least one type was allowed;
+        // "not determined" (for example after closing the sheet another way) counts as no.
+        if !types.contains(where: { store.authorizationStatus(for: $0) == .sharingAuthorized }) {
             throw HealthAccessDenied()
         }
     }
@@ -97,7 +98,11 @@ public final class AppleHealthSync: HealthSyncing {
 public final class FuelStore {
     /// Newest first.
     public private(set) var intakes: [Intake] = []
-    public private(set) var lastError: String?
+    /// A storage failure to tell the person about. The UI clears it once it's been shown.
+    public var problem: StorageProblem?
+    /// `true` when the saved log couldn't be opened, so nothing new is kept after GoSwift closes.
+    /// The saved log isn't touched.
+    public private(set) var isTemporary = false
     /// The last Apple Health problem, shown in Settings.
     public private(set) var healthError: String?
 
@@ -106,17 +111,26 @@ public final class FuelStore {
 
     private let context: ModelContext
 
-    /// - Parameter inMemory: Use `true` for previews and tests.
-    public init(inMemory: Bool = false) {
+    /// - Parameters:
+    ///   - inMemory: Use `true` for previews and tests.
+    ///   - storeURL: Where to keep the log. `nil` uses the default location; tests pass their own.
+    public init(inMemory: Bool = false, storeURL: URL? = nil) {
         let schema = Schema([IntakeRecord.self])
+        let configuration = if let storeURL, !inMemory {
+            ModelConfiguration(url: storeURL)
+        } else {
+            ModelConfiguration(isStoredInMemoryOnly: inMemory)
+        }
         do {
-            let container = try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory))
+            let container = try ModelContainer(for: schema, configurations: configuration)
             context = ModelContext(container)
         } catch {
-            // Fall back to memory so the app still launches; surface the problem to the UI.
+            // Keep the app usable with an in-memory store, and tell the person. An in-memory
+            // container has no file to fail on.
             let fallback = try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             context = ModelContext(fallback)
-            lastError = error.localizedDescription
+            isTemporary = true
+            problem = .couldNotOpen
         }
         reload()
     }
@@ -135,7 +149,7 @@ public final class FuelStore {
         do {
             try context.delete(model: IntakeRecord.self, where: #Predicate { $0.id == id })
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         persist()
         if let health {
@@ -149,7 +163,7 @@ public final class FuelStore {
         do {
             try context.delete(model: IntakeRecord.self)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         persist()
         if let health {
@@ -173,23 +187,73 @@ public final class FuelStore {
     private func persist() {
         do {
             try context.save()
-            lastError = nil
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         reload()
+    }
+
+    /// Records a problem without hiding an unshown `couldNotOpen`, which matters more.
+    private func report(_ new: StorageProblem) {
+        if problem != .couldNotOpen { problem = new }
     }
 
     private func reload() {
         do {
             intakes = try context.fetch(FetchDescriptor<IntakeRecord>(sortBy: [SortDescriptor(\.date, order: .reverse)])).map(\.intake)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotOpen)
         }
     }
 }
 
 extension FuelStore {
+    /// A realistic week for screenshots: morning coffee, an afternoon tea or cola, and water
+    /// through the day. Today has a morning's drinks up to `now`.
+    public static func sample(now: Date = .now, calendar: Calendar = .current) -> FuelStore {
+        let store = FuelStore(inMemory: true)
+        func at(_ dayOffset: Int, _ hour: Int, _ minute: Int = 0) -> Date? {
+            guard let day = calendar.date(byAdding: .day, value: -dayOffset, to: now) else { return nil }
+            return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day)
+        }
+        let week: [(Int, Int, Double, IntakeKind, String)] = [
+            // (hour, minute, amount, kind, source) for a typical past day
+            (7, 30, 95, .caffeine, String(localized: "Brewed Coffee")),
+            (8, 0, 500, .water, String(localized: "Water")),
+            (10, 30, 63, .caffeine, String(localized: "Espresso")),
+            (12, 15, 500, .water, String(localized: "Water")),
+            (14, 0, 47, .caffeine, String(localized: "Black Tea")),
+            (15, 30, 750, .water, String(localized: "Water")),
+            (19, 0, 250, .water, String(localized: "Water")),
+        ]
+        for dayOffset in 1...6 {
+            for (index, entry) in week.enumerated() {
+                // Vary the days: one with a cold brew and a strong afternoon tea, and less water
+                // every other day.
+                var amount = entry.2
+                if dayOffset == 3, index == 0 { amount = 200 }
+                if dayOffset == 3, index == 4 { amount = 126 }
+                if dayOffset.isMultiple(of: 2), entry.3 == .water { amount *= 0.7 }
+                if let date = at(dayOffset, entry.0, entry.1) {
+                    store.log(Intake(kind: entry.3, amount: amount, date: date, source: dayOffset == 3 && index == 0 ? String(localized: "Cold Brew") : entry.4))
+                }
+            }
+        }
+        let today: [(Int, Int, Double, IntakeKind, String)] = [
+            (7, 15, 126, .caffeine, String(localized: "Double Espresso")),
+            (7, 45, 500, .water, String(localized: "Water")),
+            (10, 0, 77, .caffeine, String(localized: "Latte")),
+            (11, 30, 500, .water, String(localized: "Water")),
+            (13, 0, 28, .caffeine, String(localized: "Green Tea")),
+        ]
+        for entry in today {
+            if let date = at(0, entry.0, entry.1), date <= now {
+                store.log(Intake(kind: entry.3, amount: entry.2, date: date, source: entry.4))
+            }
+        }
+        return store
+    }
+
     /// A store with a morning's coffee and some water, for previews.
     public static func preview() -> FuelStore {
         let store = FuelStore(inMemory: true)

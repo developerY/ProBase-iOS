@@ -28,7 +28,7 @@ struct FuelStoreTests {
         #expect(store.intakes.map(\.id) == [older.id])
         store.deleteAll()
         #expect(store.intakes.isEmpty)
-        #expect(store.lastError == nil)
+        #expect(store.problem == nil)
     }
 
     @Test func syncsWithHealthWhenOn() async throws {
@@ -51,5 +51,43 @@ struct FuelStoreTests {
         store.log(Intake(kind: .water, amount: 500, source: "Water"))
         #expect(store.health == nil)
         #expect(store.intakes(on: .now).count == 1)
+    }
+}
+
+@MainActor
+@Suite("FuelStore storage")
+struct FuelStoreStorageTests {
+    @Test func unopenableStoreFallsBackAndReportsIt() throws {
+        // A file where the store's folder should be makes opening fail.
+        let blocker = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try Data("not a folder".utf8).write(to: blocker)
+        defer { try? FileManager.default.removeItem(at: blocker) }
+
+        let store = FuelStore(storeURL: blocker.appending(path: "GoSwift.store"))
+        #expect(store.isTemporary)
+        #expect(store.problem == .couldNotOpen)
+        // The temporary store still works, and the more important problem isn't replaced.
+        store.log(Intake(kind: .water, amount: 250, source: "Water"))
+        #expect(store.intakes.count == 1)
+        #expect(store.problem == .couldNotOpen)
+    }
+
+    @Test func logIsKeptAcrossLaunches() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "GoSwift.store")
+
+        FuelStore(storeURL: url).log(Intake(kind: .caffeine, amount: 95, source: "Coffee"))
+        let reopened = FuelStore(storeURL: url)
+        #expect(reopened.intakes.count == 1)
+        #expect(reopened.problem == nil)
+        #expect(!reopened.isTemporary)
+    }
+
+    @Test func sampleDataHasAWeekAndNoProblem() {
+        let store = FuelStore.sample()
+        #expect(store.problem == nil)
+        #expect(DayTotals.lastDays(7, intakes: store.intakes).count { $0.caffeineMg > 0 } >= 6)
     }
 }

@@ -18,7 +18,9 @@ public struct TodayScreen: View {
     public var body: some View {
         // Redraw each minute so the estimate keeps falling while the screen is open.
         TimelineView(.everyMinute) { context in
-            let now = context.date
+            // The timeline date is the start of the minute, earlier than a drink logged just now,
+            // so use the current time when the view redraws for a new drink.
+            let now = max(context.date, .now)
             let settings = preferences.settings
             let today = store.intakes(on: now)
             List {
@@ -52,6 +54,7 @@ public struct TodayScreen: View {
                 }
             }
         }
+        .readableListWidth()
         .navigationTitle("Today")
     }
 }
