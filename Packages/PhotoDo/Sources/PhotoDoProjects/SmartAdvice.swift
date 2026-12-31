@@ -27,7 +27,7 @@ struct ProjectAdvice {
 
 /// Asks the on-device model for advice. Nothing leaves the device.
 enum ProjectAdvisor {
-    private static let logger = Logger(subsystem: "com.zoewave.probase.photodo", category: "SmartAdvice")
+    static let logger = Logger(subsystem: "com.zoewave.probase.photodo", category: "SmartAdvice")
 
     /// Whether to offer Smart Advice at all: hidden only on devices that can't run Apple Intelligence.
     static var isSupported: Bool {
@@ -75,6 +75,30 @@ enum ProjectAdvisor {
         for try await snapshot in stream {
             update(snapshot.content)
         }
+    }
+
+    /// Whether a failed request is worth repeating on its own. The first request after launch can
+    /// fail while Apple Intelligence's safety checks are still loading, and a second try works.
+    /// Errors about the project itself (guardrails, refusals, language, length) aren't retried.
+    static func isWorthRetrying(_ error: Error) -> Bool {
+        if error is CancellationError { return false }
+        if #available(iOS 27.0, *), let error = error as? LanguageModelError {
+            switch error {
+            case .guardrailViolation, .refusal, .unsupportedLanguageOrLocale, .contextSizeExceeded:
+                return false
+            default:
+                return true
+            }
+        }
+        if let error = error as? LanguageModelSession.GenerationError {
+            switch error {
+            case .guardrailViolation, .refusal, .unsupportedLanguageOrLocale, .exceededContextWindowSize:
+                return false
+            default:
+                return true
+            }
+        }
+        return true
     }
 
     /// A message for an error, written for the person using the app.
@@ -145,6 +169,8 @@ struct SmartAdviceSheet: View {
         .task(id: run) { await generate() }
         // Pulling the sheet down mid-way would throw away advice that's still being written.
         .interactiveDismissDisabled(working)
+        // On iPad, a page-sized sheet shows the whole answer instead of a narrow form.
+        .presentationSizing(.page)
     }
 
     @ViewBuilder private var content: some View {
@@ -307,14 +333,28 @@ struct SmartAdviceSheet: View {
         failure = nil
         working = true
         defer { working = false }
-        do {
-            try await ProjectAdvisor.stream(brief: brief, session: ProjectAdvisor.makeSession()) { snapshot in
-                advice = snapshot
+
+        // Try twice: the first request after launch can fail while the model is still loading.
+        for attempt in 1...2 {
+            do {
+                let session = ProjectAdvisor.makeSession()
+                session.prewarm()
+                try await ProjectAdvisor.stream(brief: brief, session: session) { snapshot in
+                    advice = snapshot
+                }
+                return
+            } catch is CancellationError {
+                // The sheet closed or Try Again started a new run.
+                return
+            } catch {
+                guard attempt == 1, advice == nil, ProjectAdvisor.isWorthRetrying(error) else {
+                    failure = ProjectAdvisor.message(for: error)
+                    return
+                }
+                ProjectAdvisor.logger.notice("Smart Advice retrying after: \(String(describing: error), privacy: .public)")
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { return }
             }
-        } catch is CancellationError {
-            // The sheet closed or Try Again started a new run.
-        } catch {
-            failure = ProjectAdvisor.message(for: error)
         }
     }
 }

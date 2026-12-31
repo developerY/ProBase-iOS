@@ -7,6 +7,13 @@
 <p align="center">Photo checklists for projects, with Smart Advice on your device.</p>
 <p align="center">For iPhone and iPad · Coming soon to the App Store</p>
 
+<p align="center">
+  <img src="screenshots/iphone/01-home.png" width="200" alt="Home with urgent and favorite projects">
+  <img src="screenshots/iphone/02-project.png" width="200" alt="A project with its checklist, photos and budget">
+  <img src="screenshots/iphone/03-advice.png" width="200" alt="Smart Advice for a project">
+  <img src="screenshots/iphone/05-home-dark.png" width="200" alt="Home in dark mode">
+</p>
+
 ---
 
 **PhotoDo turns anything you need to get done into a project** with a checklist, photos and a budget. Fix the faucet, plant the garden, plan the trip: photograph the problem, check off the steps, and see the result.

@@ -122,17 +122,17 @@ Smart Advice: in any project, tap "Smart Advice". It uses Apple's on-device Foun
 
 ## Screenshots
 
-Not taken yet: they need real project photos. See "Retaking screenshots" below.
+Taken on iOS 27.3 simulators with ZoeWave's own photos of real to-dos (re-encoded, so no location data). See "Retaking screenshots" below.
 
 | Folder | Device | Size |
 |---|---|---|
 | `screenshots/iphone/` | 6.9-inch iPhone | 1320 × 2868 |
 | `screenshots/ipad/` | 13-inch iPad | 2064 × 2752 |
 
-Planned order:
+Order:
 
 1. `01-home.png`: urgent and favorite projects with photos
-2. `02-project.png`: a project with its checklist, photos and budget
+2. `02-project.png`: "Install the bathroom sink" with its checklist, photos and budget
 3. `03-advice.png`: Smart Advice for that project
 4. `04-projects.png`: projects by category
 5. `05-home-dark.png`: Home in dark mode
@@ -144,7 +144,7 @@ Run a Debug build with these environment variables (in the scheme, or with `SIMC
 | Variable | Value |
 |---|---|
 | `PhotoDoSampleData` | `1`: sample projects in memory. Saved projects aren't touched |
-| `PhotoDoSamplePhotos` | A folder on the Mac with photos named `garden-*`, `fence-*`, `trip-*` or `faucet-*`, attached to the matching sample project |
+| `PhotoDoSamplePhotos` | A folder on the Mac (ours is `~/Pictures/PhotoDo Screenshot Photos`) with photos whose names start with `installsink`, `organize`, `cookpizza`, `sellrug`, `cleanroom`, `getoilchange` or `setupcamera`, attached to the matching sample project. They're resized and re-encoded, which removes GPS and other metadata. Don't commit the originals |
 | `PhotoDoTab` | `0` Home, `1` Projects, `2` Settings |
 
 None of this works in Release builds. Use your own photos: the simulator's sample photos belong to Apple and shouldn't appear in the listing.

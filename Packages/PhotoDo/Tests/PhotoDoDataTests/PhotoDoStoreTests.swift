@@ -95,7 +95,7 @@ import PhotoDoModel
 
     @Test func sampleDataHasProjectsAndNoProblem() {
         let store = PhotoDoStore.preview()
-        #expect(store.projects.count == 6)
+        #expect(store.projects.count == 7)
         #expect(store.projects.allSatisfy { $0.categoryID != nil })
         #expect(store.problem == nil)
         #expect(!store.isTemporary)

@@ -318,65 +318,62 @@ extension PhotoDoStore {
     /// A store with sample projects, for previews and App Store screenshots. Nothing is saved.
     ///
     /// - Parameter photoFolder: Optional folder of JPEG or HEIC photos. A photo whose file name
-    ///   starts with a sample project's key (`fence`, `garden`, `trip`, `faucet`) is attached to
-    ///   that project, so screenshots can show real photos without shipping any.
+    ///   starts with a sample project's key (`installsink`, `organize`, `sellrug`, `cleanroom`,
+    ///   `cookpizza`, `getoilchange`, `setupcamera`; any case) is attached to that project, so
+    ///   screenshots can show real photos without shipping any.
     public static func preview(photoFolder: URL? = nil) -> PhotoDoStore {
         let store = PhotoDoStore(inMemory: true)
         func category(_ name: String) -> ProjectCategory.ID? {
             store.categories.first { $0.name == String(localized: String.LocalizationValue(name)) }?.id
         }
+        func tasks(_ done: [String], _ open: [String]) -> [ProjectTask] {
+            done.map { ProjectTask(text: String(localized: String.LocalizationValue($0)), isDone: true) }
+                + open.map { ProjectTask(text: String(localized: String.LocalizationValue($0))) }
+        }
+        func spent(_ title: String, _ amount: String) -> ProjectExpense {
+            ProjectExpense(title: String(localized: String.LocalizationValue(title)), amount: Decimal(string: amount)!,
+                           date: .now.addingTimeInterval(-86_400))
+        }
         let day: TimeInterval = 86_400
 
+        // Things still to do: each photo shows the job waiting, not the result.
         let samples: [(key: String, project: Project)] = [
-            ("garden", Project(
-                name: String(localized: "Spring garden"), notes: String(localized: "Front bed by the walk. Sun until 2 pm."),
-                categoryID: category("Home"), isFavorite: true, created: .now.addingTimeInterval(-day * 6), budget: 200,
-                tasks: [ProjectTask(text: String(localized: "Pull the weeds"), isDone: true),
-                        ProjectTask(text: String(localized: "Buy seedlings"), isDone: true),
-                        ProjectTask(text: String(localized: "Plant the flower bed")),
-                        ProjectTask(text: String(localized: "Set up drip watering")),
-                        ProjectTask(text: String(localized: "Spread mulch"))],
-                expenses: [ProjectExpense(title: String(localized: "Seedlings"), amount: Decimal(string: "46.80")!, date: .now.addingTimeInterval(-day * 2)),
-                           ProjectExpense(title: String(localized: "Garden soil"), amount: 32, date: .now.addingTimeInterval(-day * 2))])),
-            ("fence", Project(
-                name: String(localized: "Paint the fence"), notes: String(localized: "Sage green, two coats."),
-                categoryID: category("Home"), isUrgent: true, created: .now.addingTimeInterval(-day * 3), budget: 120,
-                tasks: [ProjectTask(text: String(localized: "Buy paint"), isDone: true),
-                        ProjectTask(text: String(localized: "Sand the boards"), isDone: true),
-                        ProjectTask(text: String(localized: "First coat")),
-                        ProjectTask(text: String(localized: "Second coat"))],
-                expenses: [ProjectExpense(title: String(localized: "Paint"), amount: Decimal(string: "64.50")!),
-                           ProjectExpense(title: String(localized: "Brushes"), amount: 18)])),
-            ("trip", Project(
-                name: String(localized: "Weekend in the mountains"), categoryID: category("Family"),
-                created: .now.addingTimeInterval(-day * 5), budget: 600,
-                tasks: [ProjectTask(text: String(localized: "Book the cabin"), isDone: true),
-                        ProjectTask(text: String(localized: "Pack rain jackets")),
-                        ProjectTask(text: String(localized: "Download offline maps")),
-                        ProjectTask(text: String(localized: "Fill up the car"))],
-                expenses: [ProjectExpense(title: String(localized: "Cabin"), amount: 420)])),
-            ("offsite", Project(
-                name: String(localized: "Team offsite"), categoryID: category("Work"),
+            ("installsink", Project(
+                name: String(localized: "Install the bathroom sink"),
+                notes: String(localized: "Old one cracked. New sink and faucet are in the box."),
+                categoryID: category("Home"), isUrgent: true, created: .now.addingTimeInterval(-day * 2), budget: 250,
+                tasks: tasks(["Shut off the water", "Remove the old sink"],
+                             ["Set the new sink", "Connect the faucet and drain", "Seal the edges", "Check for leaks"]),
+                expenses: [spent("Sink", "129.00"), spent("Faucet", "64.99")])),
+            ("organize", Project(
+                name: String(localized: "Organize the garage"), notes: String(localized: "Room for the car by spring."),
+                categoryID: category("Home"), isFavorite: true, created: .now.addingTimeInterval(-day * 5), budget: 150,
+                tasks: tasks(["Sort into keep, donate, toss"],
+                             ["Put up shelves", "Hang the bikes", "Recycle the boxes", "Sweep the floor"]),
+                expenses: [spent("Shelving", "89.00")])),
+            ("cookpizza", Project(
+                name: String(localized: "Pizza night"), notes: String(localized: "Friday, six people."),
+                categoryID: category("Family"), isFavorite: true, created: .now.addingTimeInterval(-day), budget: 40,
+                tasks: tasks(["Make the dough", "Buy toppings"], ["Preheat the oven", "Bake", "Set the table"]),
+                expenses: [spent("Groceries", "27.50")])),
+            ("sellrug", Project(
+                name: String(localized: "Sell the rug"), categoryID: category("Errands"),
+                created: .now.addingTimeInterval(-day * 3),
+                tasks: tasks(["Vacuum both sides"], ["Measure it", "Post the listing", "Arrange pickup"]))),
+            ("cleanroom", Project(
+                name: String(localized: "Clean the bedroom"), categoryID: category("Family"),
                 created: .now.addingTimeInterval(-day * 4),
-                tasks: [ProjectTask(text: String(localized: "Pick a date"), isDone: true),
-                        ProjectTask(text: String(localized: "Reserve a room")),
-                        ProjectTask(text: String(localized: "Order lunch"))])),
-            ("faucet", Project(
-                name: String(localized: "Fix the kitchen faucet"), categoryID: category("Home"),
-                created: .now.addingTimeInterval(-day * 9), budget: 40,
-                tasks: [ProjectTask(text: String(localized: "Photograph the leak"), isDone: true),
-                        ProjectTask(text: String(localized: "Buy a cartridge"), isDone: true),
-                        ProjectTask(text: String(localized: "Replace it"), isDone: true)],
-                expenses: [ProjectExpense(title: String(localized: "Cartridge"), amount: Decimal(string: "23.99")!)])),
+                tasks: tasks([], ["Bag the trash", "Sort the laundry", "Put clothes away", "Change the sheets", "Vacuum"]))),
+            ("getoilchange", Project(
+                name: String(localized: "Get an oil change"), categoryID: category("Errands"),
+                created: .now.addingTimeInterval(-day * 6), budget: 120,
+                tasks: tasks([], ["Book a service", "Check the tire pressure", "Ask about the wipers"]))),
+            ("setupcamera", Project(
+                name: String(localized: "Set up the camera rig"), notes: String(localized: "Shoot on Thursday."),
+                categoryID: category("Work"), created: .now.addingTimeInterval(-day * 7),
+                tasks: tasks(["Charge the batteries"], ["Mount the monitor", "Test recording", "Pack spare cards"]))),
         ]
         for sample in samples { store.save(sample.project) }
-        if let template = ProjectTemplate.library.first(where: { $0.id == "grocery" }) {
-            var grocery = template.makeProject(categories: store.categories)
-            grocery.isFavorite = true
-            grocery.created = .now.addingTimeInterval(-day)
-            store.save(grocery)
-        }
-
         if let photoFolder,
            let files = try? FileManager.default.contentsOfDirectory(at: photoFolder, includingPropertiesForKeys: nil) {
             for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {

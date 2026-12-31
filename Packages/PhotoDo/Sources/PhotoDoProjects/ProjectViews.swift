@@ -95,14 +95,18 @@ struct ProjectRow: View {
 /// A large card for the home screen's carousels.
 struct ProjectCard: View {
     @Environment(PhotoDoStore.self) private var store
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let project: Project
+
+    /// Bigger on iPad, where iPhone-sized cards leave most of the width empty.
+    private var isWide: Bool { sizeClass == .regular }
 
     var body: some View {
         let category = store.category(id: project.categoryID)
         VStack(alignment: .leading, spacing: 0) {
             ZStack {
                 if let cover = project.photos.first {
-                    StoredPhoto(id: cover.id, pixels: 500)
+                    StoredPhoto(id: cover.id, pixels: isWide ? 800 : 500)
                 } else {
                     LinearGradient(colors: [(category?.color.color ?? .gray).opacity(0.55), (category?.color.color ?? .gray).opacity(0.2)],
                                    startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -111,7 +115,7 @@ struct ProjectCard: View {
                         .foregroundStyle(.white.opacity(0.9))
                 }
             }
-            .frame(height: 110)
+            .frame(height: isWide ? 190 : 110)
             .clipped()
             .accessibilityHidden(true)
 
@@ -126,7 +130,7 @@ struct ProjectCard: View {
             }
             .padding(12)
         }
-        .frame(width: 200)
+        .frame(width: isWide ? 320 : 200)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(.rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
