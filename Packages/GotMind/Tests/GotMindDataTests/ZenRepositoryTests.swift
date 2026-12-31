@@ -39,6 +39,6 @@ struct ZenRepositoryTests {
         zen.record(ZenSession(activity: .breathing, title: "Relaxing", duration: 60))
         #expect(scores.scores.count == 1)
         #expect(zen.sessions.count == 1)
-        #expect(store.openError == nil)
+        #expect(!store.isTemporary)
     }
 }

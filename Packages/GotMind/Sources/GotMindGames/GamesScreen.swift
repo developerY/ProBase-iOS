@@ -54,8 +54,17 @@ extension Game {
 
 extension Color {
     init(light: UIColor, dark: UIColor) {
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+        self.init(uiColor: dynamicColor(light: light, dark: dark))
     }
+}
+
+/// A color that switches between light and dark values.
+///
+/// The UI modules default to the main actor, but UIKit can ask for the color from SwiftUI's
+/// render thread. Building the provider in a `nonisolated` function keeps it free of main-actor
+/// checks, which would otherwise crash the app.
+private nonisolated func dynamicColor(light: UIColor, dark: UIColor) -> UIColor {
+    UIColor { traits in traits.userInterfaceStyle == .dark ? dark : light }
 }
 
 private struct GameRow: View {

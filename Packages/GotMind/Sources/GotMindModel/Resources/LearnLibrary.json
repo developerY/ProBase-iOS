@@ -1,0 +1,752 @@
+{
+  "subjects": [
+    {
+      "id": "science",
+      "title": "Science & Space",
+      "subtitle": "Stars, planets and the forces that shape them",
+      "systemImage": "sparkles"
+    },
+    {
+      "id": "mind",
+      "title": "Mind & Brain",
+      "subtitle": "How we think, remember and rest",
+      "systemImage": "brain.head.profile"
+    },
+    {
+      "id": "nature",
+      "title": "Nature & Environment",
+      "subtitle": "Oceans, weather and the living world",
+      "systemImage": "leaf"
+    },
+    {
+      "id": "history",
+      "title": "History & Civilization",
+      "subtitle": "Ancient worlds and how they worked",
+      "systemImage": "building.columns"
+    },
+    {
+      "id": "technology",
+      "title": "Technology & Innovation",
+      "subtitle": "Computers, AI and inventions",
+      "systemImage": "cpu"
+    },
+    {
+      "id": "language",
+      "title": "Language & Words",
+      "subtitle": "Where our words come from",
+      "systemImage": "character.book.closed"
+    },
+    {
+      "id": "culture",
+      "title": "Art & Culture",
+      "subtitle": "Traditions, craft and ceremony",
+      "systemImage": "cup.and.saucer"
+    },
+    {
+      "id": "math",
+      "title": "Math & Patterns",
+      "subtitle": "Numbers hiding in everyday things",
+      "systemImage": "function"
+    },
+    {
+      "id": "philosophy",
+      "title": "Ideas & Philosophy",
+      "subtitle": "Clear thinking and calm judgment",
+      "systemImage": "lightbulb"
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday Science",
+      "subtitle": "How ordinary things really work",
+      "systemImage": "frying.pan"
+    }
+  ],
+  "paths": [
+    {
+      "id": "universe",
+      "title": "Understanding the Universe",
+      "summary": "From our solar system to black holes",
+      "systemImage": "sparkles",
+      "lessons": [
+        "solar_system",
+        "stars_born",
+        "galaxies",
+        "black_holes"
+      ]
+    },
+    {
+      "id": "brain",
+      "title": "Understanding the Brain",
+      "summary": "Neurons, memory, sleep and change",
+      "systemImage": "brain.head.profile",
+      "lessons": [
+        "neurons",
+        "memory",
+        "sleep_brain",
+        "neuroplasticity"
+      ]
+    },
+    {
+      "id": "how_things_work",
+      "title": "How Things Work",
+      "summary": "Tides, patterns, bread and machines that learn",
+      "systemImage": "gearshape.2",
+      "lessons": [
+        "ocean_tides",
+        "fibonacci_nature",
+        "bread_science",
+        "neural_networks"
+      ]
+    },
+    {
+      "id": "wisdom",
+      "title": "Wisdom of the Ages",
+      "summary": "Old ideas that still help today",
+      "systemImage": "building.columns",
+      "lessons": [
+        "ancient_egypt",
+        "etymology_roots",
+        "japanese_chado",
+        "stoic_calm"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ocean_tides",
+      "subject": "nature",
+      "title": "Why Ocean Tides?",
+      "question": "Why does the ocean rise and fall regardless of the weather?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "The Moon's gravitational pull",
+          "body": "Water on the side of Earth nearest the Moon feels a stronger pull, creating a gentle bulge of high tide."
+        },
+        {
+          "title": "The Sun joins in",
+          "body": "Although farther away, the Sun's immense gravity also tugs on Earth's oceans—amplifying tides during full and new moons."
+        },
+        {
+          "title": "Two highs, two lows",
+          "body": "As Earth spins once every 24 hours, most coasts pass through two tidal bulges and two low troughs each day."
+        },
+        {
+          "title": "Coastlines shape the rise",
+          "body": "Funnel-shaped bays like the Bay of Fundy can experience tidal swings over 15 meters, while open seas shift gently."
+        }
+      ],
+      "check": {
+        "question": "Which celestial body has the strongest pull on Earth's tides?",
+        "choices": [
+          "The Moon, because it is much closer to Earth",
+          "The Sun, because it has the largest mass"
+        ],
+        "answer": 0,
+        "explanation": "Even though the Sun is far more massive, the Moon is about 390 times closer—giving it roughly twice the tide-generating force."
+      }
+    },
+    {
+      "id": "japanese_chado",
+      "subject": "culture",
+      "title": "The History of Japanese Chado",
+      "question": "How did a simple bowl of powdered green tea become a centuries-old philosophy of stillness?",
+      "minutes": 5,
+      "points": [
+        {
+          "title": "Roots in Zen practice",
+          "body": "Buddhist monks brought powdered tea from China to Japan in the 12th century to stay alert and serene during long meditations."
+        },
+        {
+          "title": "Sen no Rikyu's simplicity",
+          "body": "In the 16th century, tea master Sen no Rikyu moved gatherings out of lavish halls into tiny, humble rooms made of wood and paper."
+        },
+        {
+          "title": "Four guiding principles",
+          "body": "Chado rests on wa (harmony), kei (respect), sei (purity), and jaku (tranquility)—values woven into every gesture."
+        },
+        {
+          "title": "One time, one meeting",
+          "body": "The phrase ichigo ichie reminds hosts and guests that no exact gathering can ever repeat, inviting quiet presence."
+        }
+      ],
+      "check": {
+        "question": "What does the tea ceremony phrase 'ichigo ichie' celebrate?",
+        "choices": [
+          "Tea tastes finest when harvested during winter",
+          "Each shared moment is unique and unrepeatable"
+        ],
+        "answer": 1,
+        "explanation": "Ichigo ichie literally means 'one time, one meeting,' honoring the impermanent beauty of every gathering."
+      }
+    },
+    {
+      "id": "galaxies",
+      "subject": "science",
+      "title": "Galaxies: Islands of Stars",
+      "question": "How can hundreds of billions of stars hold together in a slow, luminous swirl across empty space?",
+      "minutes": 5,
+      "points": [
+        {
+          "title": "Bound by gravity",
+          "body": "A galaxy is a vast system of stars, gas, dust, and dark matter all tethered together by mutual gravitational attraction."
+        },
+        {
+          "title": "Spiral arms are waves",
+          "body": "The graceful arms of the Milky Way aren't solid spokes—they're slow traffic jams of gas where bright young stars form."
+        },
+        {
+          "title": "Three main silhouettes",
+          "body": "Astronomers sort most galaxies into spirals like Andromeda, rounded ellipticals, and tangled irregular clouds."
+        },
+        {
+          "title": "Mostly open space",
+          "body": "Even when two galaxies slowly collide over billions of years, individual stars almost never touch because the gaps between them are vast."
+        }
+      ],
+      "check": {
+        "question": "Why don't stars usually crash into one another when two galaxies merge?",
+        "choices": [
+          "Magnetic shields push stars away from collisions",
+          "The empty distances between stars are enormous"
+        ],
+        "answer": 1,
+        "explanation": "Stars are tiny compared to the light-years separating them, so merging galaxies pass through each other like swarms of distant fireflies."
+      }
+    },
+    {
+      "id": "solar_system",
+      "subject": "science",
+      "title": "The Solar System",
+      "question": "Why are the inner planets small and rocky while the outer worlds grew into sweeping gas giants?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Born from one spinning cloud",
+          "body": "About 4.6 billion years ago, a collapsing nebula flattened into a disk—the Sun lit up at the center, and dust clumped into planets."
+        },
+        {
+          "title": "The frost line divide",
+          "body": "Close to the young Sun, only rock and metal could stay solid. Beyond the frost line, ice let Jupiter and Saturn grow massive."
+        },
+        {
+          "title": "The Sun holds 99.8%",
+          "body": "Almost all mass in our solar neighborhood sits inside the Sun, keeping everything from Mercury to distant comets in steady orbit."
+        },
+        {
+          "title": "Tiny worlds in harmony",
+          "body": "Moons, dwarf planets like Pluto, and icy Kuiper Belt objects round out a remarkably orderly cosmic neighborhood."
+        }
+      ],
+      "check": {
+        "question": "What allowed Jupiter and Saturn to grow much larger than Earth?",
+        "choices": [
+          "Cold temperatures beyond the frost line let ice accumulate",
+          "They formed billions of years earlier than the Sun"
+        ],
+        "answer": 0,
+        "explanation": "Beyond the frost line, abundant water, ammonia, and methane ices helped giant cores assemble rapidly and capture gas."
+      }
+    },
+    {
+      "id": "stars_born",
+      "subject": "science",
+      "title": "How Stars Are Born",
+      "question": "How does a cold, drifting cloud of interstellar dust ignite into a blazing sun?",
+      "minutes": 5,
+      "points": [
+        {
+          "title": "Stellar nurseries",
+          "body": "Stars begin inside dense pockets of cold hydrogen gas called molecular clouds, often thousands of times heavier than our Sun."
+        },
+        {
+          "title": "Gravity tips the balance",
+          "body": "A gentle shockwave from a nearby exploding star can nudge a gas knot inward, starting a slow gravitational collapse."
+        },
+        {
+          "title": "Heat builds at the core",
+          "body": "As matter compresses into a protostar, pressure drives the core temperature toward 15 million degrees Celsius."
+        },
+        {
+          "title": "Fusion lights the sky",
+          "body": "Once hydrogen atoms fuse into helium, outward radiation balances gravity—and a steady star begins to shine."
+        }
+      ],
+      "check": {
+        "question": "What keeps a mature star from collapsing under its own gravity?",
+        "choices": [
+          "Outward energy from nuclear fusion in its core",
+          "Fast orbital motion around nearby planets"
+        ],
+        "answer": 0,
+        "explanation": "Hydrostatic equilibrium occurs when the inward pull of gravity precisely balances the outward pressure of fusion heat."
+      }
+    },
+    {
+      "id": "ancient_egypt",
+      "subject": "history",
+      "title": "How the Nile Shaped Ancient Egypt",
+      "question": "Why did one of history's longest-lasting civilizations thrive in the middle of a vast desert?",
+      "minutes": 5,
+      "points": [
+        {
+          "title": "A predictable annual flood",
+          "body": "Unlike wilder rivers, the Nile rose on a reliable rhythm each summer, leaving rich black silt on the fields. Egyptians called their land Kemet, the black land."
+        },
+        {
+          "title": "Birth of the solar calendar",
+          "body": "Egyptian astronomers tracked the star Sirius alongside the flood cycle, dividing the year into three farming seasons of four months."
+        },
+        {
+          "title": "Natural desert walls",
+          "body": "Barren sands on either side protected Egypt from invasion, allowing art, writing, and architecture to evolve steadily."
+        },
+        {
+          "title": "The river as a highway",
+          "body": "Currents carried boats north toward the Mediterranean, while steady winds blew sails back south."
+        }
+      ],
+      "check": {
+        "question": "How did travelers easily sail south upstream on the Nile?",
+        "choices": [
+          "The river reversed direction every autumn",
+          "Prevailing winds pushed sailboats against the gentle current"
+        ],
+        "answer": 1,
+        "explanation": "This natural two-way transport system unified Upper and Lower Egypt into a connected kingdom."
+      }
+    },
+    {
+      "id": "neural_networks",
+      "subject": "technology",
+      "title": "How Machines Learn Patterns",
+      "question": "Instead of following hand-written rules, how does a computer learn to recognize a handwritten letter?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Examples before rules",
+          "body": "Traditional software follows explicit recipes. Machine learning models study thousands of labeled examples to discover statistical patterns."
+        },
+        {
+          "title": "Weighted guesses",
+          "body": "Each connection in a neural network holds a number called a weight, controlling how strongly one clue influences the next layer."
+        },
+        {
+          "title": "Learning from errors",
+          "body": "After every guess, the system measures how far off it was and nudges its weights slightly in the direction of a better answer."
+        },
+        {
+          "title": "Patterns without understanding",
+          "body": "Even impressive models can stumble on rare edge cases because they match learned patterns rather than living in the physical world."
+        }
+      ],
+      "check": {
+        "question": "What does a neural network adjust during training?",
+        "choices": [
+          "Numerical weights that shape how clues combine",
+          "The physical wiring inside a phone processor"
+        ],
+        "answer": 0,
+        "explanation": "By gently nudging millions of weights after measuring errors, a model gradually improves its predictions."
+      }
+    },
+    {
+      "id": "etymology_roots",
+      "subject": "language",
+      "title": "Secret Stories Inside Everyday Words",
+      "question": "Why is a mistake sometimes called a 'disaster,' and why does 'salary' echo the taste of salt?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Written in the stars",
+          "body": "Disaster blends the Italian dis- (bad) and astro (star)—born when people blamed sudden misfortunes on misaligned constellations."
+        },
+        {
+          "title": "Worth its salt",
+          "body": "Salary comes from Latin salarium, built on sal, meaning salt. A popular story says Roman soldiers were paid in salt, though historians aren't sure it's true."
+        },
+        {
+          "title": "Petrichor's modern poetry",
+          "body": "Two Australian scientists coined petrichor in 1964 from Greek petra (stone) and ichor (the mythical fluid in gods' veins)."
+        },
+        {
+          "title": "Living fossils of speech",
+          "body": "Every language quietly archives how past generations cooked, sailed, traded, and made sense of the sky."
+        }
+      ],
+      "check": {
+        "question": "Which language gave us the word 'disaster' meaning 'ill-starred'?",
+        "choices": [
+          "Italian, from roots meaning bad star",
+          "Old Norse, from a storm-god's name"
+        ],
+        "answer": 0,
+        "explanation": "Disastro entered English in the late 1500s via French from the Italian word for an unlucky alignment of the stars."
+      }
+    },
+    {
+      "id": "fibonacci_nature",
+      "subject": "math",
+      "title": "Why Nature Loves the Fibonacci Sequence",
+      "question": "Why do pinecones, sunflower seeds, and fern fronds keep landing on the exact same family of numbers?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "A simple addition rule",
+          "body": "Start with 1 and 1, then add the previous two numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+        },
+        {
+          "title": "Packing sunlight efficiently",
+          "body": "When new leaves sprout near the golden angle of 137.5 degrees, each avoids shading the one directly beneath it."
+        },
+        {
+          "title": "No wasted gaps",
+          "body": "Count the clockwise and counterclockwise spirals on a daisy or pinecone—they're almost always neighboring Fibonacci numbers."
+        },
+        {
+          "title": "Efficiency, not magic",
+          "body": "Plants aren't solving equations; natural selection simply favored growth rhythms that give every seed room to thrive."
+        }
+      ],
+      "check": {
+        "question": "What comes next in the Fibonacci sequence: 5, 8, 13, 21, ...?",
+        "choices": [
+          "32 (21 + 11)",
+          "34 (13 + 21)"
+        ],
+        "answer": 1,
+        "explanation": "Each new term is simply the sum of the two terms immediately before it."
+      }
+    },
+    {
+      "id": "stoic_calm",
+      "subject": "philosophy",
+      "title": "The Art of Calm Judgment",
+      "question": "What if peace of mind begins by sorting daily worries into two remarkably small baskets?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "The circle of control",
+          "body": "Ancient Stoic thinkers like Epictetus began each morning by separating what is up to us from what lies beyond our hands."
+        },
+        {
+          "title": "Space between event and reaction",
+          "body": "Weather, delays, and other people's moods happen on their own. Our pause before responding is where calm lives."
+        },
+        {
+          "title": "Reframing, not suppressing",
+          "body": "Calm judgment isn't about hiding feelings—it's noticing them clearly without letting a brief frustration steer the whole day."
+        },
+        {
+          "title": "Evening reflection",
+          "body": "A two-minute note on one thing handled well and one thing to try gently tomorrow builds steady clarity over time."
+        }
+      ],
+      "check": {
+        "question": "What does the Stoic 'dichotomy of control' invite you to focus on?",
+        "choices": [
+          "Your own choices, attention, and responses",
+          "Controlling how other people react to you"
+        ],
+        "answer": 0,
+        "explanation": "Directing energy toward your own actions frees you from exhausting battles with outcomes you cannot steer."
+      }
+    },
+    {
+      "id": "bread_science",
+      "subject": "everyday",
+      "title": "Why Fresh Bread Smells So Good",
+      "question": "How do flour, water, yeast, and salt transform into hundreds of warm, nutty aroma compounds?",
+      "minutes": 3,
+      "points": [
+        {
+          "title": "Tiny bubbles of patience",
+          "body": "As dough rests, yeast digests simple sugars into carbon dioxide gas and gentle floral alcohols that perfume the crumb."
+        },
+        {
+          "title": "The Maillard reaction",
+          "body": "Above 140°C in the oven, proteins and sugars rearrange into golden crust pigments and roasted, toasted scent molecules."
+        },
+        {
+          "title": "Caramelization joins late",
+          "body": "As the outer crust dries even further, leftover sugars brown cleanly on their own, adding hints of honey and malt."
+        },
+        {
+          "title": "Why waiting helps",
+          "body": "A loaf finishes setting its structure as it cools—letting steam settle keeps the inside springy instead of gummy."
+        }
+      ],
+      "check": {
+        "question": "What chemical reaction creates a loaf's golden, toasted crust aroma?",
+        "choices": [
+          "Condensation freezing moisture inside the crust",
+          "The Maillard reaction between sugars and proteins"
+        ],
+        "answer": 1,
+        "explanation": "The Maillard reaction is the same delicious browning that perfumes roasted coffee, seared mushrooms, and toasted oats."
+      }
+    },
+    {
+      "id": "black_holes",
+      "subject": "science",
+      "title": "Black Holes",
+      "question": "How can something be so dense that not even light can escape it?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Gravity wins",
+          "body": "When a very massive star runs out of fuel, its core can collapse into a region so dense that its gravity traps everything nearby."
+        },
+        {
+          "title": "The event horizon",
+          "body": "The boundary around a black hole is called the event horizon. Past it, nothing, not even light, can climb back out."
+        },
+        {
+          "title": "Giants at galaxy centers",
+          "body": "Most large galaxies, including the Milky Way, have a supermassive black hole at the center. Ours, Sagittarius A*, is about 4 million times the mass of the Sun."
+        },
+        {
+          "title": "Seen by what's around them",
+          "body": "Black holes give off no light of their own, but in 2019 astronomers photographed the glowing ring of hot gas around one in the galaxy M87."
+        }
+      ],
+      "check": {
+        "question": "Why can't light escape from inside a black hole's event horizon?",
+        "choices": [
+          "Its gravity is too strong for anything to climb back out",
+          "It's too cold inside for light to travel"
+        ],
+        "answer": 0,
+        "explanation": "Inside the event horizon, escaping would take more than the speed of light, and nothing can go faster than light."
+      }
+    },
+    {
+      "id": "neurons",
+      "subject": "mind",
+      "title": "Neurons: The Brain's Messengers",
+      "question": "How do billions of cells pass a thought along in a fraction of a second?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "About 86 billion neurons",
+          "body": "The human brain holds roughly 86 billion neurons, each linked to thousands of others through branching connections."
+        },
+        {
+          "title": "Electric signals",
+          "body": "A neuron fires a brief electrical pulse, called an action potential, that races along its long fiber, the axon."
+        },
+        {
+          "title": "Chemical handoffs",
+          "body": "At the tiny gap between two neurons, called a synapse, the pulse releases chemical messengers that tell the next cell whether to fire."
+        },
+        {
+          "title": "Speed with insulation",
+          "body": "A fatty coating called myelin wraps many axons, letting signals leap ahead at over 100 meters per second."
+        }
+      ],
+      "check": {
+        "question": "What carries a signal across the gap between two neurons?",
+        "choices": [
+          "A tiny flash of light",
+          "Chemical messengers called neurotransmitters"
+        ],
+        "answer": 1,
+        "explanation": "Neurotransmitters cross the synapse and attach to the next neuron, nudging it toward firing or holding it back."
+      }
+    },
+    {
+      "id": "memory",
+      "subject": "mind",
+      "title": "How Memories Stick",
+      "question": "Why do you remember some things for years and forget others by lunchtime?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Working memory holds a little",
+          "body": "Working memory juggles only a few things at once, which is why a new phone number slips away if you get distracted."
+        },
+        {
+          "title": "The hippocampus files it",
+          "body": "A seahorse-shaped region deep in the brain, the hippocampus, helps turn new experiences into lasting memories."
+        },
+        {
+          "title": "Recall makes it stronger",
+          "body": "Each time you pull a memory back up, as in a quiz, it gets easier to find again. Psychologists call this the testing effect."
+        },
+        {
+          "title": "Spacing beats cramming",
+          "body": "Reviewing something a few times over several days keeps it far longer than the same study crammed into one sitting."
+        }
+      ],
+      "check": {
+        "question": "Which study habit helps memories last longest?",
+        "choices": [
+          "Reviewing a few times, spread over several days",
+          "Rereading everything once, the night before"
+        ],
+        "answer": 0,
+        "explanation": "Spaced practice gives the brain repeated chances to retrieve a memory, and every retrieval strengthens it."
+      }
+    },
+    {
+      "id": "sleep_brain",
+      "subject": "mind",
+      "title": "Why the Brain Needs Sleep",
+      "question": "What is your brain busy doing while you're fast asleep?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Sleep comes in cycles",
+          "body": "Through the night you move through light sleep, deep sleep and dreaming REM sleep, in cycles of roughly 90 minutes."
+        },
+        {
+          "title": "Memories get sorted",
+          "body": "During sleep the brain replays parts of the day, strengthening what you learned and letting go of what you didn't need."
+        },
+        {
+          "title": "A nightly rinse",
+          "body": "Studies in animals suggest fluid flows through the brain more freely during deep sleep, helping clear away waste."
+        },
+        {
+          "title": "Short on sleep, short on focus",
+          "body": "After a poor night, attention and reaction time drop, even when you don't feel especially tired."
+        }
+      ],
+      "check": {
+        "question": "About how long is one full sleep cycle?",
+        "choices": [
+          "About 90 minutes",
+          "About 10 minutes"
+        ],
+        "answer": 0,
+        "explanation": "Most people pass through four to six cycles a night, with more dreaming REM sleep toward morning."
+      }
+    },
+    {
+      "id": "neuroplasticity",
+      "subject": "mind",
+      "title": "Your Brain Can Change",
+      "question": "Is the brain you have today the one you're stuck with?",
+      "minutes": 4,
+      "points": [
+        {
+          "title": "Used paths grow stronger",
+          "body": "Connections between neurons that are active together tend to strengthen, often summed up as “cells that fire together wire together.”"
+        },
+        {
+          "title": "Skills reshape the brain",
+          "body": "Brain scans of London taxi drivers, who memorize thousands of streets, found a larger rear hippocampus than in most people."
+        },
+        {
+          "title": "Learning at any age",
+          "body": "The brain keeps forming and pruning connections throughout life, so new skills are possible long after childhood."
+        },
+        {
+          "title": "Practice, then rest",
+          "body": "Steady practice, with breaks and good sleep, gives new connections time to settle in."
+        }
+      ],
+      "check": {
+        "question": "What happens to connections between neurons that are often used together?",
+        "choices": [
+          "They tend to grow stronger",
+          "They switch off to save energy"
+        ],
+        "answer": 0,
+        "explanation": "Repeated use strengthens synapses, which is part of how practice turns into skill."
+      }
+    }
+  ],
+  "words": [
+    {
+      "id": "petrichor",
+      "word": "Petrichor",
+      "pronunciation": "/ˈpe.trɪ.kɔːr/",
+      "partOfSpeech": "noun",
+      "definition": "The distinctive earthy scent that accompanies rain falling on dry ground—from Greek petra (stone) and ichor.",
+      "example": "After the first autumn shower broke over the dry hillside, a calm wave of petrichor drifted through the open window.",
+      "origin": "Greek · coined 1964"
+    },
+    {
+      "id": "komorebi",
+      "word": "Komorebi",
+      "pronunciation": "/ko.moˈɾe.bi/",
+      "partOfSpeech": "noun",
+      "definition": "Sunlight filtering gently through tree leaves.",
+      "example": "Walking beneath the tall cedars at noon, we paused to watch the shifting patterns of komorebi on the moss.",
+      "origin": "Japanese"
+    },
+    {
+      "id": "apricity",
+      "word": "Apricity",
+      "pronunciation": "/əˈprɪs.ɪ.ti/",
+      "partOfSpeech": "noun",
+      "definition": "The gentle warmth of the sun felt on a crisp winter day.",
+      "example": "Despite the frost along the garden wall, the afternoon apricity made the stone bench unexpectedly inviting.",
+      "origin": "Latin · apricus"
+    },
+    {
+      "id": "sonder",
+      "word": "Sonder",
+      "pronunciation": "/ˈsɒn.dər/",
+      "partOfSpeech": "noun",
+      "definition": "The sudden realization that every passerby lives a story as vivid and complex as your own.",
+      "example": "Looking out at lit train windows passing at dusk brought a quiet sense of sonder.",
+      "origin": "Modern coinage"
+    },
+    {
+      "id": "vellichor",
+      "word": "Vellichor",
+      "pronunciation": "/ˈvɛl.ɪ.kɔːr/",
+      "partOfSpeech": "noun",
+      "definition": "The wistful, quiet atmosphere of secondhand bookshops filled with aged paper and past readers' notes.",
+      "example": "Stepping out of the rain into the narrow wooden bookshop, she felt an immediate wave of vellichor.",
+      "origin": "Modern coinage · echoing vellum + petrichor"
+    },
+    {
+      "id": "eudaimonia",
+      "word": "Eudaimonia",
+      "pronunciation": "/ˌjuː.daɪˈmoʊ.ni.ə/",
+      "partOfSpeech": "noun",
+      "definition": "A state of deep human flourishing grounded in curiosity, character, and purposeful living.",
+      "example": "Aristotle framed eudaimonia not as fleeting luck, but as the steady practice of wisdom and kindness.",
+      "origin": "Ancient Greek · eu (well) + daimon (spirit)"
+    },
+    {
+      "id": "serendipity",
+      "word": "Serendipity",
+      "pronunciation": "/ˌser.ənˈdɪp.ə.ti/",
+      "partOfSpeech": "noun",
+      "definition": "Finding something good or useful without looking for it.",
+      "example": "By pure serendipity, the book she needed was on the cart of returns.",
+      "origin": "English · coined by Horace Walpole in 1754, after the tale The Three Princes of Serendip"
+    },
+    {
+      "id": "halcyon",
+      "word": "Halcyon",
+      "pronunciation": "/ˈhæl.si.ən/",
+      "partOfSpeech": "adjective",
+      "definition": "Calm, peaceful and happy, often said of a time remembered fondly.",
+      "example": "He still talks about the halcyon summers at the lake.",
+      "origin": "Greek · halkyōn, a bird said to calm the sea while it nested"
+    },
+    {
+      "id": "ephemeral",
+      "word": "Ephemeral",
+      "pronunciation": "/ɪˈfem.ər.əl/",
+      "partOfSpeech": "adjective",
+      "definition": "Lasting for a very short time.",
+      "example": "The ephemeral glow of the sunset was gone before she found her camera.",
+      "origin": "Greek · ephēmeros, lasting only a day"
+    },
+    {
+      "id": "hiraeth",
+      "word": "Hiraeth",
+      "pronunciation": "/ˈhɪ.raɪθ/",
+      "partOfSpeech": "noun",
+      "definition": "A deep longing for a home or a time you can't go back to.",
+      "example": "The smell of the sea filled him with hiraeth for the town where he grew up.",
+      "origin": "Welsh"
+    }
+  ]
+}
