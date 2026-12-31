@@ -187,7 +187,9 @@ private struct IssueBanner: View {
         case .healthUnavailable:
             "This ride won't be saved to Apple Health. It will still be saved in AshBike."
         case .saveFailed:
-            "The ride couldn't be saved."
+            "The ride couldn't be saved. Check that your device has free storage."
+        case .savedTemporarily:
+            "This ride won't be kept after you close AshBike, because your saved rides couldn't be opened. Close AshBike and open it again."
         }
     }
 }

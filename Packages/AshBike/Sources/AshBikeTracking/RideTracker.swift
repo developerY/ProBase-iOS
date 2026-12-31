@@ -25,7 +25,9 @@ public final class RideTracker {
         case locationDenied
         case locationUnavailable
         case healthUnavailable(String)
-        case saveFailed(String)
+        case saveFailed
+        /// Saved, but only to the temporary store, so it's lost when AshBike closes.
+        case savedTemporarily
     }
 
     public private(set) var phase: Phase = .idle
@@ -136,9 +138,10 @@ public final class RideTracker {
         }
 
         let ride = stats.ride(startTime: start, endTime: end, caloriesBurned: Int((calories ?? 0).rounded()))
-        repository.save(ride)
-        if let error = repository.lastError {
-            issue = .saveFailed(error)
+        if !repository.save(ride) {
+            issue = .saveFailed
+        } else if repository.isTemporary {
+            issue = .savedTemporarily
         }
         lastSavedRide = ride
 
