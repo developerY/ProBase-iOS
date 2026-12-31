@@ -96,6 +96,34 @@ extension BikeRide {
                 elevationGain: 60, caloriesBurned: 240,
                 locations: sampleRoute(start: now.addingTimeInterval(-3 * 86_400 - 1_800), latitude: 37.3230, longitude: -122.0320, loop: false)
             ),
+            BikeRide(
+                startTime: now.addingTimeInterval(-5 * 86_400 - 2_700),
+                endTime: now.addingTimeInterval(-5 * 86_400),
+                totalDistance: 15_600, averageSpeed: 5.8, maxSpeed: 10.4,
+                elevationGain: 240, caloriesBurned: 410, notes: "Hill repeats",
+                locations: sampleRoute(start: now.addingTimeInterval(-5 * 86_400 - 2_700), latitude: 37.3110, longitude: -122.0510, loop: true)
+            ),
+            BikeRide(
+                startTime: now.addingTimeInterval(-8 * 86_400 - 1_500),
+                endTime: now.addingTimeInterval(-8 * 86_400),
+                totalDistance: 7_200, averageSpeed: 4.8, maxSpeed: 8.3,
+                elevationGain: 35, caloriesBurned: 170, notes: "Coffee run",
+                locations: sampleRoute(start: now.addingTimeInterval(-8 * 86_400 - 1_500), latitude: 37.3300, longitude: -122.0150, loop: false)
+            ),
+            BikeRide(
+                startTime: now.addingTimeInterval(-12 * 86_400 - 5_400),
+                endTime: now.addingTimeInterval(-12 * 86_400),
+                totalDistance: 38_500, averageSpeed: 7.1, maxSpeed: 13.6,
+                elevationGain: 410, caloriesBurned: 980, notes: "Weekend long ride",
+                locations: sampleRoute(start: now.addingTimeInterval(-12 * 86_400 - 5_400), latitude: 37.3400, longitude: -122.0600, loop: true)
+            ),
+            BikeRide(
+                startTime: now.addingTimeInterval(-35 * 86_400 - 2_400),
+                endTime: now.addingTimeInterval(-35 * 86_400),
+                totalDistance: 18_200, averageSpeed: 6.3, maxSpeed: 11.0,
+                elevationGain: 150, caloriesBurned: 450, notes: "Bay trail",
+                locations: sampleRoute(start: now.addingTimeInterval(-35 * 86_400 - 2_400), latitude: 37.4100, longitude: -122.0300, loop: false)
+            ),
         ]
     }()
 

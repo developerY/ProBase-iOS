@@ -61,5 +61,6 @@ let package = Package(
             swiftSettings: uiSettings
         ),
         .testTarget(name: "AshBikeModelTests", dependencies: ["AshBikeModel"]),
+        .testTarget(name: "AshBikeDataTests", dependencies: ["AshBikeData", "AshBikeModel"]),
     ]
 )
