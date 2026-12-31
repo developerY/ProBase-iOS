@@ -15,7 +15,7 @@ public struct SettingsScreen: View {
         Form {
             if store.isTemporary {
                 Section {
-                    Label("Your entries aren't being saved right now. Close Seaweed and open it again.", systemImage: "exclamationmark.triangle.fill")
+                    Label("Your entries aren't being saved right now. Close SeaWeed and open it again.", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 }
             }
@@ -54,7 +54,7 @@ public struct SettingsScreen: View {
             } header: {
                 Text("Privacy")
             } footer: {
-                Text("Seaweed only knows what you type in. Deleting the app deletes all of it.")
+                Text("SeaWeed only knows what you type in. Deleting the app deletes all of it.")
             }
         }
         .navigationTitle("Settings")

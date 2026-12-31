@@ -22,7 +22,7 @@ public struct BillsScreen: View {
                     Text(monthly.money(code))
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .monospacedDigit()
-                    Text("Seaweed takes this off your income before showing what's left to spend.")
+                    Text("SeaWeed takes this off your income before showing what's left to spend.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

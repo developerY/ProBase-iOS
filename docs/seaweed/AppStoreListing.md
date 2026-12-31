@@ -1,4 +1,4 @@
-# Seaweed: App Store listing (v1.0)
+# SeaWeed: App Store listing (v1.0)
 
 Copy these into App Store Connect. The character counts were checked against Apple's limits.
 
@@ -6,20 +6,27 @@ Copy these into App Store Connect. The character counts were checked against App
 |---|---|---|
 | Name | 30 | 28 |
 | Subtitle | 30 | 29 |
-| Promotional text | 170 | 157 |
+| Promotional text | 170 | 160 |
 | Keywords | 100 bytes | 94 |
-| Description | 4,000 | 1,650 |
+| Description | 4,000 | 1,691 |
 
-The marketing, support and privacy pages are hosted on GitHub for now and will move to AshWave.com later. When they move, update all three URLs in App Store Connect and the Privacy Policy link in Seaweed's Settings.
+The marketing, support and privacy pages are hosted on GitHub for now and will move to AshWave.com later. When they move, update all three URLs in App Store Connect and the Privacy Policy link in SeaWeed's Settings.
 
-If the name is taken, fall back to `Seaweed Budget` or `Seaweed: Budget & Bills`.
+If the name is taken, fall back to `SeaWeed Budget` or `SeaWeed: Budget & Bills`.
+
+## Brand
+
+* **Name:** SeaWeed, with a capital W. It sounds like "see weed": seeing through the weeds.
+* **Brand promise:** See through the weeds in your finances.
+* **Keep the money purpose unmistakable** in every image and line of copy, so the name is never read as a cannabis reference.
+* Code identifiers (`SeaweedRootView`, the `Seaweed` package and scheme) and the bundle ID `com.zoewave.probase.seaweed` stay as they are.
 
 ---
 
 ## Name
 
 ```
-Seaweed: Money Left to Spend
+SeaWeed: Money Left to Spend
 ```
 
 ## Subtitle
@@ -33,7 +40,7 @@ Bills first, then what's left
 You can change this at any time without a new build.
 
 ```
-Know what you can really spend. Seaweed takes your bills off your income first, then shows the money left for this month, and about how much that is per day.
+See through the weeds. SeaWeed takes your bills off your income first, then shows the money you really have left this month, and about how much that is per day.
 ```
 
 ## Keywords
@@ -47,9 +54,11 @@ budget,budgeting,expense,tracker,receipt,scanner,income,savings,finance,planner,
 ## Description
 
 ```
-Most budget apps show what you've already spent. Seaweed shows what you can still spend.
+See through the weeds in your finances.
 
-Tell Seaweed your monthly take-home pay and your bills. It takes the bills off first, so the number on the Home screen is money you can really use this month, and it shows roughly how much that leaves you per day.
+Most budget apps show what you've already spent. SeaWeed shows what you can still spend.
+
+Tell SeaWeed your monthly take-home pay and your bills. It takes the bills off first, so the number on the Home screen is money you can really use this month, and it shows roughly how much that leaves you per day.
 
 LEFT TO SPEND, AT A GLANCE
 • See the money left for the month and about how much a day that gives you
@@ -59,13 +68,13 @@ LEFT TO SPEND, AT A GLANCE
 
 SCAN A RECEIPT, SKIP THE TYPING
 • Point the camera at a receipt, or pick a photo you already have
-• Seaweed finds the store, total, date, category and items for you
-• On devices with Apple Intelligence, receipts are read by Apple's on-device model. On others, Seaweed's own rules do the job
+• SeaWeed finds the store, total, date, category and items for you
+• On devices with Apple Intelligence, receipts are read by Apple's on-device model. On others, SeaWeed's own rules do the job
 • You check everything before it's saved, and the receipt photo isn't kept
 
 BILLS, ANY SCHEDULE
 • Add rent, phone, subscriptions and anything else that repeats
-• Weekly, every two weeks, monthly, quarterly or yearly. Seaweed works out the monthly cost for you
+• Weekly, every two weeks, monthly, quarterly or yearly. SeaWeed works out the monthly cost for you
 
 PRIVATE BY DESIGN
 • No account, no sign-in and no bank login
@@ -77,7 +86,7 @@ THE DETAILS
 • Works in any currency
 • Light and dark mode
 
-Seaweed is a budgeting tool, not a bank or a financial advisor. It doesn't connect to your accounts or move money.
+SeaWeed is a budgeting tool, not a bank or a financial advisor. It doesn't connect to your accounts or move money.
 ```
 
 ## Other fields
@@ -101,9 +110,9 @@ Seaweed is a budgeting tool, not a bank or a financial advisor. It doesn't conne
 ## App Review notes
 
 ```
-Seaweed needs no account or sign-in, and it works fully offline.
+SeaWeed needs no account or sign-in, and it works fully offline.
 
-To try it: tap "Set Monthly Income" on Home, add a bill on the Bills tab, then tap Add Expense or the camera button to scan any printed receipt. Receipt reading runs entirely on the device: with Apple Intelligence where it's available, and Seaweed's built-in rules otherwise.
+To try it: tap "Set Monthly Income" on Home, add a bill on the Bills tab, then tap Add Expense or the camera button to scan any printed receipt. Receipt reading runs entirely on the device: with Apple Intelligence where it's available, and SeaWeed's built-in rules otherwise.
 ```
 
 ## Screenshots

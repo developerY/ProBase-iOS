@@ -79,11 +79,11 @@ public struct SeaweedRootView: View {
     private func alertMessage(for problem: StorageProblem) -> LocalizedStringKey {
         switch problem {
         case .couldNotOpen where store.isTemporary:
-            "Your saved bills and expenses couldn't be opened. They haven't been deleted, but anything you add now won't be kept after you close Seaweed.\n\nClose Seaweed and open it again. If this keeps happening, restart your device or email Developer@ZoeWave.com."
+            "Your saved bills and expenses couldn't be opened. They haven't been deleted, but anything you add now won't be kept after you close SeaWeed.\n\nClose SeaWeed and open it again. If this keeps happening, restart your device or email Developer@ZoeWave.com."
         case .couldNotOpen:
-            "Some of your saved bills and expenses couldn't be read, so they may be missing from this screen. They haven't been deleted.\n\nClose Seaweed and open it again. If this keeps happening, email Developer@ZoeWave.com."
+            "Some of your saved bills and expenses couldn't be read, so they may be missing from this screen. They haven't been deleted.\n\nClose SeaWeed and open it again. If this keeps happening, email Developer@ZoeWave.com."
         case .couldNotSave:
-            "Your last change wasn't saved and may be gone the next time you open Seaweed. Check that your device has free storage, then try again."
+            "Your last change wasn't saved and may be gone the next time you open SeaWeed. Check that your device has free storage, then try again."
         }
     }
 }
