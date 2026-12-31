@@ -10,6 +10,8 @@ Copy these into App Store Connect. The character counts were checked against App
 | Keywords | 100 bytes | 94 |
 | Description | 4,000 | 1,650 |
 
+The support and privacy pages are hosted on GitHub for now and will move to AshWave.com later. When they move, update both URLs in App Store Connect and the Privacy Policy link in Seaweed's Settings.
+
 If the name is taken, fall back to `Seaweed Budget` or `Seaweed: Budget & Bills`.
 
 ---
@@ -86,8 +88,8 @@ Seaweed is a budgeting tool, not a bank or a financial advisor. It doesn't conne
 | Secondary category | Productivity (optional) |
 | Age rating | 4+ (answer "None" to every content question) |
 | Price | Your call |
-| Privacy policy URL | https://github.com/developerY/ProBase-iOS/blob/main/docs/seaweed/PrivacyPolicy.md (works once PR #14 is merged) |
-| Support URL | A page or email for support, for example a GitHub page that lists Developer@ZoeWave.com |
+| Privacy policy URL | https://github.com/developerY/ProBase-iOS/blob/main/docs/seaweed/PrivacyPolicy.md |
+| Support URL | https://github.com/developerY/ProBase-iOS/blob/main/docs/seaweed/Support.md |
 | Copyright | 2026 ZoeWave |
 
 ## App Privacy answers (App Store Connect › App Privacy)
