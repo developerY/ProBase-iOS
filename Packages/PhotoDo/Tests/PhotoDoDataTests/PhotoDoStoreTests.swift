@@ -74,6 +74,30 @@ import PhotoDoModel
         store.deleteAll()
         #expect(store.projects.isEmpty)
         #expect(store.categories.map(\.name) == ProjectCategory.starters.map(\.name))
-        #expect(store.lastError == nil)
+        #expect(store.problem == nil)
+    }
+
+    @Test func unopenableStoreFallsBackAndReportsIt() throws {
+        // A regular file where the database's folder should be makes opening fail.
+        let blocker = FileManager.default.temporaryDirectory.appending(path: "photodo-blocker-\(UUID())")
+        try Data("x".utf8).write(to: blocker)
+        defer { try? FileManager.default.removeItem(at: blocker) }
+
+        let store = PhotoDoStore(inMemory: false, seed: true, storeURL: blocker.appending(path: "PhotoDo.store"))
+
+        #expect(store.problem == .couldNotOpen)
+        #expect(store.isTemporary)
+        // Still usable, and the open failure stays the one to show.
+        store.save(Project(name: "Shelves"))
+        #expect(store.projects.count == 1)
+        #expect(store.problem == .couldNotOpen)
+    }
+
+    @Test func sampleDataHasProjectsAndNoProblem() {
+        let store = PhotoDoStore.preview()
+        #expect(store.projects.count == 6)
+        #expect(store.projects.allSatisfy { $0.categoryID != nil })
+        #expect(store.problem == nil)
+        #expect(!store.isTemporary)
     }
 }

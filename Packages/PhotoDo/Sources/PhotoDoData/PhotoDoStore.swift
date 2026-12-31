@@ -1,6 +1,8 @@
 import Foundation
+import ImageIO
 import Observation
 import SwiftData
+import UniformTypeIdentifiers
 import PhotoDoModel
 
 @Model
@@ -110,23 +112,42 @@ public final class PhotoDoStore {
     public private(set) var categories: [ProjectCategory] = []
     /// Newest first, including archived ones.
     public private(set) var projects: [Project] = []
-    public private(set) var lastError: String?
+    /// A storage failure the person should hear about. The UI shows it, then sets it back to `nil`.
+    public var problem: StorageProblem?
+    /// `true` when the saved projects couldn't be opened and PhotoDo is running on a temporary,
+    /// in-memory store. Anything added in this state doesn't survive quitting the app.
+    public private(set) var isTemporary = false
 
     private let context: ModelContext
 
     /// - Parameters:
     ///   - inMemory: Use `true` for previews and tests.
     ///   - seed: Add the starter categories when the store is empty.
-    public init(inMemory: Bool = false, seed: Bool = true) {
+    public convenience init(inMemory: Bool = false, seed: Bool = true) {
+        self.init(inMemory: inMemory, seed: seed, storeURL: nil)
+    }
+
+    /// - Parameter storeURL: Where to keep the database; `nil` uses the default location. Tests use
+    ///   it to make opening fail.
+    init(inMemory: Bool, seed: Bool, storeURL: URL?) {
         let schema = Schema([CategoryRecord.self, ProjectRecord.self, PhotoRecord.self])
+        let configuration = if inMemory {
+            ModelConfiguration(isStoredInMemoryOnly: true)
+        } else if let storeURL {
+            ModelConfiguration(url: storeURL)
+        } else {
+            ModelConfiguration()
+        }
         do {
-            let container = try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory))
+            let container = try ModelContainer(for: schema, configurations: configuration)
             context = ModelContext(container)
         } catch {
-            // Fall back to memory so the app still launches; surface the problem to the UI.
+            // Keep the app usable on a temporary store, and leave the saved file alone so the
+            // projects can come back on a later launch. The UI must tell the person nothing is kept.
             let fallback = try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             context = ModelContext(fallback)
-            lastError = error.localizedDescription
+            isTemporary = true
+            problem = .couldNotOpen
         }
         reload()
         if seed && categories.isEmpty && projects.isEmpty {
@@ -169,7 +190,7 @@ public final class PhotoDoStore {
             try context.delete(model: PhotoRecord.self, where: #Predicate { $0.projectID == id })
             try context.delete(model: ProjectRecord.self, where: #Predicate { $0.id == id })
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         persist()
     }
@@ -237,7 +258,7 @@ public final class PhotoDoStore {
             try context.delete(model: ProjectRecord.self)
             try context.delete(model: CategoryRecord.self)
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
         }
         for (index, category) in ProjectCategory.starters.enumerated() {
             context.insert(CategoryRecord(category, created: .now.addingTimeInterval(Double(index))))
@@ -261,14 +282,21 @@ public final class PhotoDoStore {
         }
     }
 
-    private func persist() {
+    @discardableResult
+    private func persist() -> Bool {
+        defer { reload() }
         do {
             try context.save()
-            lastError = nil
+            return true
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotSave)
+            return false
         }
-        reload()
+    }
+
+    /// Records a problem without hiding a more serious one that hasn't been shown yet.
+    private func report(_ new: StorageProblem) {
+        if problem != .couldNotOpen { problem = new }
     }
 
     private func reload() {
@@ -281,26 +309,100 @@ public final class PhotoDoStore {
             projects = try context.fetch(FetchDescriptor<ProjectRecord>(sortBy: [SortDescriptor(\.created, order: .reverse)]))
                 .map { $0.project(photos: photos[$0.id]?.map(\.info) ?? []) }
         } catch {
-            lastError = error.localizedDescription
+            report(.couldNotOpen)
         }
     }
 }
 
 extension PhotoDoStore {
-    /// A store with sample projects, for previews.
-    public static func preview() -> PhotoDoStore {
+    /// A store with sample projects, for previews and App Store screenshots. Nothing is saved.
+    ///
+    /// - Parameter photoFolder: Optional folder of JPEG or HEIC photos. A photo whose file name
+    ///   starts with a sample project's key (`fence`, `garden`, `trip`, `faucet`) is attached to
+    ///   that project, so screenshots can show real photos without shipping any.
+    public static func preview(photoFolder: URL? = nil) -> PhotoDoStore {
         let store = PhotoDoStore(inMemory: true)
-        let home = store.categories.first { $0.name == String(localized: "Home") }
-        store.save(Project(name: "Paint the fence", notes: "Sage green, two coats.", categoryID: home?.id,
-                           isUrgent: true, created: .now.addingTimeInterval(-86_400 * 3), budget: 120,
-                           tasks: [ProjectTask(text: "Buy paint", isDone: true), ProjectTask(text: "Sand the boards", isDone: true),
-                                   ProjectTask(text: "First coat"), ProjectTask(text: "Second coat")],
-                           expenses: [ProjectExpense(title: "Paint", amount: 64.5), ProjectExpense(title: "Brushes", amount: 18)]))
-        for template in ProjectTemplate.library.prefix(2) {
-            var project = template.makeProject(categories: store.categories)
-            project.isFavorite = template.id == "grocery"
-            store.save(project)
+        func category(_ name: String) -> ProjectCategory.ID? {
+            store.categories.first { $0.name == String(localized: String.LocalizationValue(name)) }?.id
+        }
+        let day: TimeInterval = 86_400
+
+        let samples: [(key: String, project: Project)] = [
+            ("garden", Project(
+                name: String(localized: "Spring garden"), notes: String(localized: "Front bed by the walk. Sun until 2 pm."),
+                categoryID: category("Home"), isFavorite: true, created: .now.addingTimeInterval(-day * 6), budget: 200,
+                tasks: [ProjectTask(text: String(localized: "Pull the weeds"), isDone: true),
+                        ProjectTask(text: String(localized: "Buy seedlings"), isDone: true),
+                        ProjectTask(text: String(localized: "Plant the flower bed")),
+                        ProjectTask(text: String(localized: "Set up drip watering")),
+                        ProjectTask(text: String(localized: "Spread mulch"))],
+                expenses: [ProjectExpense(title: String(localized: "Seedlings"), amount: Decimal(string: "46.80")!, date: .now.addingTimeInterval(-day * 2)),
+                           ProjectExpense(title: String(localized: "Garden soil"), amount: 32, date: .now.addingTimeInterval(-day * 2))])),
+            ("fence", Project(
+                name: String(localized: "Paint the fence"), notes: String(localized: "Sage green, two coats."),
+                categoryID: category("Home"), isUrgent: true, created: .now.addingTimeInterval(-day * 3), budget: 120,
+                tasks: [ProjectTask(text: String(localized: "Buy paint"), isDone: true),
+                        ProjectTask(text: String(localized: "Sand the boards"), isDone: true),
+                        ProjectTask(text: String(localized: "First coat")),
+                        ProjectTask(text: String(localized: "Second coat"))],
+                expenses: [ProjectExpense(title: String(localized: "Paint"), amount: Decimal(string: "64.50")!),
+                           ProjectExpense(title: String(localized: "Brushes"), amount: 18)])),
+            ("trip", Project(
+                name: String(localized: "Weekend in the mountains"), categoryID: category("Family"),
+                created: .now.addingTimeInterval(-day * 5), budget: 600,
+                tasks: [ProjectTask(text: String(localized: "Book the cabin"), isDone: true),
+                        ProjectTask(text: String(localized: "Pack rain jackets")),
+                        ProjectTask(text: String(localized: "Download offline maps")),
+                        ProjectTask(text: String(localized: "Fill up the car"))],
+                expenses: [ProjectExpense(title: String(localized: "Cabin"), amount: 420)])),
+            ("offsite", Project(
+                name: String(localized: "Team offsite"), categoryID: category("Work"),
+                created: .now.addingTimeInterval(-day * 4),
+                tasks: [ProjectTask(text: String(localized: "Pick a date"), isDone: true),
+                        ProjectTask(text: String(localized: "Reserve a room")),
+                        ProjectTask(text: String(localized: "Order lunch"))])),
+            ("faucet", Project(
+                name: String(localized: "Fix the kitchen faucet"), categoryID: category("Home"),
+                created: .now.addingTimeInterval(-day * 9), budget: 40,
+                tasks: [ProjectTask(text: String(localized: "Photograph the leak"), isDone: true),
+                        ProjectTask(text: String(localized: "Buy a cartridge"), isDone: true),
+                        ProjectTask(text: String(localized: "Replace it"), isDone: true)],
+                expenses: [ProjectExpense(title: String(localized: "Cartridge"), amount: Decimal(string: "23.99")!)])),
+        ]
+        for sample in samples { store.save(sample.project) }
+        if let template = ProjectTemplate.library.first(where: { $0.id == "grocery" }) {
+            var grocery = template.makeProject(categories: store.categories)
+            grocery.isFavorite = true
+            grocery.created = .now.addingTimeInterval(-day)
+            store.save(grocery)
+        }
+
+        if let photoFolder,
+           let files = try? FileManager.default.contentsOfDirectory(at: photoFolder, includingPropertiesForKeys: nil) {
+            for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
+                let name = file.lastPathComponent.lowercased()
+                guard let sample = samples.first(where: { name.hasPrefix($0.key) }),
+                      let jpeg = SamplePhoto.jpeg(from: file) else { continue }
+                store.addPhoto(jpeg, to: sample.project.id, date: sample.project.created)
+            }
         }
         return store
+    }
+}
+
+
+/// Turns a photo file into a JPEG no larger than the app keeps, for sample data.
+private enum SamplePhoto {
+    static func jpeg(from url: URL, maxPixels: Int = 2_048) -> Data? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                  kCGImageSourceCreateThumbnailFromImageAlways: true,
+                  kCGImageSourceCreateThumbnailWithTransform: true,
+                  kCGImageSourceThumbnailMaxPixelSize: maxPixels,
+              ] as CFDictionary) else { return nil }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
     }
 }
