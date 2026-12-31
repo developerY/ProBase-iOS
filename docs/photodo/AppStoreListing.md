@@ -4,7 +4,7 @@ Copy these into App Store Connect. The character counts were checked against App
 
 | Field | Limit | Used |
 |---|---|---|
-| Name | 30 | 28 |
+| Name | 30 | 7 |
 | Subtitle | 30 | 29 |
 | Promotional text | 170 | 156 |
 | Keywords | 100 bytes | 95 |
@@ -12,18 +12,16 @@ Copy these into App Store Connect. The character counts were checked against App
 
 The marketing, support and privacy pages are hosted on GitHub for now and will move to AshWave.com later. When they move, update all three URLs in App Store Connect and the Privacy Policy link in PhotoDo's Settings.
 
-## Name: needs your decision
+## About the name
 
-"Photodo" is already taken on the App Store, so the listing can't be just "PhotoDo". The proposal below adds the app's own tagline from its Home screen. App Store Connect checks availability when you enter it. Fallbacks: `PhotoDo: Photo Checklists` or `PhotoDo Projects`.
-
-The name on the Home Screen stays **PhotoDo** (`CFBundleDisplayName`), whatever the store name is.
+The App Store Connect record is already named **PhotoDo**, and it's ZoeWave's. The Home Screen name (`CFBundleDisplayName`) is also PhotoDo. The tagline "Snap it, then do it" opens the description.
 
 ---
 
 ## Name
 
 ```
-PhotoDo: Snap It, Then Do It
+PhotoDo
 ```
 
 ## Subtitle
