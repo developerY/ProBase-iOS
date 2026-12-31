@@ -23,6 +23,7 @@ struct ProjectDetailScreen: View {
     @State private var showingLibrary = false
     @State private var importing = false
     @State private var confirmingDelete = false
+    @State private var advising = false
 
     var body: some View {
         if let project = store.project(id: id) {
@@ -74,6 +75,29 @@ struct ProjectDetailScreen: View {
                 .padding(.vertical, 4)
             }
 
+            if ProjectAdvisor.isSupported {
+                Section {
+                    Button {
+                        advising = true
+                    } label: {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Smart Advice")
+                                    .foregroundStyle(Color.primary)
+                                Text("Tips, risks and missing tasks for this project")
+                                    .font(.caption)
+                                    .foregroundStyle(Color.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "sparkles")
+                                .foregroundStyle(.purple)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .accessibilityHint(Text("Written on this device by Apple Intelligence"))
+                }
+            }
+
             checklist(project)
             photos(project)
             budget(project)
@@ -119,6 +143,9 @@ struct ProjectDetailScreen: View {
         }
         .sheet(item: $editing) { project in
             ProjectEditor(project: project, isNew: false)
+        }
+        .sheet(isPresented: $advising) {
+            SmartAdviceSheet(projectID: project.id)
         }
         .sheet(isPresented: $addingExpense) {
             ExpenseEditor { expense in

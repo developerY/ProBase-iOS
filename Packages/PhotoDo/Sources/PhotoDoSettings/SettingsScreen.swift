@@ -14,6 +14,13 @@ public struct SettingsScreen: View {
     public var body: some View {
         let tasks = store.projects.flatMap(\.tasks)
         Form {
+            if store.isTemporary {
+                Section {
+                    Label("Projects aren't being saved right now. Close PhotoDo and open it again.", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                }
+            }
+
             Section {
                 ForEach(store.categories) { category in
                     Button {
@@ -62,14 +69,19 @@ public struct SettingsScreen: View {
                     } message: {
                         Text("The starter categories come back. This can't be undone.")
                     }
-            } footer: {
-                Text("Projects and photos are stored only on this iPhone. PhotoDo has no account, no servers and no analytics.")
             }
 
-            if let error = store.lastError {
-                Section("Problem") {
-                    Text(error).foregroundStyle(.red)
+            Section {
+                Label("Projects and photos stay on this device.", systemImage: "lock.shield")
+                Label("Smart Advice runs on this device too.", systemImage: "sparkles")
+                Label("No accounts, no ads and no analytics.", systemImage: "eye.slash")
+                Link(destination: Self.privacyPolicyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised.fill")
                 }
+            } header: {
+                Text("Privacy")
+            } footer: {
+                Text("Deleting the app deletes your projects and photos. Photos you took with the camera in PhotoDo aren't saved to your photo library.")
             }
         }
         .navigationTitle("Settings")
@@ -166,6 +178,11 @@ private struct CategoryEditor: View {
             }
         }
     }
+}
+
+extension SettingsScreen {
+    /// The published policy; the same URL is in the App Store listing.
+    fileprivate static let privacyPolicyURL = URL(string: "https://github.com/developerY/ProBase-iOS/blob/main/docs/photodo/PrivacyPolicy.md")!
 }
 
 #Preview {
