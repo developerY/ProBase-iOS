@@ -21,6 +21,8 @@ final class ItemRecord {
     /// Photos can be large, so SwiftData keeps them in files next to the store.
     @Attribute(.externalStorage) var photo: Data?
     var hasPhoto: Bool
+    /// Added in v1.0 for catalog products; optional, so existing stores migrate automatically.
+    var catalogID: String?
 
     init(_ item: VanityItem) {
         id = item.id
@@ -45,6 +47,7 @@ final class ItemRecord {
         bestBefore = item.bestBefore
         priceText = item.price.map { "\($0)" }
         uses = item.uses
+        catalogID = item.catalogID
     }
 
     var item: VanityItem {
@@ -52,7 +55,7 @@ final class ItemRecord {
                    color: colorHex.flatMap(RGBColor.init(hex:)), notes: notes, added: added, opened: opened,
                    paoMonths: paoMonths, bestBefore: bestBefore,
                    price: priceText.flatMap { Decimal(string: $0, locale: Locale(identifier: "en_US_POSIX")) },
-                   uses: uses, hasPhoto: hasPhoto)
+                   uses: uses, hasPhoto: hasPhoto, catalogID: catalogID)
     }
 }
 
@@ -152,7 +155,7 @@ public final class VanityStore {
             var descriptor = FetchDescriptor<ItemRecord>(sortBy: [SortDescriptor(\.added, order: .reverse)])
             // Everything but the photo, which stays on disk until a view asks for it.
             descriptor.propertiesToFetch = [\.id, \.name, \.brand, \.groupRaw, \.colorHex, \.notes, \.added, \.opened,
-                                            \.paoMonths, \.bestBefore, \.priceText, \.uses, \.hasPhoto]
+                                            \.paoMonths, \.bestBefore, \.priceText, \.uses, \.hasPhoto, \.catalogID]
             items = try context.fetch(descriptor).map(\.item)
         } catch {
             lastError = error.localizedDescription
