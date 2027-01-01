@@ -46,7 +46,8 @@
 
 ## Honest about safety
 
-* SeaCatz doesn't receive official warnings, and says so on every screen, rather than ever showing "all clear"
+* Government weather alerts from Apple Weather, with a link to each full alert. An alert in effect lowers the match
+* Never "all clear": when no alert is reported, SeaCatz says alerts don't cover every hazard
 * A safety checklist for your sport, and what to do in an emergency
 
 ## Private by design
@@ -54,10 +55,10 @@
 * No account and no sign-in
 * No ads, no analytics and no tracking
 * Your spots stay on your device
-* Only a spot's coordinates are sent, to the Open-Meteo forecast service
+* Only a spot's coordinates are sent, to Open-Meteo for forecasts and to Apple WeatherKit for alerts
 * Location is optional, used only when you tap the location button
 
-Weather and marine data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0. SeaCatz is a planning aid, not a safety service. Forecasts can be wrong; always check official warnings and local conditions.
+Weather and marine data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0. Official alerts from Apple Weather ([data sources](https://weatherkit.apple.com/legal-attribution.html)). SeaCatz is a planning aid, not a safety service. Forecasts can be wrong; always check official warnings and local conditions.
 
 ---
 

@@ -286,3 +286,82 @@ public struct ReportUnavailable: View {
         }
     }
 }
+
+// MARK: - Official alerts
+
+extension SeaCatzPalette {
+    public static func color(for severity: AlertSeverity) -> Color {
+        severity.isSerious ? poor : mixed
+    }
+}
+
+/// The title, message and symbol for an alert status, so every screen says the same thing.
+/// None of them says "all clear": no alert only means none was reported.
+public struct AlertStatusText {
+    public var title: LocalizedStringKey
+    public var message: LocalizedStringKey
+    public var symbol: String
+    public var color: Color
+
+    public init(_ status: AlertStatus) {
+        switch status {
+        case .notChecked:
+            title = "Checking Official Alerts"
+            message = "SeaCatz is checking Apple Weather for government alerts at this spot. Check local warnings before you go."
+            symbol = "exclamationmark.shield"
+            color = .secondary
+        case .unsupported:
+            title = "No Official Alerts for This Area"
+            message = "Apple Weather doesn't have government alerts for this area. Check your local coast guard or weather service before you go."
+            symbol = "exclamationmark.shield.fill"
+            color = SeaCatzPalette.mixed
+        case .unavailable:
+            title = "Official Alerts Unavailable"
+            message = "SeaCatz couldn't check for government alerts just now. Check local warnings before you go."
+            symbol = "exclamationmark.shield.fill"
+            color = SeaCatzPalette.mixed
+        case .noneIssued:
+            title = "No Official Alerts Reported"
+            message = "Apple Weather reports no government alerts here. Alerts don't cover every hazard, such as rips or beach closures, so a good match still isn't a safety check."
+            symbol = "shield.lefthalf.filled"
+            color = SeaCatzPalette.sea
+        case .active(let alerts, _):
+            title = "^[\(alerts.count) Official Alert](inflect: true) in Effect"
+            message = "Read the full alert before you decide anything."
+            symbol = "exclamationmark.triangle.fill"
+            color = SeaCatzPalette.color(for: alerts.map(\.severity).max() ?? .unknown)
+        }
+    }
+}
+
+/// The Apple Weather mark and a link to its data sources, required wherever alerts appear.
+public struct AlertsAttributionView: View {
+    @Environment(SpotStore.self) private var store
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init() {}
+
+    public var body: some View {
+        let attribution = store.alertsAttribution
+        let markURL = colorScheme == .dark ? attribution.darkMarkURL : attribution.lightMarkURL
+        HStack(spacing: 8) {
+            Group {
+                if let markURL {
+                    AsyncImage(url: markURL) { image in
+                        image.resizable().scaledToFit()
+                    } placeholder: {
+                        Text(attribution.serviceName)
+                    }
+                    .frame(height: 12)
+                } else {
+                    Text(attribution.serviceName)
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .accessibilityLabel(Text("Official alerts from \(attribution.serviceName)"))
+            Link("Other data sources", destination: attribution.legalPageURL)
+                .font(.caption)
+        }
+    }
+}

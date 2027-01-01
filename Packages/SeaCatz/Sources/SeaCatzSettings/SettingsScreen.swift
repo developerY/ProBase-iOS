@@ -42,10 +42,13 @@ public struct SettingsScreen: View {
                 Link(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
                     LabeledContent("Data License", value: "CC BY 4.0")
                 }
+                Link(destination: store.alertsAttribution.legalPageURL) {
+                    LabeledContent("Official Alerts", value: store.alertsAttribution.serviceName)
+                }
             } header: {
                 Text("Data")
             } footer: {
-                Text("To get conditions, SeaCatz sends a spot's coordinates, and nothing else, to Open-Meteo. Place search and names come from Apple Maps.")
+                Text("To get conditions, SeaCatz sends a spot's coordinates, and nothing else, to Open-Meteo, and to Apple WeatherKit for official alerts. Place search and names come from Apple Maps.")
             }
 
             Section {
@@ -75,7 +78,7 @@ public struct SettingsScreen: View {
 
             Section {
                 LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
-                Text("SeaCatz matches forecasts to sport rules to help you plan. It isn't a safety service, doesn't receive official warnings, and forecasts can be wrong. Always check local warnings and conditions yourself.")
+                Text("SeaCatz matches forecasts to sport rules to help you plan. It isn't a safety service. Official alerts don't cover every hazard, and forecasts can be wrong. Always check local warnings and conditions yourself.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {

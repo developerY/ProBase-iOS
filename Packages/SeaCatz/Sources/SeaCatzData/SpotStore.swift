@@ -30,8 +30,15 @@ public final class SpotStore {
     public private(set) var loading: Set<UUID> = []
     /// The last error for each spot, cleared by the next successful fetch.
     public private(set) var errors: [UUID: String] = [:]
+    /// Official alerts for each spot. Kept in memory only, so they're always checked again.
+    public private(set) var alerts: [UUID: AlertStatus] = [:]
+    /// The Apple Weather mark and legal link, shown wherever alerts appear.
+    public private(set) var alertsAttribution = AlertsAttribution.fallback
 
     private let provider: any ConditionsProvider
+    private let alertsProvider: (any AlertsProvider)?
+    private var checkingAlerts: Set<UUID> = []
+    private var loadedAttribution = false
     private let defaults: UserDefaults
     private let cacheURL: URL?
     private let clock: @Sendable () -> Date
@@ -39,11 +46,13 @@ public final class SpotStore {
 
     public init(
         provider: any ConditionsProvider = OpenMeteoClient(),
+        alertsProvider: (any AlertsProvider)? = WeatherKitAlerts(),
         defaults: UserDefaults = .standard,
         cacheURL: URL? = SpotStore.defaultCacheURL,
         clock: @escaping @Sendable () -> Date = { .now }
     ) {
         self.provider = provider
+        self.alertsProvider = alertsProvider
         self.defaults = defaults
         self.cacheURL = cacheURL
         self.clock = clock
@@ -66,6 +75,8 @@ public final class SpotStore {
     }
 
     public var selectedReport: ConditionsReport? { reports[selectedID] }
+
+    public var selectedAlerts: AlertStatus { alerts[selectedID] ?? .notChecked }
 
     // MARK: Spots
 
@@ -93,6 +104,7 @@ public final class SpotStore {
         spots.removeAll { $0.id == spot.id }
         reports[spot.id] = nil
         errors[spot.id] = nil
+        alerts[spot.id] = nil
         if selectedID == spot.id { selectedID = spots[0].id }
         saveSpots()
         saveCache()
@@ -114,6 +126,7 @@ public final class SpotStore {
         spots = Array(Spot.featured.prefix(4))
         selectedID = spots[0].id
         reports = reports.filter { id, _ in spots.contains { $0.id == id } }
+        alerts = alerts.filter { id, _ in spots.contains { $0.id == id } }
         errors = [:]
         saveSpots()
         saveCache()
@@ -121,9 +134,15 @@ public final class SpotStore {
 
     // MARK: Reports
 
-    /// Fetches a new report unless the cached one is still fresh.
+    /// Fetches a new report and alerts, unless the ones held are still fresh.
     public func refresh(_ spot: Spot? = nil, force: Bool = false) async {
         let spot = spot ?? selectedSpot
+        async let alertsChecked: Void = refreshAlerts(spot, force: force)
+        await refreshReport(spot, force: force)
+        await alertsChecked
+    }
+
+    private func refreshReport(_ spot: Spot, force: Bool) async {
         if !force, let cached = reports[spot.id], !cached.isStale(at: clock()) { return }
         guard !loading.contains(spot.id) else { return }
         loading.insert(spot.id)
@@ -143,10 +162,36 @@ public final class SpotStore {
         }
     }
 
+    /// Checks official alerts for a spot. A failed check keeps alerts already known to be in
+    /// effect, rather than dropping them; otherwise it says alerts are unavailable.
+    private func refreshAlerts(_ spot: Spot, force: Bool) async {
+        guard let alertsProvider else { return }
+        defer {
+            if !loadedAttribution {
+                loadedAttribution = true
+                Task { alertsAttribution = await alertsProvider.attribution() }
+            }
+        }
+        let current = alerts[spot.id] ?? .notChecked
+        if !force, !current.isStale(at: clock()) { return }
+        guard !checkingAlerts.contains(spot.id) else { return }
+        checkingAlerts.insert(spot.id)
+        defer { checkingAlerts.remove(spot.id) }
+        do {
+            alerts[spot.id] = try await alertsProvider.alerts(for: spot)
+        } catch is CancellationError {
+            // The screen went away.
+        } catch {
+            if current.alerts.isEmpty { alerts[spot.id] = .unavailable }
+            Self.logger.error("Alert check failed for a spot: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
     /// Deletes cached reports. They come back the next time a spot is opened.
     public func clearCache() {
         reports = [:]
         errors = [:]
+        alerts = [:]
         if let cacheURL { try? FileManager.default.removeItem(at: cacheURL) }
     }
 

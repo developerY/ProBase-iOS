@@ -5,8 +5,9 @@ import SeaCatzUI
 
 /// What SeaCatz can't tell you, what to check yourself, and a checklist for your sport.
 ///
-/// SeaCatz has no official warning feed, so it never shows "all clear". It says plainly that
-/// warnings aren't included and points to local authorities.
+/// Official alerts come from Apple Weather where it has them. SeaCatz never shows "all clear":
+/// when no alert is reported it says that alerts don't cover every hazard, and points to local
+/// authorities.
 public struct SafetyScreen: View {
     @Environment(SpotStore.self) private var store
     @AppStorage(SeaCatzSettingsKeys.sport) private var sport = Sport.wingFoiling
@@ -16,16 +17,7 @@ public struct SafetyScreen: View {
 
     public var body: some View {
         List {
-            Section {
-                VStack(alignment: .leading, spacing: 10) {
-                    Label("No Official Warnings Feed", systemImage: "exclamationmark.shield.fill")
-                        .font(.headline)
-                        .foregroundStyle(SeaCatzPalette.mixed)
-                    Text("SeaCatz doesn't receive official marine, weather or beach warnings. No warning here doesn't mean there isn't one. Check your local coast guard, weather service or lifeguards before you go out.")
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.vertical, 4)
-            }
+            alertsSection
 
             if let report = store.selectedReport {
                 Section("Right Now at \(report.spot.name)") {
@@ -94,8 +86,52 @@ public struct SafetyScreen: View {
             }
         }
         .navigationTitle("Safety")
+        .task(id: store.selectedID) { await store.refresh() }
+        .refreshable { await store.refresh(force: true) }
         .readableListWidth()
         .onChange(of: sport) { checked = [] }
+    }
+
+    @ViewBuilder
+    private var alertsSection: some View {
+        let status = store.selectedAlerts
+        let text = AlertStatusText(status)
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                Label(text.title, systemImage: text.symbol)
+                    .font(.headline)
+                    .foregroundStyle(text.color)
+                Text(text.message)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 4)
+            ForEach(status.alerts) { alert in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(alert.summary)
+                        .font(.body.weight(.semibold))
+                    Text(alert.severity.name)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(SeaCatzPalette.color(for: alert.severity))
+                    if let region = alert.region, !region.isEmpty {
+                        Text(region)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    Link(destination: alert.detailsURL) {
+                        Label("Read the alert from \(alert.source)", systemImage: "arrow.up.right.square")
+                            .font(.subheadline)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        } header: {
+            Text("Official Alerts at \(store.selectedSpot.name)")
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Government weather alerts, where Apple Weather has them. They don't cover every hazard: check your local coast guard, weather service or lifeguards before you go out.")
+                AlertsAttributionView()
+            }
+        }
     }
 
     private func waterAdvice(_ celsius: Double) -> String {

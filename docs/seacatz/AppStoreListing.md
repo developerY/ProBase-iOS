@@ -8,11 +8,17 @@ Copy these into App Store Connect. The character counts were checked against App
 | Subtitle | 30 | 28 |
 | Promotional text | 170 | 150 |
 | Keywords | 100 bytes | 100 |
-| Description | 4,000 | 1,901 |
+| Description | 4,000 | 2,002 |
 
 The marketing, support and privacy pages are hosted on GitHub for now. When they move, update all three URLs in App Store Connect and the Privacy Policy and Support links in SeaCatz's Settings.
 
 There's no App Store Connect record yet. Create one with bundle ID `com.zoewave.probase.seacatz`. If "SeaCatz" alone is taken, the name below keeps it as the first word; the Home Screen name stays **SeaCatz**.
+
+## Before you submit: enable WeatherKit
+
+Official alerts need WeatherKit turned on for the app ID. In the developer portal, open Identifiers › `com.zoewave.probase.seacatz` and enable **WeatherKit** under both Capabilities and App Services, then save. Until then, alert checks fail with "WeatherKit could not generate an authentication token" and SeaCatz shows "Official Alerts Unavailable". The build already has the `com.apple.developer.weatherkit` entitlement.
+
+WeatherKit's included monthly calls come with the Apple Developer Program membership. Check the current allowance in the portal's WeatherKit section.
 
 ## Before you submit: Open-Meteo terms
 
@@ -77,18 +83,19 @@ YOUR SPOTS
 • Search for a beach, tap the map, or use your location
 
 HONEST ABOUT SAFETY
-• SeaCatz doesn't receive official warnings, and says so, rather than ever showing "all clear"
+• Official weather alerts from Apple Weather, and an alert in effect lowers the match
+• Never "all clear": alerts don't cover every hazard, and SeaCatz says so
 • A safety checklist for your sport, and what to do in an emergency
 
 PRIVATE BY DESIGN
 • No account, no ads, no analytics and no tracking
 • Your spots stay on your device
-• Only a spot's coordinates are sent, to the Open-Meteo forecast service
+• Only a spot's coordinates are sent, to Open-Meteo and Apple WeatherKit
 • Location is optional, used only when you tap the location button
 
 SeaCatz is a planning aid, not a safety service. Forecasts can be wrong. Always check official warnings and local conditions, and know your limits.
 
-Weather and marine data by Open-Meteo.com, CC BY 4.0.
+Weather and marine data by Open-Meteo.com, CC BY 4.0. Official alerts from Apple Weather.
 
 Questions? Email Developer@ZoeWave.com.
 ```
@@ -112,7 +119,7 @@ Answer **"No, we do not collect data from this app."** The result is **Data Not 
 
 Why this is accurate:
 * SeaCatz has no servers, analytics, ads or third-party SDKs. Spots and settings stay on the device.
-* The only network requests go to Open-Meteo (a spot's coordinates, to return a forecast) and to Apple Maps (search, place names and map tiles). Apple counts data as "collected" only when it's kept longer than needed to serve the request in real time. SeaCatz sends no identifiers, and ZoeWave receives nothing.
+* The only network requests go to Open-Meteo (a spot's coordinates, to return a forecast), to Apple WeatherKit (a spot's coordinates, to return official alerts) and to Apple Maps (search, place names and map tiles). Apple counts data as "collected" only when it's kept longer than needed to serve the request in real time. SeaCatz sends no identifiers, and ZoeWave receives nothing.
 * Location is used on the device, only when the person taps the location button. It's never sent to ZoeWave.
 
 If Open-Meteo is replaced by a service that logs requests for other uses, revisit this answer (Location › Coarse Location, not linked to the user).
@@ -130,15 +137,15 @@ Answer **None** to every content question, and **No** to unrestricted web access
 ## App Review notes
 
 ```
-SeaCatz has no account or sign-in. It needs an internet connection for forecasts, which come from the Open-Meteo API (open-meteo.com).
+SeaCatz has no account or sign-in. It needs an internet connection for forecasts, which come from the Open-Meteo API (open-meteo.com). Official weather alerts come from WeatherKit.
 
-On first launch, a notice explains that SeaCatz is a planning aid, not a safety service, and doesn't receive official warnings. Tap I Understand.
+On first launch, a notice explains that SeaCatz is a planning aid, not a safety service. Tap I Understand.
 
 To try it: Conditions shows the match for the selected sport at Tarifa. Tap another sport chip to change it, and tap the match card to see the reasons. Forecast shows the 24-hour, 3-day and 7-day outlook. Spots lets you search for a place (for example "Biarritz"), tap the map, or tap the location button to add a spot.
 
 Location is optional and "While Using the App" only. It's requested only when the location button on the Spots map is tapped, to add a spot there.
 
-SeaCatz never shows "all clear" or "safe". Every screen with a match says that official warnings aren't included.
+SeaCatz never shows "all clear" or "safe". The Conditions and Safety screens show official alerts from WeatherKit where available, with the Apple Weather mark and a link to each alert; when none are reported, they say alerts don't cover every hazard.
 ```
 
 ## Screenshots
@@ -152,10 +159,10 @@ Taken on iOS 27.3 simulators with sample data. The status bar shows the real tim
 
 Order:
 
-1. `01-conditions.png`: the wing foiling match at Tarifa, the warnings notice and condition cards
+1. `01-conditions.png`: the wing foiling match at Tarifa, the official alerts card and condition cards
 2. `02-forecast.png`: the match strip and wind, wave and tide charts
 3. `03-spots.png`: the map with the Liquid Glass spot card
-4. `04-safety.png`: the warnings notice and the checklist
+4. `04-safety.png`: official alerts and the checklist
 5. `05-conditions-dark.png` (iPhone) and `05-forecast-dark.png` (iPad): dark mode
 
 ### Retaking screenshots
@@ -166,5 +173,6 @@ Run a Debug build with these environment variables (in the scheme, or with `SIMC
 |---|---|
 | `SeaCatzSampleData` | `1`: built-in sample conditions for every spot, the starting spots, and no first-launch notice. Saved spots aren't touched and no network requests are made for forecasts |
 | `SeaCatzTab` | `conditions`, `forecast`, `spots`, `safety` or `settings` |
+| `SeaCatzSampleAlert` | `1`: adds a sample Small Craft Advisory to every spot (with `SeaCatzSampleData`) |
 
 None of this works in Release builds. The sample wind builds through the afternoon, so take screenshots in the afternoon for a good match at Tarifa.

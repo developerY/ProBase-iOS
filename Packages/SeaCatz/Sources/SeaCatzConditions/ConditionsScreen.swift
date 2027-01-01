@@ -36,7 +36,8 @@ public struct ConditionsScreen: View {
 
     private func content(_ report: ConditionsReport) -> some View {
         let now = Date.now
-        let assessment = Assessor().assess(report, sport: sport, now: now, units: units.preferences)
+        let assessment = Assessor().assess(report, sport: sport, now: now, units: units.preferences,
+                                           alerts: store.selectedAlerts.alerts)
         let clock = SpotClock(report.timeZone)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -49,7 +50,7 @@ public struct ConditionsScreen: View {
                     MatchCard(assessment: assessment, clock: clock)
                 }
                 .buttonStyle(.plain)
-                SafetyNotice(action: showSafety)
+                AlertNotice(status: store.selectedAlerts, action: showSafety)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: sizeClass == .regular ? 200 : 160), spacing: 12)], spacing: 12) {
                     ForEach(ConditionTile.tiles(for: report, now: now, units: units.preferences, clock: clock)) { tile in
                         Button { detail = tile } label: { ConditionTileView(tile: tile) }
@@ -157,23 +158,42 @@ private struct StatusBanner: View {
     }
 }
 
-/// SeaCatz has no official warning feed, so it says so every time, rather than implying all is well.
-private struct SafetyNotice: View {
+/// Official alerts for the spot, or plainly why there are none to show. Never an "all clear".
+private struct AlertNotice: View {
+    let status: AlertStatus
     let action: () -> Void
 
     var body: some View {
+        let text = AlertStatusText(status)
         Button(action: action) {
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "exclamationmark.shield.fill")
+                Image(systemName: text.symbol)
                     .font(.title3)
-                    .foregroundStyle(SeaCatzPalette.mixed)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("No Official Warnings Feed")
+                    .foregroundStyle(text.color)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(text.title)
                         .font(.subheadline.weight(.semibold))
-                    Text("SeaCatz doesn't receive official marine warnings. A good match isn't a safety check. Check local warnings before you go.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if status.alerts.isEmpty {
+                        Text(text.message)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        ForEach(status.alerts.prefix(3)) { alert in
+                            Text("\(alert.summary), from \(alert.source)")
+                                .font(.footnote)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if status.alerts.count > 3 {
+                            Text("and ^[\(status.alerts.count - 3) more](inflect: true)")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        Text("Tap to read the full alerts.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
@@ -182,8 +202,14 @@ private struct SafetyNotice: View {
             }
             .padding()
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+            .overlay {
+                if !status.alerts.isEmpty {
+                    RoundedRectangle(cornerRadius: 16).strokeBorder(text.color, lineWidth: 2)
+                }
+            }
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
         .accessibilityHint("Opens Safety")
     }
 }
@@ -204,6 +230,7 @@ private struct ReportFooter: View {
                     .foregroundStyle(.secondary)
             }
             DataAttribution()
+            AlertsAttributionView()
         }
         .padding(.top, 4)
     }

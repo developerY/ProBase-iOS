@@ -31,7 +31,11 @@ public struct SeaCatzRootView: View {
         if environment["SeaCatzSampleData"] == "1" || ProcessInfo.processInfo.arguments.contains("-SeaCatzSampleData") {
             let defaults = UserDefaults(suiteName: "seacatz.samples") ?? .standard
             defaults.removePersistentDomain(forName: "seacatz.samples")
-            store = SpotStore(provider: SampleConditionsProvider(), defaults: defaults, cacheURL: nil)
+            // `SeaCatzSampleAlert=1` adds a sample alert, to see how alerts look.
+            let alert = environment["SeaCatzSampleAlert"] == "1" ? SampleAlertsProvider.smallCraftAdvisory : nil
+            store = SpotStore(provider: SampleConditionsProvider(),
+                              alertsProvider: SampleAlertsProvider(alert: alert, loadsAttribution: true),
+                              defaults: defaults, cacheURL: nil)
             skipsNotice = true
         }
         section = environment["SeaCatzTab"].flatMap(Section.init(rawValue:)) ?? .conditions
@@ -95,7 +99,7 @@ private struct WelcomeNotice: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Guidance, Not a Safety Check")
                         .font(.headline)
-                    Text("SeaCatz doesn't receive official warnings, and forecasts can be wrong. A good match doesn't mean it's safe. Always check local warnings and conditions, and know your limits.")
+                    Text("SeaCatz shows official alerts where Apple Weather has them, but they don't cover every hazard, and forecasts can be wrong. A good match doesn't mean it's safe. Always check local warnings and conditions, and know your limits.")
                         .foregroundStyle(.secondary)
                 }
             }

@@ -22,11 +22,13 @@ Tap the match card to see **Why**: what helps, what holds it back, how each syst
 
 ### Does a Good Match mean it's safe?
 
-**No.** A match is guidance for planning, not a safety check. SeaCatz doesn't receive official marine, weather or beach warnings, so it never says "all clear". Always check official warnings, look at the water, and know your limits.
+**No.** A match is guidance for planning, not a safety check. SeaCatz shows government weather alerts where Apple Weather has them, and an alert in effect lowers the match. But alerts don't cover every hazard, such as rips or beach closures, and aren't available everywhere, so SeaCatz never says "all clear". Always check local warnings, look at the water, and know your limits.
 
 ### Where does the data come from?
 
 Forecasts come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), which combines national weather models and a global ocean model. Tap any reading to see what it means and when it was updated. The forecast point can be a few kilometers from your spot; the Conditions screen shows how far.
+
+Official alerts come from Apple Weather. Tap the alert card on Conditions, or open Safety, to read each alert from the agency that issued it.
 
 Tide and current come from a global ocean model. They're coarse near complex coastlines, don't include local currents such as rips, and can differ from your local tide table. Use an official tide table for navigation.
 
@@ -64,7 +66,7 @@ Swipe left on a spot in **Saved Spots** to delete it. **Settings › Reset Spots
 
 ## Privacy
 
-SeaCatz has no account, no ads and no analytics. It sends only a spot's coordinates to Open-Meteo. Read the full [Privacy Policy](PrivacyPolicy.md).
+SeaCatz has no account, no ads and no analytics. It sends only a spot's coordinates, to Open-Meteo for forecasts and to Apple WeatherKit for official alerts. Read the full [Privacy Policy](PrivacyPolicy.md).
 
 ## Contact
 

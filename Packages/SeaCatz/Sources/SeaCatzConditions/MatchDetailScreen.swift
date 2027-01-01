@@ -65,7 +65,7 @@ struct MatchDetailScreen: View {
             } header: {
                 Text("By System")
             } footer: {
-                Text("Tide, weather and water describe conditions. Only thunderstorms among them change the match.")
+                Text("Tide, weather and water describe conditions. Only thunderstorms among them change the match. An official alert in effect also lowers it.")
             }
 
             if let rules = Assessor().ruleBook.rules(for: assessment.sport) {
@@ -92,7 +92,7 @@ struct MatchDetailScreen: View {
 
             Section {
                 Label {
-                    Text("This is guidance, not a safety clearance. SeaCatz doesn't receive official warnings. Check local warnings, look at the water, and never go out alone in conditions beyond your skill.")
+                    Text("This is guidance, not a safety clearance. Official alerts don't cover every hazard. Check local warnings, look at the water, and never go out alone in conditions beyond your skill.")
                 } icon: {
                     Image(systemName: "exclamationmark.shield.fill")
                         .foregroundStyle(SeaCatzPalette.mixed)
