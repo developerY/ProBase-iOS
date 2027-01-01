@@ -10,6 +10,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 | Journal | `com.zoewave.probase.journal` | Private journal: entries with mood and photos, a month timeline, a daily writing prompt, On This Day, photo grid, search, and a Face ID lock that also hides entries in the app switcher |
 | KoColor | `com.zoewave.probase.kocolor` | Beauty and wardrobe: expiry from the open-jar date with a Use First list, cost per use, colors read from photos, and matching what you own to any color |
 | PhotoDo | `com.zoewave.probase.photodo` | Photo-first projects: checklists, photos from the camera or library, budgets with expenses, categories and templates |
+| SeaCatz | `com.zoewave.probase.seacatz` | Ocean conditions for water sports: a deterministic match for wing foiling, kiting, windsurfing, surfing, paddleboarding and sailing with every reason shown, wind/wave/tide/current cards, 24-hour to 7-day forecasts with charts, a spot map with search, and an honest safety screen (no official warnings feed, never "all clear") |
 | SeaWeed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
 
 Requirements: Xcode 27, iOS 26 or later.
@@ -24,6 +25,7 @@ GoSwift/              GoSwift app target: @main entry point, assets and HealthKi
 Journal/              Journal app target: @main entry point and assets
 KoColor/              KoColor app target: @main entry point and assets
 PhotoDo/              PhotoDo app target: @main entry point and assets
+SeaCatz/              SeaCatz app target: @main entry point and assets
 Seaweed/              Seaweed app target: @main entry point and assets
 Packages/
 ├── Core/             CoreUtil (formatting, units), CoreUI (shared SwiftUI components)
@@ -33,20 +35,21 @@ Packages/
 ├── Journal/          JournalModel → JournalData → Entries / Settings → JournalMobile
 ├── KoColor/          KoColorModel → KoColorData, KoColorUI → Vanity / Match / Settings → KoColorMobile
 ├── PhotoDo/          PhotoDoModel → PhotoDoData, PhotoDoUI → Projects / Settings → PhotoDoMobile
+├── SeaCatz/          SeaCatzModel → SeaCatzData, SeaCatzUI → Conditions / Forecast / Spots / Safety / Settings → SeaCatzMobile
 └── Seaweed/          SeaweedModel → SeaweedData, SeaweedUI, SeaweedScan → Home / Spending / Bills / Settings → SeaweedMobile
 ```
 
 ### Rules
 
-- **App targets stay thin.** They hold only the `@main` app, assets and entitlements, and import one root module (`AshBikeMobile`, `GotMindMobile`, `GoSwiftMobile`, `JournalMobile`, `KoColorMobile`, `PhotoDoMobile`, `SeaweedMobile`).
+- **App targets stay thin.** They hold only the `@main` app, assets and entitlements, and import one root module (`AshBikeMobile`, `GotMindMobile`, `GoSwiftMobile`, `JournalMobile`, `KoColorMobile`, `PhotoDoMobile`, `SeaCatzMobile`, `SeaweedMobile`).
 - **Dependencies point downward:** Model → Data → Feature → root module. Feature modules never import each other; the root module composes them.
 - **Model modules have no framework dependencies** beyond Foundation, so they stay fast to test.
 - **UI modules default to `@MainActor` isolation** (`.defaultIsolation(MainActor.self)`).
-- **Features depend on repositories (`RideRepository`, `ScoreRepository`, `FuelStore`, `JournalStore`, `VanityStore`, `PhotoDoStore`, `BudgetStore`), not on SwiftData directly.** Repositories are injected with `.environment`.
+- **Features depend on repositories (`RideRepository`, `ScoreRepository`, `FuelStore`, `JournalStore`, `VanityStore`, `PhotoDoStore`, `BudgetStore`, `SpotStore`), not on SwiftData or the network directly.** Repositories are injected with `.environment`.
 
 ## Building and testing
 
-Open `ProBase.xcodeproj`, choose the **AshBike**, **GotMind**, **GoSwift**, **Journal**, **KoColor**, **PhotoDo** or **Seaweed** scheme, and run.
+Open `ProBase.xcodeproj`, choose the **AshBike**, **GotMind**, **GoSwift**, **Journal**, **KoColor**, **PhotoDo**, **SeaCatz** or **Seaweed** scheme, and run.
 
 From the command line:
 
@@ -60,18 +63,18 @@ cd Packages/AshBike && xcodebuild test -scheme AshBike-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-Package test schemes are `AshBike-Package`, `Core-Package`, `GotMind`, `GoSwift`, `Journal`, `KoColor`, `PhotoDo` and `Seaweed`. A package with more than one library product gets a `-Package` scheme.
+Package test schemes are `AshBike-Package`, `Core-Package`, `GotMind`, `GoSwift`, `Journal`, `KoColor`, `PhotoDo`, `SeaCatz` and `Seaweed`. A package with more than one library product gets a `-Package` scheme.
 
 ## Adding a feature module
 
 1. Add a `.target` to the app's `Packages/<App>/Package.swift`, depending only on Model, Data and Core.
-2. Add it to the root module's dependencies (`AshBikeMobile` / `GotMindMobile` / `GoSwiftMobile` / `JournalMobile` / `KoColorMobile` / `PhotoDoMobile` / `SeaweedMobile`) and wire it into navigation there.
+2. Add it to the root module's dependencies (`AshBikeMobile` / `GotMindMobile` / `GoSwiftMobile` / `JournalMobile` / `KoColorMobile` / `PhotoDoMobile` / `SeaCatzMobile` / `SeaweedMobile`) and wire it into navigation there.
 3. Add a `.testTarget` for any logic.
 
 No project-file changes are needed: app targets link only the root module.
 
 ## License
 
-ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. The only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept. GotMind keeps game scores and Zen history on your device, and its sounds and spoken guidance are generated on the iPhone. PhotoDo keeps projects and photos only on your device; photos you take or pick are resized on the iPhone and never uploaded. KoColor keeps your collection and photos only on your device and reads colors from photos on the iPhone. Journal keeps entries and photos only on your device and can lock them with Face ID. GoSwift keeps your drink log only on your device; saving to Apple Health is off unless you turn it on, it only writes water and caffeine, and it never reads your health data.
+ProBase iOS is **source available, not open source**. The code is public so anyone can see exactly what the apps do. For example, you can check how AshBike handles your location and Apple Health data. The apps have no servers and no analytics, and your rides stay on your device and in Apple Health. AshBike's only outside service is Apple Maps, which loads map tiles from Apple. Seaweed never connects to banks or the internet: it only knows the amounts you type in or scan, and they stay on your device. Receipts are read on the iPhone with Vision and the on-device Apple Intelligence model, never sent to a server, and the photos aren't kept. GotMind keeps game scores and Zen history on your device, and its sounds and spoken guidance are generated on the iPhone. PhotoDo keeps projects and photos only on your device; photos you take or pick are resized on the iPhone and never uploaded. KoColor keeps your collection and photos only on your device and reads colors from photos on the iPhone. Journal keeps entries and photos only on your device and can lock them with Face ID. GoSwift keeps your drink log only on your device; saving to Apple Health is off unless you turn it on, it only writes water and caffeine, and it never reads your health data. SeaCatz is the only app that fetches data from the internet: it sends a spot's coordinates, and nothing else, to the Open-Meteo forecast service, and uses Apple Maps for the map and place search. Its spots and settings stay on your device, and it uses your location only when you tap the location button.
 
 Personal and educational use is permitted. Commercial use and redistribution require prior written consent. See [LICENSE.md](LICENSE.md) for the full terms.
