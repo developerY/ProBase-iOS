@@ -8,7 +8,7 @@ Native iOS apps built with Swift, SwiftUI, SwiftData and Swift concurrency. Each
 | GotMind | `com.zoewave.probase.gotmind` | Brain games: MemBlox (match falling emoji tiles from memory, with combos, stages, power-ups and ranks) and MindWave (repeat tone sequences and real melodies on a 4×4 grid, with the notes shown on a treble staff), a Hall of Fame; Zen (paced breathing, guided meditations with optional spoken guidance, mixable soundscapes generated on the device with a sleep timer, a Quiet Time meditation timer, mindfulness exercises and a pressure-free progress view); settings; and Learn to come |
 | GoSwift | `com.zoewave.probase.goswift` | Caffeine and water: one-tap logging, caffeine on board from a half-life estimate, a sleep-ready time, a daily limit, a water goal, a 7-day history, and optional saving to Apple Health |
 | Journal | `com.zoewave.probase.journal` | Private journal: entries with mood and photos, a month timeline, a daily writing prompt, On This Day, photo grid, search, and a Face ID lock that also hides entries in the app switcher |
-| KoColor | `com.zoewave.probase.kocolor` | Beauty and wardrobe: expiry from the open-jar date with a Use First list, cost per use, colors read from photos, and matching what you own to any color |
+| KoColor | `com.zoewave.probase.kocolor` | Beauty and wardrobe: expiry from the open-jar date with a Use First list, cost per use, labels read from photos with on-device Apple Intelligence, the signed KoColor catalog to browse and add from, and matching what you own to any color |
 | PhotoDo | `com.zoewave.probase.photodo` | Photo-first projects: checklists, photos from the camera or library, budgets with expenses, categories and templates |
 | SeaCatz | `com.zoewave.probase.seacatz` | Ocean conditions for water sports: a deterministic match for wing foiling, kiting, windsurfing, surfing, paddleboarding and sailing with every reason shown, wind/wave/tide/current cards, 24-hour to 7-day forecasts with charts, a spot map with search, and official weather alerts from Apple WeatherKit, and an honest safety screen (never "all clear") |
 | SeaWeed | `com.zoewave.probase.seaweed` | Honest budgeting: bills come off income first, so Home shows the money you can really spend, with spending pace, chart, needs and wants, receipt scanning with on-device Apple Intelligence, bills and settings |
@@ -23,7 +23,7 @@ AshBike/              AshBike app target: @main entry point and assets
 GotMind/              GotMind app target: @main entry point and assets
 GoSwift/              GoSwift app target: @main entry point, assets and HealthKit entitlement
 Journal/              Journal app target: @main entry point and assets
-KoColor/              KoColor app target: @main entry point and assets
+KoColor/              KoColor app target: @main entry point, assets and privacy manifest
 PhotoDo/              PhotoDo app target: @main entry point and assets
 SeaCatz/              SeaCatz app target: @main entry point and assets
 Seaweed/              Seaweed app target: @main entry point and assets
@@ -33,7 +33,7 @@ Packages/
 ├── GotMind/          GotMindModel → GotMindData → Games / Learn / Calm / Settings → GotMindMobile
 ├── GoSwift/          GoSwiftModel → GoSwiftData, GoSwiftUI → Today / History / Settings → GoSwiftMobile
 ├── Journal/          JournalModel → JournalData → Entries / Settings → JournalMobile
-├── KoColor/          KoColorModel → KoColorData, KoColorUI → Vanity / Match / Settings → KoColorMobile
+├── KoColor/          KoColorModel → KoColorData, KoColorUI → Vanity / Discover / Match / Settings → KoColorMobile
 ├── PhotoDo/          PhotoDoModel → PhotoDoData, PhotoDoUI → Projects / Settings → PhotoDoMobile
 ├── SeaCatz/          SeaCatzModel → SeaCatzData, SeaCatzUI → Conditions / Forecast / Spots / Safety / Settings → SeaCatzMobile
 └── Seaweed/          SeaweedModel → SeaweedData, SeaweedUI, SeaweedScan → Home / Spending / Bills / Settings → SeaweedMobile

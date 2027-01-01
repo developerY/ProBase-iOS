@@ -6,9 +6,9 @@ Copy these into App Store Connect. The character counts were checked against App
 |---|---|---|
 | Name | 30 | 7 |
 | Subtitle | 30 | 30 |
-| Promotional text | 170 | 163 |
+| Promotional text | 170 | 155 |
 | Keywords | 100 bytes | 98 |
-| Description | 4,000 | 2,239 |
+| Description | 4,000 | 1,883 |
 
 The marketing, support and privacy pages are hosted on GitHub for now. When they move, update all three URLs in App Store Connect and the Privacy Policy and Support links in KoColor's Settings.
 
@@ -78,7 +78,7 @@ DISCOVER THE KOCOLOR CATALOG
 
 WHAT GOES WITH IT?
 • Photograph an outfit or pick a color
-• See what you own that matches, grouped by color harmony: neutrals, similar shades, complements and more
+• See what you own that goes with it: the same shade, neighbors on the color wheel, contrasts and neutrals
 • Works across makeup and clothes
 
 GET YOUR MONEY'S WORTH
@@ -120,7 +120,7 @@ Why this is accurate:
 * Photos are read on the device by Vision and the on-device Apple Intelligence model. They're never uploaded.
 * The only network requests download the public KoColor catalog (a signed manifest, pack files and product photos) from cdn.kocolor.com, or kocolor-cdn.pages.dev if that fails. The requests carry no identifier, account, search terms or anything about the collection. Apple counts data as "collected" only when it's kept longer than needed to serve the request.
 
-If the catalog servers keep IP addresses in logs or run analytics (see *Before you submit*), answer **Yes** instead and declare **Identifiers › Device ID: No; Usage Data › Product Interaction: No; Other Data › Other Data Types** is not needed either. Declare only what is kept: for IP-based logs, **Location › Coarse Location**, not linked to the user, not used for tracking, purpose **App Functionality**.
+If the catalog servers keep IP addresses in logs or run analytics (see *Before you submit*), answer **Yes** instead and declare only what's kept. For IP address logs that's **Location › Coarse Location**: not linked to the user's identity, not used for tracking, purpose **App Functionality** (add **Analytics** if the logs feed reports). Update section 2 of the Privacy Policy to match.
 
 `KoColor/PrivacyInfo.xcprivacy` declares no tracking, no tracking domains and no collected data. KoColor uses no required-reason APIs (it stores everything with SwiftData and doesn't use UserDefaults, file timestamps or disk space APIs).
 
