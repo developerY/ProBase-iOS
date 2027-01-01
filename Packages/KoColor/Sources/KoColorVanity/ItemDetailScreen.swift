@@ -107,6 +107,8 @@ struct ItemDetailScreen: View {
                         withAnimation { store.use(item) }
                     } label: {
                         Label("Used Today", systemImage: "hand.tap.fill")
+                            // Keep the symbol white on the fuchsia button in light mode too.
+                            .foregroundStyle(.white)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(KoColorPalette.button)
