@@ -1,22 +1,69 @@
 {
-  "fill": {
-    "linear-gradient": [
-      "display-p3:0.10588,0.36863,0.41961,1.00000",
-      "display-p3:0.02745,0.11765,0.15294,1.00000"
-    ]
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.10588,0.36863,0.41961,1.00000",
+          "display-p3:0.02745,0.11765,0.15294,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.05490,0.22745,0.26667,1.00000",
+          "display-p3:0.01176,0.06275,0.05882,1.00000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
         {
           "glass": true,
-          "image-name": "subject.png",
-          "name": "subject"
+          "image-name": "waves.png",
+          "name": "waves"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.6
+        "opacity": 0.55
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "cat.png",
+          "name": "cat"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.9
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "tail.png",
+          "name": "tail"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.75
       },
       "translucency": {
         "enabled": false,
