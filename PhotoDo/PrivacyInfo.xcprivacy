@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- AshBike has no account, no servers and no tracking. Rides stay on the device and in Apple Health. -->
+	<!-- PhotoDo has no account, no servers and no tracking. Projects and photos stay on the device, and Smart Advice runs on the device. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
@@ -12,7 +12,7 @@
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
-			<!-- Units and rider profile (weight, height) are stored in the app's own UserDefaults. -->
+			<!-- Settings, such as moving finished tasks to the bottom, are stored in the app's own UserDefaults. -->
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
