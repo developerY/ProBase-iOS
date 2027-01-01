@@ -55,10 +55,21 @@ public struct Swatch: View {
 
 extension Color {
     /// Readable on white in light mode and on black in dark mode.
-    static let freshGreen = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? .systemGreen : UIColor(red: 0.08, green: 0.50, blue: 0.24, alpha: 1) })   // #15803D
-    static let soonOrange = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? .systemOrange : UIColor(red: 0.71, green: 0.33, blue: 0.04, alpha: 1) })  // #B45309
+    static let freshGreen = Color(uiColor: dynamicColor(
+        light: UIColor(red: 0.08, green: 0.50, blue: 0.24, alpha: 1),   // #15803D
+        dark: .systemGreen))
+    static let soonOrange = Color(uiColor: dynamicColor(
+        light: UIColor(red: 0.71, green: 0.33, blue: 0.04, alpha: 1),   // #B45309
+        dark: .systemOrange))
+}
+
+/// A color that switches between light and dark values.
+///
+/// The UI modules default to the main actor, but UIKit can ask for the color from SwiftUI's
+/// render thread. Building the provider in a `nonisolated` function keeps it free of main-actor
+/// checks, which would otherwise crash the app.
+private nonisolated func dynamicColor(light: UIColor, dark: UIColor) -> UIColor {
+    UIColor { traits in traits.userInterfaceStyle == .dark ? dark : light }
 }
 
 /// "Expires in 12 days", "Expired 3 months ago", with a matching color.
@@ -182,7 +193,7 @@ public struct ItemImage: View {
                 Rectangle().fill(item.color?.color.gradient ?? Color.gray.opacity(0.2).gradient)
                 Image(systemName: item.group.systemImage)
                     .font(.title2)
-                    .foregroundStyle((item.color?.prefersDarkText ?? true) ? Color.black.opacity(0.55) : Color.white.opacity(0.85))
+                    .foregroundStyle(placeholderSymbolStyle)
             }
         }
         .clipped()
@@ -195,6 +206,13 @@ public struct ItemImage: View {
             let pixels = pixels
             image = await Self.decode(data, pixels: pixels)
         }
+    }
+
+    /// Dark or light on the item's color; without a color, the system's secondary style,
+    /// so the symbol stays visible on the gray placeholder in dark mode too.
+    private var placeholderSymbolStyle: AnyShapeStyle {
+        guard let color = item.color else { return AnyShapeStyle(.secondary) }
+        return AnyShapeStyle(color.prefersDarkText ? Color.black.opacity(0.55) : Color.white.opacity(0.85))
     }
 
     @concurrent
