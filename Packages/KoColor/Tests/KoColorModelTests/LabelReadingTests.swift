@@ -76,10 +76,10 @@ import Testing
 
     @Test func clothingGetsNoShelfLife() {
         var item = VanityItem(name: "", group: .face, paoMonths: 12)
-        ProductDetails(name: "Linen Shirt", group: .tops, material: "100% Linen", paoMonths: 6).fill(&item, canChangeGroup: true)
+        ProductDetails(name: "Linen Shirt", group: .tops, size: "SIZE M", material: "100% Linen", paoMonths: 6).fill(&item, canChangeGroup: true)
         #expect(item.group == .tops)
         #expect(item.paoMonths == nil)
-        #expect(item.notes == "Material: 100% Linen")
+        #expect(item.notes == "Size: M\nMaterial: 100% Linen")
     }
 
     @Test func rulesWinForPrintedFacts() {

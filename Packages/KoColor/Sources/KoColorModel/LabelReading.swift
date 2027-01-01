@@ -43,11 +43,17 @@ public struct ProductDetails: Hashable, Sendable {
             item.group = group
             item.paoMonths = group.isWardrobe ? nil : group.typicalPAOMonths
         }
-        if let paoMonths, !item.group.isWardrobe { item.paoMonths = paoMonths }
+        // The editor fills in the usual shelf life, so that one may be replaced by the printed one.
+        if let paoMonths, !item.group.isWardrobe,
+           item.paoMonths == nil || item.paoMonths == item.group.typicalPAOMonths {
+            item.paoMonths = paoMonths
+        }
         if item.bestBefore == nil, let bestBefore, !item.group.isWardrobe { item.bestBefore = bestBefore }
 
         var lines: [String] = []
         if !shade.isEmpty { lines.append(String(localized: "Shade: \(shade)")) }
+        // "Size M" is shown as "Size: M".
+        let size = size.replacing(/^(?i)size[:\s]+/, with: "")
         if !size.isEmpty { lines.append(String(localized: "Size: \(size)")) }
         if !material.isEmpty { lines.append(String(localized: "Material: \(material)")) }
         let notes = item.notes
@@ -94,7 +100,7 @@ public enum LabelRules {
     /// The date after "EXP", "Expiry", "Best before" or "Use by": MM/YYYY, MM/YY, YYYY-MM or
     /// YYYY-MM-DD. A month alone means its last day.
     static func expiry(in text: String, calendar: Calendar = .current) -> Date? {
-        let label = #/(?i)\b(?:exp(?:iry|ires|\.)?|best\s+before(?:\s+end)?|use\s+by|bbe?)\b[\s:.\-]*(?<date>[0-9][0-9/.\-\s]{3,10}[0-9])/#
+        let label = #/(?i)\b(?:exp(?:iry|ires|\.)?|best\s+before(?:\s+end)?|use\s+by|bbe)\b[\s:.\-]*(?<date>[0-9][0-9/.\-\s]{3,10}[0-9])/#
         guard let match = text.firstMatch(of: label) else { return nil }
         let parts = match.output.date.split(whereSeparator: { "/.- ".contains($0) }).compactMap { Int($0) }
 
