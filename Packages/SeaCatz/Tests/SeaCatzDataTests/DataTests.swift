@@ -66,6 +66,11 @@ struct OpenMeteoTests {
     }
 }
 
+private struct FailingAlerts: AlertsProvider {
+    func alerts(for spot: Spot) async throws -> AlertStatus { throw ConditionsError.offline }
+    func attribution() async -> AlertsAttribution { .fallback }
+}
+
 private struct FailingProvider: ConditionsProvider {
     func report(for spot: Spot) async throws -> ConditionsReport { throw ConditionsError.offline }
 }
@@ -73,11 +78,11 @@ private struct FailingProvider: ConditionsProvider {
 @MainActor
 @Suite("Spot store")
 struct SpotStoreTests {
-    private func makeStore(_ provider: any ConditionsProvider = SampleConditionsProvider()) -> (SpotStore, UserDefaults, URL) {
+    private func makeStore(_ provider: any ConditionsProvider = SampleConditionsProvider(), alerts: (any AlertsProvider)? = nil) -> (SpotStore, UserDefaults, URL) {
         let name = "seacatz-tests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         let cache = FileManager.default.temporaryDirectory.appending(path: name).appending(path: "reports.json")
-        return (SpotStore(provider: provider, defaults: defaults, cacheURL: cache), defaults, cache)
+        return (SpotStore(provider: provider, alertsProvider: alerts, defaults: defaults, cacheURL: cache), defaults, cache)
     }
 
     @Test func startsWithFeaturedSpots() {
@@ -99,7 +104,7 @@ struct SpotStoreTests {
         let (store, defaults, cache) = makeStore()
         let spot = Spot(name: "Home Break", latitude: 1, longitude: 2)
         store.add(spot)
-        let reopened = SpotStore(provider: SampleConditionsProvider(), defaults: defaults, cacheURL: cache)
+        let reopened = SpotStore(provider: SampleConditionsProvider(), alertsProvider: nil, defaults: defaults, cacheURL: cache)
         #expect(reopened.spots.contains(spot))
         #expect(reopened.selectedID == spot.id)
     }
@@ -114,7 +119,7 @@ struct SpotStoreTests {
         let (store, defaults, cache) = makeStore()
         await store.refresh()
         #expect(store.selectedReport != nil)
-        let reopened = SpotStore(provider: FailingProvider(), defaults: defaults, cacheURL: cache)
+        let reopened = SpotStore(provider: FailingProvider(), alertsProvider: nil, defaults: defaults, cacheURL: cache)
         #expect(reopened.selectedReport != nil)
         reopened.clearCache()
         #expect(reopened.selectedReport == nil)
@@ -132,5 +137,19 @@ struct SpotStoreTests {
         store.rename(store.selectedSpot, to: "  My Spot ")
         await store.refresh(force: true)
         #expect(store.selectedReport?.spot.name == "My Spot")
+    }
+
+    @Test func refreshChecksAlerts() async {
+        let (store, _, _) = makeStore(alerts: SampleAlertsProvider(alert: SampleAlertsProvider.smallCraftAdvisory))
+        #expect(store.selectedAlerts == .notChecked)
+        await store.refresh()
+        #expect(store.selectedAlerts.alerts.map(\.summary) == ["Small Craft Advisory"])
+    }
+
+    @Test func failedAlertChecksSayUnavailable() async {
+        let (store, _, _) = makeStore(alerts: FailingAlerts())
+        await store.refresh()
+        #expect(store.selectedAlerts == .unavailable)
+        #expect(store.selectedReport != nil)
     }
 }

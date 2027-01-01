@@ -152,10 +152,37 @@ public struct Assessor: Sendable {
     }
 
     /// The full match for a spot right now, looking `hours` ahead for the outlook and best window.
+    ///
+    /// Official alerts in effect lower the match: any alert caps it at Mixed, and a severe or
+    /// extreme alert makes it Poor. No alert never raises a match.
     public func assess(
-        _ report: ConditionsReport, sport: Sport, now: Date, hours: Int = 24, units: UnitPreferences = UnitPreferences()
+        _ report: ConditionsReport, sport: Sport, now: Date, hours: Int = 24, units: UnitPreferences = UnitPreferences(),
+        alerts: [OfficialAlert] = []
     ) -> Assessment {
-        assessReport(report, sport: sport, now: now, upcoming: report.upcoming(hours: hours, from: now), units: units)
+        let base = assessReport(report, sport: sport, now: now, upcoming: report.upcoming(hours: hours, from: now), units: units)
+        return Self.applying(alerts, to: base)
+    }
+
+    /// Adds each alert as a reason, and lowers the match for alerts in effect.
+    static func applying(_ alerts: [OfficialAlert], to assessment: Assessment) -> Assessment {
+        guard !alerts.isEmpty else { return assessment }
+        var result = assessment
+        let reasons = alerts.map { alert in
+            "Official alert: \(alert.summary), from \(alert.source)."
+        }
+        result.reasonsAgainst.insert(contentsOf: reasons, at: 0)
+        guard assessment.match.isRated else { return result }
+        let sport = assessment.sport.phrase
+        if alerts.contains(where: { $0.severity.isSerious }) {
+            result.match = .poor
+            result.headline = "Poor match for \(sport)"
+            result.summary = "A serious official alert is in effect here. Read it before you decide anything."
+        } else if assessment.match == .good {
+            result.match = .mixed
+            result.headline = "Mixed conditions for \(sport)"
+            result.summary = "An official alert is in effect here. Read it before you go."
+        }
+        return result
     }
 
     private func assessReport(
