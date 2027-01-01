@@ -4,15 +4,15 @@ Copy these into App Store Connect. The character counts were checked against App
 
 | Field | Limit | Used |
 |---|---|---|
-| Name | 30 | 27 |
+| Name | 30 | 7 |
 | Subtitle | 30 | 28 |
 | Promotional text | 170 | 150 |
-| Keywords | 100 bytes | 100 |
+| Keywords | 100 bytes | 99 |
 | Description | 4,000 | 2,002 |
 
 The marketing, support and privacy pages are hosted on GitHub for now. When they move, update all three URLs in App Store Connect and the Privacy Policy and Support links in SeaCatz's Settings.
 
-There's no App Store Connect record yet. Create one with bundle ID `com.zoewave.probase.seacatz`. If "SeaCatz" alone is taken, the name below keeps it as the first word; the Home Screen name stays **SeaCatz**.
+There's no App Store Connect record yet. Create one named **SeaCatz** with bundle ID `com.zoewave.probase.seacatz`. The Home Screen name (`CFBundleDisplayName`) is also SeaCatz. If App Store Connect says the name is taken, use `SeaCatz: Wind, Waves & Tide` (27 characters) instead; the keywords still work with it.
 
 ## Before you submit: enable WeatherKit
 
@@ -29,7 +29,7 @@ SeaCatz gets its forecasts from Open-Meteo's free API. **Open-Meteo's free API i
 ## Name
 
 ```
-SeaCatz: Wind, Waves & Tide
+SeaCatz
 ```
 
 ## Subtitle
@@ -48,10 +48,10 @@ Wind, waves, tide and current, matched to your sport, with every reason shown. P
 
 ## Keywords
 
-App Store search already indexes the words in the name and subtitle, so they aren't repeated here.
+App Store search already indexes the words in the name and subtitle, so they aren't repeated here. Wind, wave and tide are included because the name no longer says them.
 
 ```
-kitesurf,windsurf,foil,sup,paddleboard,sailing,swell,forecast,beach,ocean,marine,knots,gust,spot,sea
+kitesurf,windsurf,foil,sup,paddleboard,sailing,swell,forecast,beach,ocean,marine,sea,wind,wave,tide
 ```
 
 ## Description
