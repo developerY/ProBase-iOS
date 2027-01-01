@@ -23,6 +23,11 @@
       "layers": [
         {
           "glass": true,
+          "image-name": "waves-inlay.png",
+          "name": "waves-inlay"
+        },
+        {
+          "glass": true,
           "image-name": "waves.png",
           "name": "waves"
         }
@@ -43,6 +48,11 @@
       "layers": [
         {
           "glass": true,
+          "image-name": "cat-inlay.png",
+          "name": "cat-inlay"
+        },
+        {
+          "glass": true,
           "image-name": "cat.png",
           "name": "cat"
         }
@@ -61,6 +71,21 @@
     },
     {
       "layers": [
+        {
+          "glass": true,
+          "image-name": "chip-green.png",
+          "name": "chip-green"
+        },
+        {
+          "glass": true,
+          "image-name": "chip-amber.png",
+          "name": "chip-amber"
+        },
+        {
+          "glass": true,
+          "image-name": "chip-white.png",
+          "name": "chip-white"
+        },
         {
           "glass": true,
           "image-name": "tail.png",
@@ -85,6 +110,11 @@
           "glass": false,
           "image-name": "sand.png",
           "name": "sand"
+        },
+        {
+          "glass": false,
+          "image-name": "ripples.png",
+          "name": "ripples"
         }
       ],
       "shadow": {
