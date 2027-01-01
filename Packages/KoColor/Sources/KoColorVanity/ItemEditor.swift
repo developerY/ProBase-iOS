@@ -5,7 +5,8 @@ import KoColorModel
 import KoColorData
 import KoColorUI
 
-/// Adds or edits an item. Pick a photo and KoColor suggests its main colors.
+/// Adds or edits an item. Pick a photo and KoColor suggests its main colors, and reads the
+/// label on the device to fill in the details.
 struct ItemEditor: View {
     @Environment(VanityStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -23,6 +24,13 @@ struct ItemEditor: View {
     @State private var showingCamera = false
     @State private var saving = false
     @State private var confirmingDiscard = false
+    /// Bumped to read the new photo's label; the read is cancelled when the editor closes.
+    @State private var readRequest = 0
+    @State private var reading = false
+    @State private var readResult: LocalizedStringResource?
+    @State private var labelSetGroup = false
+    /// The type the editor opened with. The label may only change it while it's unchanged.
+    private let startingGroup: ItemGroup
     @FocusState private var nameFocused: Bool
 
     private let paoChoices = [3, 6, 9, 12, 18, 24, 36]
@@ -30,6 +38,7 @@ struct ItemEditor: View {
     init(item: VanityItem, isNew: Bool, saved: @escaping (VanityItem.ID) -> Void = { _ in }) {
         _draft = State(initialValue: item)
         original = item
+        startingGroup = item.group
         self.isNew = isNew
         self.saved = saved
     }
@@ -56,7 +65,9 @@ struct ItemEditor: View {
                     }
                     .onChange(of: draft.group) { _, group in
                         // Suggest the usual shelf life for a new product; it can still be changed below.
-                        if isNew { draft.paoMonths = group.typicalPAOMonths }
+                        // A type read from the label comes with its own shelf life, so keep that one.
+                        if isNew && !labelSetGroup { draft.paoMonths = group.typicalPAOMonths }
+                        labelSetGroup = false
                     }
                 }
 
@@ -69,10 +80,13 @@ struct ItemEditor: View {
                 Section {
                     TextField("Price", value: $draft.price, format: .currency(code: Money.currencyCode))
                         .keyboardType(.decimalPad)
-                    TextField("Notes", text: $draft.notes, axis: .vertical)
-                        .lineLimit(2...5)
                 } footer: {
                     Text("With a price, KoColor shows the cost per use.")
+                }
+
+                Section("Notes") {
+                    TextField("Shade, size, where you bought it…", text: $draft.notes, axis: .vertical)
+                        .lineLimit(2...5)
                 }
             }
             .navigationTitle(isNew ? "Add Item" : "Edit Item")
@@ -101,6 +115,7 @@ struct ItemEditor: View {
             .task {
                 if isNew { draft.paoMonths = draft.paoMonths ?? draft.group.typicalPAOMonths }
                 if isNew { nameFocused = true }
+                if isNew { ProductReader.prewarm() }
             }
             .onChange(of: picked) { _, item in
                 guard let item else { return }
@@ -109,6 +124,7 @@ struct ItemEditor: View {
                     picked = nil
                 }
             }
+            .task(id: readRequest) { await readLabel() }
             .fullScreenCover(isPresented: $showingCamera) {
                 CameraPicker { image in Task { await use(image) } }
                     .ignoresSafeArea()
@@ -145,19 +161,37 @@ struct ItemEditor: View {
                     PhotosPicker(selection: $picked, matching: .images) {
                         Label("Choose Photo", systemImage: "photo.on.rectangle")
                     }
+                    if newPhoto != nil {
+                        Button("Read Label", systemImage: "text.viewfinder") { readRequest += 1 }
+                            .disabled(reading)
+                    }
                     if newPhoto != nil || (draft.hasPhoto && !removePhoto) {
                         Button("Remove Photo", systemImage: "trash", role: .destructive) {
                             newPhoto = nil
                             removePhoto = true
                             suggestions = []
+                            readResult = nil
                         }
                     }
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
             }
+            if reading {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Reading the label…").foregroundStyle(.secondary)
+                }
+            } else if let readResult {
+                Label {
+                    Text(readResult)
+                } icon: {
+                    Image(systemName: "sparkles").foregroundStyle(KoColorPalette.button)
+                }
+                .font(.subheadline)
+            }
         } footer: {
-            Text("Photos stay on this iPhone. KoColor reads their colors on the device.")
+            Text("Photos stay on this device. KoColor reads their colors and labels here, with nothing uploaded.")
         }
     }
 
@@ -234,8 +268,42 @@ struct ItemEditor: View {
         newPhoto = image
         removePhoto = false
         suggestions = await PhotoTools.dominantColors(in: image)
-        // Fill in the most common color if none was chosen yet.
-        if draft.color == nil { draft.color = suggestions.first }
+        // Fill in the item's color if none was chosen yet, skipping the background.
+        if draft.color == nil {
+            draft.color = await PhotoTools.subjectColor(in: image) ?? suggestions.first
+            if let color = draft.color, !suggestions.contains(color) { suggestions.insert(color, at: 0) }
+        }
+        // A new item's photo is usually of its label, so read it straight away.
+        readResult = nil
+        if isNew {
+            // Put the keyboard away so the details can be seen filling in.
+            nameFocused = false
+            readRequest += 1
+        }
+    }
+
+    private func readLabel() async {
+        guard readRequest > 0, let photo = newPhoto else { return }
+        reading = true
+        defer { reading = false }
+        let details: ProductDetails
+        do {
+            details = try await ProductReader.read(photo)
+        } catch {
+            return  // Cancelled: the editor closed or another photo was chosen.
+        }
+        let before = draft.group
+        let filled = withAnimation(.snappy) { details.fill(&draft, canChangeGroup: draft.group == startingGroup) }
+        labelSetGroup = draft.group != before
+        readResult = if filled {
+            ProductReader.canUseModel
+                ? "Filled in from the label with Apple Intelligence. Check the details."
+                : "Filled in from the label. Check the details."
+        } else {
+            ProductReader.canUseModel
+                ? "Nothing new to fill in from this photo."
+                : "Nothing to fill in. Without Apple Intelligence, KoColor reads the open-jar symbol, expiry date and size."
+        }
     }
 
     private func save() async {

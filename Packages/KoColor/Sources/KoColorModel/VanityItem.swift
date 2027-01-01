@@ -2,7 +2,7 @@ import Foundation
 
 /// Where an item belongs: makeup and skincare, or clothes and accessories.
 public enum ItemGroup: String, CaseIterable, Identifiable, Codable, Sendable {
-    case face, cheeks, eyes, lips, nails, skincare, fragrance
+    case face, cheeks, eyes, lips, nails, skincare, hair, body, fragrance, tools
     case tops, bottoms, dresses, outerwear, shoes, accessories
 
     public var id: String { rawValue }
@@ -25,6 +25,9 @@ public enum ItemGroup: String, CaseIterable, Identifiable, Codable, Sendable {
         case .lips: String(localized: "Lips")
         case .nails: String(localized: "Nails")
         case .skincare: String(localized: "Skincare")
+        case .hair: String(localized: "Hair")
+        case .body: String(localized: "Body & Care")
+        case .tools: String(localized: "Tools")
         case .fragrance: String(localized: "Fragrance")
         case .tops: String(localized: "Tops")
         case .bottoms: String(localized: "Bottoms")
@@ -43,6 +46,9 @@ public enum ItemGroup: String, CaseIterable, Identifiable, Codable, Sendable {
         case .lips: "mouth.fill"
         case .nails: "hand.raised.fill"
         case .skincare: "drop.fill"
+        case .hair: "comb.fill"
+        case .body: "bubbles.and.sparkles.fill"
+        case .tools: "paintbrush.pointed.fill"
         case .fragrance: "sparkles"
         case .tops: "tshirt.fill"
         case .bottoms: "figure.walk"
@@ -60,6 +66,7 @@ public enum ItemGroup: String, CaseIterable, Identifiable, Codable, Sendable {
         case .lips: 12
         case .face, .cheeks: 12
         case .skincare: 12
+        case .hair, .body: 12
         case .nails: 18
         case .fragrance: 36
         default: nil
@@ -100,10 +107,13 @@ public struct VanityItem: Identifiable, Hashable, Sendable {
     public var uses: Int
     /// Set by the store; the image itself is loaded on demand.
     public var hasPhoto: Bool
+    /// The KoColor catalog product this came from, if any.
+    public var catalogID: String?
 
     public init(id: UUID = UUID(), name: String, brand: String = "", group: ItemGroup, color: RGBColor? = nil,
                 notes: String = "", added: Date = .now, opened: Date? = nil, paoMonths: Int? = nil,
-                bestBefore: Date? = nil, price: Decimal? = nil, uses: Int = 0, hasPhoto: Bool = false) {
+                bestBefore: Date? = nil, price: Decimal? = nil, uses: Int = 0, hasPhoto: Bool = false,
+                catalogID: String? = nil) {
         self.id = id
         self.name = name
         self.brand = brand
@@ -117,6 +127,7 @@ public struct VanityItem: Identifiable, Hashable, Sendable {
         self.price = price
         self.uses = uses
         self.hasPhoto = hasPhoto
+        self.catalogID = catalogID
     }
 
     /// The earlier of the printed date and the end of the period after opening.

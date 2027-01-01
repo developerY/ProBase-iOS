@@ -9,7 +9,7 @@ import KoColorUI
 /// picker or your own collection, and see what you own that goes with it.
 public struct MatchScreen: View {
     @Environment(VanityStore.self) private var store
-    @State private var target: RGBColor?
+    @State private var target: RGBColor? = MatchScreen.launchColor
     /// The item whose color is being matched, so it isn't listed as its own match.
     @State private var sourceItem: VanityItem.ID?
     @State private var photo: UIImage?
@@ -19,6 +19,15 @@ public struct MatchScreen: View {
     @State private var reading = false
 
     public init() {}
+
+    /// Debug builds can start with a color with `KoColorMatchColor` (for screenshots).
+    private static var launchColor: RGBColor? {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["KoColorMatchColor"].flatMap(RGBColor.init(hex:))
+        #else
+        nil
+        #endif
+    }
 
     public var body: some View {
         ScrollView {
@@ -52,7 +61,7 @@ public struct MatchScreen: View {
                     ContentUnavailableView {
                         Label("What Goes With It?", systemImage: "paintpalette")
                     } description: {
-                        Text("Photograph an outfit or pick a color, and KoColor finds what you own that goes with it. Photos are read on this iPhone and not kept.")
+                        Text("Photograph an outfit or pick a color, and KoColor finds what you own that goes with it. Photos are read on this device and not kept.")
                     }
                 }
             }

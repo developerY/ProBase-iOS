@@ -1,5 +1,7 @@
 import PhotosUI
 import SwiftUI
+import Vision
+import CoreImage
 import UIKit
 import KoColorModel
 import KoColorData
@@ -138,6 +140,27 @@ public enum PhotoTools {
     @concurrent
     public nonisolated static func dominantColors(in image: UIImage, count: Int = 6) async -> [RGBColor] {
         DominantColors.extract(from: pixels(of: image, side: 48), count: count)
+    }
+
+    /// The item's own color, not its background's: Vision lifts the subject out of the photo,
+    /// as when you touch and hold a photo, and the subject's most common color is used.
+    /// `nil` when there's no clear subject, such as a close-up of fabric that fills the frame.
+    @concurrent
+    public nonisolated static func subjectColor(in image: UIImage) async -> RGBColor? {
+        guard let cgImage = render(image, longestSide: 512).cgImage else { return nil }
+        do {
+            let handler = ImageRequestHandler(cgImage)
+            guard let mask = try await handler.perform(GenerateForegroundInstanceMaskRequest()),
+                  !mask.allInstances.isEmpty else { return nil }
+            let lifted = try mask.generateMaskedImage(for: mask.allInstances, imageFrom: handler,
+                                                      croppedToInstancesExtent: true)
+            let ciImage = CIImage(cvPixelBuffer: lifted)
+            guard let subject = CIContext().createCGImage(ciImage, from: ciImage.extent) else { return nil }
+            // Transparent pixels, the masked-out background, are skipped.
+            return DominantColors.extract(from: pixels(of: UIImage(cgImage: subject), side: 48), count: 1).first
+        } catch {
+            return nil
+        }
     }
 
     /// The pixels of a small, square-ish thumbnail.
